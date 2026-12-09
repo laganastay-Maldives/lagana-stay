@@ -1,0 +1,15 @@
+{
+  "name": "Lagana Stay Thoddoo",
+  "short_name": "Lagana Stay",
+  "description": "Family-run guesthouse on Thoddoo island, Maldives.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFDF8",
+  "theme_color": "#1E5631",
+  "icons": [
+    {"src": "img/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "img/icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "img/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
