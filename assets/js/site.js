@@ -199,17 +199,17 @@
   ];
 
   /* translated experience text, falling back to English */
-  var loc=function(x){var t=D.xp&&D.xp[x.id];if(!t)return x;var o={};for(var k in x)o[k]=x[k];for(var j in t)o[j]=t[j];return o;};
+  var loc=function(x,key){var t=D[key||'xp']&&D[key||'xp'][x.id];if(!t)return x;var o={};for(var k in x)o[k]=x[k];for(var j in t)o[j]=t[j];return o;};
   var xpCard=function(x0,i){var x=loc(x0);
     return '<button class="card" type="button" data-xp="'+i+'"><div class="ph"><img loading="lazy" src="'+x.sm+'" alt="'+esc(x.title)+'" width="720" height="540"><span class="tagc">'+esc(T(CATS[x.cat]))+'</span></div><div class="in"><h3>'+esc(x.title)+'</h3><p>'+esc(x.short)+'</p><div class="meta"><span>'+ic('clock',15)+esc(x.dur)+'</span><span>'+ic('tag',15)+esc(x.price)+'</span></div><span class="more">'+T('btn_details')+ic('arrow',15)+'</span></div></button>';
   };
-  var attrCard=function(a,i){
+  var attrCard=function(a0,i){var a=loc(a0,'attr');
     return '<button class="card over" type="button" data-attr="'+i+'"><div class="ph"><img loading="lazy" src="'+a.sm+'" alt="'+esc(a.title)+'"></div><div class="in"><h3>'+esc(a.title)+'</h3><p>'+esc(a.short)+'</p><span class="more">'+T('btn_view')+ic('arrow',15)+'</span></div></button>';
   };
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('[data-xp],[data-attr]');if(!b)return;
     if(b.hasAttribute('data-xp')){var x=loc(XP[+b.getAttribute('data-xp')]);x.waTitle=XP[+b.getAttribute('data-xp')].title;x.catName=T(CATS[x.cat]);openModal(x,'xp');}
-    else openModal(ATTR[+b.getAttribute('data-attr')],'attr');
+    else{var a0=ATTR[+b.getAttribute('data-attr')],at=loc(a0,'attr');at.waTitle=a0.title;openModal(at,'attr');}
   });
   var set=function(id,html){var el=document.getElementById(id);if(el)el.innerHTML=html;return el;};
   var carousel=function(id,items,cardFn,label){
