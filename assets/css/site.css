@@ -963,3 +963,8 @@ dialog.modal::backdrop{background:rgba(6,20,13,.62)}
 @keyframes reelBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (max-width:980px){.reel-dots{display:none}}
 @media (min-width:981px){.reels{max-width:min(460px,calc((100svh - 250px) * .5625 + 126px));align-self:center}}
+/* desktop: videos only, no captions or overlays */
+@media (min-width:981px){
+  .reel figcaption,.reel::after,.reel-dots{display:none!important}
+  .reel:not(.is-main){opacity:.85}
+}
