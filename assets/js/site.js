@@ -95,27 +95,36 @@
 
   /* ===== reveal on scroll ===== */
   var rvo='IntersectionObserver' in window&&!reduce?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rvo.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'}):null;
+  /* safety net: anything already on screen is shown even if the observer missed it */
+  var revealVisible=function(){var h=innerHeight;[].forEach.call(document.querySelectorAll('.rv:not(.in)'),function(el){var r=el.getBoundingClientRect();if(r.top<h&&r.bottom>0)el.classList.add('in');});};
+  window.addEventListener('scroll',function(){window.requestAnimationFrame(revealVisible);},{passive:true});
+  window.addEventListener('load',function(){setTimeout(revealVisible,300);});
   var reveal=function(){$$('.rv:not(.in)').forEach(function(el){if(rvo)rvo.observe(el);else el.classList.add('in');});};
 
   /* ===== home hero background video: small file on phones, full HD on larger screens ===== */
+  /* ===== reliable muted autoplay (phones) ===== */
+  var LSwait=[];
+  var LSplay=function(v,fail){v.muted=true;try{var p=v.play();if(p&&p.catch)p.catch(function(){if(LSwait.indexOf(v)<0)LSwait.push(v);if(fail)fail();});}catch(e){}};
+  var LSkick=function(){var l=LSwait.splice(0);l.forEach(function(v){var r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)LSplay(v);else LSwait.push(v);});};
+  ['touchstart','pointerdown','scroll','keydown'].forEach(function(t){window.addEventListener(t,LSkick,{passive:true});});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)[].forEach.call(document.querySelectorAll('video[autoplay]'),function(v){var r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight&&v.paused)LSplay(v);});});
   (function(){var v=document.querySelector('video.hero-video');if(!v)return;
     var small=window.matchMedia('(max-width:760px), (orientation:portrait) and (max-width:900px)').matches;
-    if(small&&v.getAttribute('data-poster-sm'))v.poster=v.getAttribute('data-poster-sm');v.src=v.getAttribute(small?'data-src-sm':'data-src');v.muted=true;
-    if(reduce){v.removeAttribute('autoplay');v.pause();return;}
-    var pl=v.play();if(pl&&pl.catch)pl.catch(function(){});
+    v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');
+    if(small&&v.getAttribute('data-poster-sm'))v.poster=v.getAttribute('data-poster-sm');v.src=v.getAttribute(small?'data-src-sm':'data-src');
+    LSplay(v);v.addEventListener('canplay',function(){LSplay(v);},{once:true});
   })();
   /* ===== video reels ===== */
   (function(){
     var box=$('.reels'); if(!box)return;
     var vids=$$('video',box), started=false;
-    var tryPlay=function(v){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){if(!started)box.classList.add('tap');});};
-    vids.forEach(function(v){v.muted=true;v.setAttribute('muted','');v.addEventListener('playing',function(){box.classList.remove('tap');});if(reduce){v.removeAttribute('autoplay');v.pause();}});
-    if(reduce)box.classList.add('tap');
+    var tryPlay=function(v){LSplay(v,function(){if(!started)box.classList.add('tap');});};
+    vids.forEach(function(v){v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('muted','');v.addEventListener('playing',function(){box.classList.remove('tap');});});
     $$('.reel-play',box).forEach(function(b){b.addEventListener('click',function(){started=true;box.classList.remove('tap');vids.forEach(function(v){var p=v.play();if(p&&p.catch)p.catch(function(){});});});});
     if('IntersectionObserver' in window){
-      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!reduce||started)tryPlay(e.target);}else e.target.pause();});},{threshold:0.15});
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){tryPlay(e.target);}else e.target.pause();});},{threshold:0.15});
       vids.forEach(function(v){io.observe(v);});
-    } else if(!reduce) vids.forEach(tryPlay);
+    } else vids.forEach(tryPlay);
   })();
 
   /* ===== carousels with slider bar ===== */
@@ -185,7 +194,7 @@
     {id:'mantas',cat:'sea',img:'img/exp/manta.jpg',sm:'img/sm/manta.jpg',title:'Manta ray snorkelling',short:'Float above graceful manta rays at a cleaning station near Thoddoo.',desc:'Manta rays visit cleaning stations around North Ari Atoll, a short boat ride from Thoddoo, where small fish clean them. You snorkel at the surface while they glide below. Sightings are never guaranteed, but local crews know where to look and often try more than one spot.',dur:'About 2 hours',best:'Most reliable Nov – Apr',price:'from about $40',incl:['Boat, crew and snorkel gear','Life jackets for every guest','Drinking water on board']},
     {id:'sharks',cat:'sea',img:'img/exp/nurse-shark.jpg',sm:'img/sm/nurse-shark.jpg',title:'Nurse sharks & sandbank',short:'Our guests’ favourite half-day trip: gentle sharks, mantas and a white sandbank.',desc:'A half-day boat trip that combines snorkelling with gentle nurse sharks, a search for manta rays and free time on a white sandbank in the middle of the lagoon. Perfect for photos and suitable for confident swimmers of all ages.',dur:'About 4 hours',best:'All year',price:'from about $65',incl:['Three stops in one trip','Boat, crew and snorkel gear','Drone and underwater video on request']},
     {id:'whaleshark',cat:'sea',img:'img/exp/whale-shark.jpg',sm:'img/sm/whale-shark.jpg',title:'Whale shark safari',short:'Search for the world’s largest fish in South Ari Atoll.',desc:'South Ari Atoll is one of the few places on Earth where whale sharks are seen all year round. This full-day trip heads south by speedboat to search for them, with snorkel stops along the way. A long day, and an unforgettable one.',dur:'Full day',best:'All year',price:'from about $150',incl:['Speedboat and experienced crew','Snorkel stops on the way','Lunch can be arranged'],note:'This trip runs with a minimum group size.'},
-    {id:'dolphins',cat:'sunset',img:'video/dolphins.jpg',sm:'img/sm/dolphins.jpg',video:'video/dolphins.mp4',title:'Sunset dolphin cruise',short:'Watch spinner dolphins leap beside the boat as the sky turns gold.',desc:'Leave the harbour in the late afternoon and cruise towards Rasdhoo, where pods of spinner dolphins are often seen racing and leaping beside the boat. Stay out for the sunset on the way home.',dur:'2–3 hours',best:'All year, late afternoon',price:'from about $65',incl:['Departs around 16:30','Soft drinks and fruit on board','Sunset on the open sea']},
+    {id:'dolphins',cat:'sunset',img:'img/exp/dolphins.jpg',sm:'img/sm/dolphins.jpg',title:'Sunset dolphin cruise',short:'Watch spinner dolphins leap beside the boat as the sky turns gold.',desc:'Leave the harbour in the late afternoon and cruise towards Rasdhoo, where pods of spinner dolphins are often seen racing and leaping beside the boat. Stay out for the sunset on the way home.',dur:'2–3 hours',best:'All year, late afternoon',price:'from about $65',incl:['Departs around 16:30','Soft drinks and fruit on board','Sunset on the open sea']},
     {id:'diving',cat:'sea',img:'img/exp/scuba.jpg',sm:'img/sm/scuba.jpg',title:'Scuba diving',short:'Dive the channels and coral gardens of Ari Atoll, one of the world’s great dive regions.',desc:'Ari Atoll is famous for its channels, overhangs and thilas full of life. Thoddoo’s local dive centre offers fun dives for certified divers, and try-dives and courses for beginners. We will introduce you and help plan your dives.',dur:'Half day (1–2 dives)',best:'All year',price:'on request',incl:['Fun dives for certified divers','Try-dives and courses for beginners','Equipment rental available']},
     {id:'sandbank',cat:'sea',img:'img/exp/sandbank.jpg',sm:'img/sm/sandbank.jpg',title:'Sandbank escape',short:'A strip of pure white sand surrounded by turquoise water.',desc:'Spend a few hours on a sandbank in the middle of the atoll: swim, snorkel, take photos and enjoy the Maldives at its most beautiful. A picnic can be added.',dur:'Half day',best:'Calm days, Nov – Apr',price:'from about $65',incl:['Boat transfer and crew','Snorkel gear','Fish feeding on many trips']},
     {id:'fishing',cat:'sunset',img:'img/exp/fishing.jpg',sm:'img/sm/fishing.jpg',title:'Sunset & night fishing',short:'Try traditional Maldivian hand-line fishing with local fishermen.',desc:'Head out as the sun goes down and learn the traditional Maldivian way of fishing with a hand line. Your catch can be grilled for dinner back on the island. Big-game fishing trips can also be arranged.',dur:'About 2 hours',best:'All year',price:'from about $35',incl:['Boat, lines and bait','Local fishermen as guides','Barbecue of your catch on request']},

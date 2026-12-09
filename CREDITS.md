@@ -24,3 +24,5 @@ Speedboat photos `img/exp/nasru-fleet.jpg` and `img/exp/nasru-speed-8.jpg` are c
 Home page background video `video/hero-maldives.mp4` (and `-sm`, poster `.jpg`): Pexels video https://www.pexels.com/video/aerial-view-of-maldives-islands-from-above-32192414/ (free to use), trimmed to 10 seconds.
 
 Phone hero video `video/hero-lagoon-mobile.mp4` (and poster `.jpg`): drone clip of nurse sharks in a Vaavu Atoll lagoon, supplied by the owner (original Instagram reel by joana_alina / traveltheworld). Trimmed to 12 seconds, sound removed.
+
+- `video/turtle.mp4`: snorkeller with a hawksbill turtle, supplied by Lagana Stay.
