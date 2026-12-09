@@ -17,3 +17,4 @@ Excursion and transport photos in `img/exp/` are from [Pexels](https://www.pexel
 | beach-dinner.jpg | https://www.pexels.com/photo/5864611/ |
 | speedboat.jpg | https://www.pexels.com/photo/40408061/ |
 | private-boat.jpg | https://www.pexels.com/photo/40408065/ |
+| seaplane.jpg | https://www.pexels.com/photo/28408495/ |
