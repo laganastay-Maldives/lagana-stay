@@ -939,3 +939,27 @@ dialog.modal::backdrop{background:rgba(6,20,13,.62)}
   .reel:nth-child(n){margin-top:0}
 }
 @media (max-width:680px){.reels{grid-template-columns:repeat(4,62%)}}
+/* desktop reels: one large featured video + three thumbnails that swap in */
+@media (min-width:981px){
+  .reels{position:relative;max-width:500px;margin-left:auto;display:grid;grid-template-columns:minmax(0,1fr) 112px;grid-template-rows:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+  .reels::before{content:"";position:absolute;top:18px;left:-18px;width:calc(100% - 126px);bottom:-18px;border:1px solid rgba(214,174,96,.55);border-radius:30px;pointer-events:none}
+  .reel{grid-column:2;margin-top:0!important;aspect-ratio:auto;border-radius:18px;cursor:pointer;box-shadow:0 14px 30px rgba(0,0,0,.35);transition:transform .35s ease,box-shadow .35s ease,opacity .35s ease;opacity:.78}
+  .reel:hover{opacity:1;transform:translateY(-2px)}
+  .reel:not(.is-main)::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);z-index:2;pointer-events:none;transition:box-shadow .3s}
+  .reel:not(.is-main):hover::before{box-shadow:inset 0 0 0 2px #D6AE60}
+  .reel:not(.is-main) figcaption{left:8px;right:8px;bottom:8px}
+  .reel:not(.is-main) figcaption b{font-family:var(--sans,Inter),system-ui,sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.02em;line-height:1.25}
+  .reel:not(.is-main) figcaption span{display:none}
+  .reel.is-main{grid-column:1;grid-row:1 / 4;aspect-ratio:9/16;border-radius:26px;cursor:default;opacity:1;transform:none;box-shadow:0 34px 70px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.16) inset}
+  .reel.is-main figcaption{left:22px;right:22px;bottom:22px;font-size:13px}
+  .reel.is-main figcaption b{font-size:26px}
+  .reel.is-main video{animation:reelIn .6s ease}
+  .reel-dots{position:absolute;left:0;right:126px;bottom:-44px;display:flex;justify-content:center;gap:8px}
+  .reel-dots i{width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden;position:relative}
+  .reel-dots i.on::after{content:"";position:absolute;inset:0;background:#D6AE60;transform-origin:left;animation:reelBar var(--reel-t,8s) linear forwards}
+  .reels.hold .reel-dots i.on::after{animation-play-state:paused}
+}
+@keyframes reelIn{from{opacity:.2;transform:scale(1.04)}to{opacity:1;transform:none}}
+@keyframes reelBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (max-width:980px){.reel-dots{display:none}}
+@media (min-width:981px){.reels{max-width:min(460px,calc((100svh - 250px) * .5625 + 126px));align-self:center}}
