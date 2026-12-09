@@ -274,6 +274,16 @@
   });});
 
   $$('[data-jump]').forEach(function(a){a.addEventListener('click',function(){var b=$('.chips-f button[data-cat="'+a.getAttribute('data-jump')+'"]');if(b)b.click();});});
+  /* ===== up/down guest counters ===== */
+  var stSync=function(inp){var v=+inp.value,mn=+inp.min,mx=+inp.max,w=inp.closest('.stepper');if(!w)return;
+    $('[data-step="-1"]',w).disabled=v<=mn;$('[data-step="1"]',w).disabled=v>=mx;};
+  $$('.stepper input').forEach(stSync);
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.st-btn');if(!b)return;e.preventDefault();
+    var inp=$('input',b.closest('.stepper')),v=Math.min(+inp.max,Math.max(+inp.min,(+inp.value||0)+(+b.getAttribute('data-step'))));
+    if(String(v)!==inp.value){inp.value=v;inp.dispatchEvent(new Event('change',{bubbles:true}));}stSync(inp);});
+  document.addEventListener('keydown',function(e){var inp=e.target;if(!inp.matches||!inp.matches('.stepper input'))return;
+    var d=e.key==='ArrowUp'||e.key==='ArrowRight'?1:e.key==='ArrowDown'||e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();
+    var v=Math.min(+inp.max,Math.max(+inp.min,(+inp.value||0)+d));inp.value=v;inp.dispatchEvent(new Event('change',{bubbles:true}));stSync(inp);});
   /* ===== booking form (home) ===== */
   (function(){
     var f=document.getElementById('bookForm');if(!f)return;
@@ -290,7 +300,7 @@
     if(bb){var bi=$('[name=bin]',bb),bo=$('[name=bout]',bb);bi.min=today;bo.min=today;
       bi.addEventListener('change',function(){bo.min=bi.value||today;if(bo.value&&bo.value<=bi.value)bo.value='';});
       bb.addEventListener('submit',function(e){e.preventDefault();fin.value=bi.value;fout.value=bo.value;fout.min=fin.value||today;
-        document.getElementById('adults').value=$('[name=badults]',bb).value;document.getElementById('room').value=$('[name=broom]',bb).value;
+        document.getElementById('adults').value=$('[name=badults]',bb).value;stSync(document.getElementById('adults'));document.getElementById('room').value=$('[name=broom]',bb).value;
         document.getElementById('contact').scrollIntoView({behavior:reduce?'auto':'smooth'});setTimeout(function(){document.getElementById('who').focus({preventScroll:true});},reduce?0:700);});}
     document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-room]');if(a){var r=document.getElementById('room');[].forEach.call(r.options,function(o){if(o.value===a.getAttribute('data-room'))r.value=o.value;});}});
     f.addEventListener('submit',function(e){
@@ -312,7 +322,7 @@
         .then(function(r){return r.json();})
         .then(function(j){ if(String(j.success)!=='true') throw 0;
           out.innerHTML=T('f_thanks').replace('{name}',esc(f.who.value));
-          out.hidden=false; f.reset(); agesWrap.hidden=true; btn.disabled=false; btn.textContent=T('f_send'); })
+          out.hidden=false; f.reset(); agesWrap.hidden=true; $$('.stepper input',f).forEach(stSync); btn.disabled=false; btn.textContent=T('f_send'); })
         .catch(fallback);
     });
   })();

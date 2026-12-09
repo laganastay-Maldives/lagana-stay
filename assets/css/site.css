@@ -752,3 +752,18 @@ video.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
 .hero::before{background:linear-gradient(90deg,rgba(6,22,20,.72) 0%,rgba(6,22,20,.42) 42%,rgba(6,22,20,.08) 75%,rgba(6,22,20,0) 100%),linear-gradient(180deg,rgba(6,22,20,.38),rgba(6,22,20,0) 25%,rgba(6,22,20,0) 70%,rgba(6,22,20,.45))}
 .hero h1,.hero .lead,.hero-trust{text-shadow:0 2px 14px rgba(0,0,0,.35)}
 @media (max-width:980px){video.hero-bg{object-position:28% 70%}.hero::before{background:linear-gradient(180deg,rgba(6,22,20,.55),rgba(6,22,20,.35) 45%,rgba(6,22,20,.6))}}
+
+/* ===== guest counters (up/down arrows) ===== */
+.stepper{display:flex;align-items:center;justify-content:space-between;gap:6px;height:50px;border:1.5px solid var(--line);border-radius:12px;background:var(--cream);padding:0 5px}
+.stepper input{flex:1;min-width:0;width:100%;height:100%;border:0!important;background:transparent!important;box-shadow:none!important;text-align:center;font-size:17px!important;font-weight:700;color:var(--ink);padding:0!important;-moz-appearance:textfield;appearance:textfield;cursor:default}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.st-btn{flex-shrink:0;width:38px;height:38px;border-radius:10px;border:1px solid var(--line-2);background:#fff;color:var(--green);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .15s,color .15s,opacity .15s}
+.st-btn:hover:not(:disabled){background:var(--green);color:#fff;border-color:var(--green)}
+.st-btn:disabled{opacity:.35;cursor:default}
+.stepper:focus-within{border-color:var(--green);box-shadow:0 0 0 4px rgba(30,86,49,.12)}
+/* in the hero booking bar */
+.bookbar .stepper{height:34px;border:0;background:transparent;padding:0;box-shadow:none}
+.bookbar .st-btn{width:32px;height:32px;border-radius:9px}
+.bookbar .stepper input{font-size:16px!important}
+.bookbar .stepper{height:30px;max-width:150px;gap:4px}
+.bookbar .st-btn{width:30px;height:30px}
