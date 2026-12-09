@@ -18,3 +18,5 @@ Excursion and transport photos in `img/exp/` are from [Pexels](https://www.pexel
 | speedboat.jpg | https://www.pexels.com/photo/40408061/ |
 | private-boat.jpg | https://www.pexels.com/photo/40408065/ |
 | seaplane.jpg | https://www.pexels.com/photo/28408495/ |
+
+Speedboat photos `img/exp/nasru-fleet.jpg` and `img/exp/nasru-speed-8.jpg` are courtesy of Nasru Speed Service (Thoddoo), used with their permission.
