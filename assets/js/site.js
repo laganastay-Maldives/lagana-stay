@@ -116,7 +116,7 @@
     var list=(it.incl&&it.incl.length)?'<ul class="m-list">'+it.incl.map(function(x){return '<li>'+ic('tick',16)+'<span>'+esc(x)+'</span></li>';}).join('')+'</ul>':'';
     var tip=it.tip?'<p class="m-note"><b>'+T('lbl_tip')+'</b> '+esc(it.tip)+'</p>':'';
     var note=kind==='xp'?'<p class="m-note">'+T('price_note')+(it.note?' '+esc(it.note):'')+'</p>':'';
-    var msg=(kind==='xp'?'Hello Lagana Stay! I would like to ask about: ':'Hello Lagana Stay! A question about ')+it.title;
+    var msg=(kind==='xp'?'Hello Lagana Stay! I would like to ask about: ':'Hello Lagana Stay! A question about ')+(it.waTitle||it.title);
     var cta='<div class="m-cta"><a class="btn btn-wa" href="'+waText(msg)+'" target="_blank" rel="noopener">'+ic('wa',18)+T(kind==='xp'?'btn_arrange':'btn_ask')+'</a><a class="btn btn-line" href="'+(PAGE==='home'?'#contact':'index.html#contact')+'" data-close>'+T('btn_stay')+'</a></div>';
     modal.innerHTML='<button class="m-x" type="button" aria-label="'+esc(T('close'))+'">'+ic('x',20)+'</button><div class="m-grid"><div class="m-ph">'+media+'</div><div class="m-body"><span class="m-tag">'+esc(it.catName||T('attr_eyebrow'))+'</span><h2 id="mTitle">'+esc(it.title)+'</h2><p>'+esc(it.desc)+'</p>'+facts+list+tip+cta+note+'</div></div>';
     $('.m-x',modal).addEventListener('click',closeModal);
@@ -171,7 +171,9 @@
     {id:'dusk',img:'img/golden-clouds.jpg',sm:'img/sm/golden-clouds.jpg',title:'Golden evenings & fruit bats',short:'Hundreds of fruit bats fly across a golden sky at dusk.',desc:'As the sun goes down, the sky over the harbour glows gold, and hundreds of fruit bats fly between the island’s trees, a sight guests always remember.',tip:'Look up from the harbour or the beach around sunset.'}
   ];
 
-  var xpCard=function(x,i){
+  /* translated experience text, falling back to English */
+  var loc=function(x){var t=D.xp&&D.xp[x.id];if(!t)return x;var o={};for(var k in x)o[k]=x[k];for(var j in t)o[j]=t[j];return o;};
+  var xpCard=function(x0,i){var x=loc(x0);
     return '<button class="card" type="button" data-xp="'+i+'"><div class="ph"><img loading="lazy" src="'+x.sm+'" alt="'+esc(x.title)+'" width="720" height="540"><span class="tagc">'+esc(T(CATS[x.cat]))+'</span></div><div class="in"><h3>'+esc(x.title)+'</h3><p>'+esc(x.short)+'</p><div class="meta"><span>'+ic('clock',15)+esc(x.dur)+'</span><span>'+ic('tag',15)+esc(x.price)+'</span></div><span class="more">'+T('btn_details')+ic('arrow',15)+'</span></div></button>';
   };
   var attrCard=function(a,i){
@@ -179,7 +181,7 @@
   };
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('[data-xp],[data-attr]');if(!b)return;
-    if(b.hasAttribute('data-xp')){var x=XP[+b.getAttribute('data-xp')];x.catName=T(CATS[x.cat]);openModal(x,'xp');}
+    if(b.hasAttribute('data-xp')){var x=loc(XP[+b.getAttribute('data-xp')]);x.waTitle=XP[+b.getAttribute('data-xp')].title;x.catName=T(CATS[x.cat]);openModal(x,'xp');}
     else openModal(ATTR[+b.getAttribute('data-attr')],'attr');
   });
   var set=function(id,html){var el=document.getElementById(id);if(el)el.innerHTML=html;return el;};
