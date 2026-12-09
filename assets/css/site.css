@@ -813,3 +813,6 @@ dialog.offer,dialog.modal{background-clip:padding-box}
 .crumbs{align-items:center}
 .crumbs a{padding:8px 0}
 @media (max-width:700px){.offer-ph{aspect-ratio:5/2}.offer-in{gap:9px;padding:20px 22px 18px}.offer-in h2{font-size:26px}.offer-in p{font-size:15px}.offer-cta .btn{min-height:46px}}
+.ftr-bottom a.credit{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.02em;color:#8FAA96;border-bottom:0;opacity:.85}
+.ftr-bottom a.credit:hover{color:var(--gold);opacity:1}
+.ftr-bottom a.credit svg{flex-shrink:0;opacity:.8}
