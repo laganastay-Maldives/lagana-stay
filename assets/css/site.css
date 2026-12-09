@@ -767,3 +767,11 @@ video.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
 .bookbar .stepper input{font-size:16px!important}
 .bookbar .stepper{height:30px;max-width:150px;gap:4px}
 .bookbar .st-btn{width:30px;height:30px}
+
+@media (max-width:980px){video.hero-bg{object-position:50% 60%}.hero::before{background:linear-gradient(180deg,rgba(6,22,40,.5),rgba(6,22,40,.25) 40%,rgba(6,22,40,.2) 60%,rgba(6,22,40,.55))}}
+@media (max-width:980px){
+  .hero{background:#0B3346}
+  video.hero-bg{inset:0 0 auto 0;height:min(100svh,920px);object-position:50% 100%;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
+  .hero::before{background:linear-gradient(180deg,rgba(4,20,40,.55) 0%,rgba(4,20,40,.3) 35%,rgba(4,20,40,.15) 55%,rgba(4,20,40,.35) 80%,rgba(11,51,70,.9) 100%)}
+}
+@media (max-width:980px){.hero{background:#0A4A55}video.hero-bg{object-position:50% 40%}.hero::before{background:linear-gradient(180deg,rgba(4,24,32,.6) 0%,rgba(4,24,32,.38) 38%,rgba(4,24,32,.3) 60%,rgba(4,24,32,.45) 82%,rgba(10,74,85,.92) 100%)}}

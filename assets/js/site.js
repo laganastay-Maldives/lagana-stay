@@ -99,8 +99,8 @@
 
   /* ===== home hero background video: small file on phones, full HD on larger screens ===== */
   (function(){var v=document.querySelector('video.hero-video');if(!v)return;
-    var small=window.matchMedia('(max-width:760px)').matches||(navigator.connection&&navigator.connection.saveData);
-    v.src=v.getAttribute(small?'data-src-sm':'data-src');v.muted=true;
+    var small=window.matchMedia('(max-width:760px), (orientation:portrait) and (max-width:900px)').matches;
+    if(small&&v.getAttribute('data-poster-sm'))v.poster=v.getAttribute('data-poster-sm');v.src=v.getAttribute(small?'data-src-sm':'data-src');v.muted=true;
     if(reduce){v.removeAttribute('autoplay');v.pause();return;}
     var pl=v.play();if(pl&&pl.catch)pl.catch(function(){});
   })();
