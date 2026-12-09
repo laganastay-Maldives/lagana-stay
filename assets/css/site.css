@@ -788,3 +788,28 @@ video.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
 .reel{box-shadow:0 30px 60px rgba(0,0,0,.35)}
 .way.pop{border:0;box-shadow:0 0 0 2px var(--gold),var(--shadow)}
 dialog.offer,dialog.modal{background-clip:padding-box}
+
+/* ===== phone review fixes ===== */
+@media (max-width:980px){
+  .hero::before{background:linear-gradient(180deg,rgba(4,24,32,.72) 0%,rgba(4,24,32,.6) 30%,rgba(4,24,32,.35) 52%,rgba(4,24,32,.4) 78%,rgba(10,74,85,.92) 100%)}
+  .phero::before{background:linear-gradient(180deg,rgba(8,26,16,.75),rgba(8,26,16,.55) 35%,rgba(8,26,16,.7) 70%,rgba(8,26,16,.9))}
+}
+@media (max-width:600px){
+  .eyebrow{font-size:12px}
+  .fact small{font-size:12px}
+  /* comfortable tap targets */
+  .ftr ul{gap:2px}
+  .ftr ul a{display:inline-block;padding:9px 0}
+  .contact-list a,.contact-list span{display:inline-block;padding:4px 0}
+  .crumbs a{display:inline-block;padding:10px 0}
+  .bookbar .stepper{height:38px;max-width:none}
+  .bookbar .st-btn{width:38px;height:38px}
+  .link-arrow{padding:10px 0 6px}
+}
+/* slider bar: easy to grab while still drawn as a thin line */
+.c-range{height:28px;background-size:100% 4px;background-repeat:no-repeat;background-position:center}
+.cb{z-index:97}
+.cb-launch{z-index:66}
+.crumbs{align-items:center}
+.crumbs a{padding:8px 0}
+@media (max-width:700px){.offer-ph{aspect-ratio:5/2}.offer-in{gap:9px;padding:20px 22px 18px}.offer-in h2{font-size:26px}.offer-in p{font-size:15px}.offer-cta .btn{min-height:46px}}
