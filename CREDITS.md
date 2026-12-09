@@ -20,3 +20,5 @@ Excursion and transport photos in `img/exp/` are from [Pexels](https://www.pexel
 | seaplane.jpg | https://www.pexels.com/photo/28408495/ |
 
 Speedboat photos `img/exp/nasru-fleet.jpg` and `img/exp/nasru-speed-8.jpg` are courtesy of Nasru Speed Service (Thoddoo), used with their permission.
+
+Home page background video `video/hero-maldives.mp4` (and `-sm`, poster `.jpg`): Pexels video https://www.pexels.com/video/aerial-view-of-maldives-islands-from-above-32192414/ (free to use), trimmed to 10 seconds.
