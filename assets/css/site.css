@@ -728,3 +728,15 @@ form.bform p,form.bform .secure{color:var(--muted)}
 .book > *{min-width:0}
 form.bform > *{min-width:0}
 @media (max-width:600px){form.bform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form.bform input[type=date]{width:100%;min-width:0;-webkit-appearance:none;appearance:none}}
+
+/* travel guide: three boxes the same height, content spread evenly */
+@media (min-width:1001px){
+  .guide{align-items:stretch}
+  .guide .gbox{display:flex;flex-direction:column}
+  .guide .gbox.green ul,.guide .gbox .plan-list{flex:1;align-content:space-between}
+}
+@media (min-width:681px){
+  .guide{align-items:stretch}
+  .guide .gbox{display:flex;flex-direction:column}
+  .guide .gbox.green ul,.guide .gbox .plan-list{flex:1;align-content:space-between}
+}
