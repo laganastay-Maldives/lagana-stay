@@ -34,7 +34,34 @@
     tick:'<path d="M20 6 9 17l-5-5"/>',
     pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
     wa:'<path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.5c0 3.2 3.3 6.5 6.5 6.5l1-1.6-2-1-1 .9c-1-.4-2.4-1.8-2.8-2.8l.9-1-1-2z"/>',
-    play:'<path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/>'
+    play:'<path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/>',
+    passport:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16.5h6"/>',
+    coins:'<circle cx="9" cy="9" r="5.5"/><path d="M15.6 9.6a5.5 5.5 0 1 1-6 6"/><path d="M9 7v4"/>',
+    mobile:'<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',
+    plug:'<path d="M9 2v5M15 2v5"/><path d="M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/>',
+    shirt:'<path d="M8 3 3.5 6l2 4 2.5-1.2V21h8V8.8l2.5 1.2 2-4L16 3c-1 1.4-2.3 2-4 2s-3-.6-4-2z"/>',
+    noalc:'<path d="M8 3h8l-1 7a3 3 0 0 1-6 0z"/><path d="M12 13v7M9 21h6"/><path d="M4 4l16 16"/>',
+    cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    wallet:'<path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l12-4 1.2 4"/><circle cx="16.5" cy="13.5" r="1.2"/>',
+    health:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>',
+    camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    snow:'<path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17"/>',
+    wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/>',
+    cup:'<path d="M4 9h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/>',
+    boat:'<path d="M3 15l2 5h14l2-5z"/><path d="M12 15V4l6 8h-6"/>',
+    bike:'<circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path d="M6 17l4-8h5l3 8M9 9h3M14 6h2"/>',
+    mask:'<path d="M3 9h16v5a3 3 0 0 1-3 3h-2.5L12 15h-2l-1.5 2H6a3 3 0 0 1-3-3z"/><path d="M21 4v9a3 3 0 0 1-3 3"/>',
+    ruler:'<path d="M3 17 17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',
+    people:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14a5 5 0 0 1 5.5 6"/>',
+    leaf:'<path d="M4 20C4 10 10 4 20 4c0 10-6 16-16 16z"/><path d="M4 20 14 10"/>',
+    glasses:'<circle cx="6.5" cy="14" r="3.5"/><circle cx="17.5" cy="14" r="3.5"/><path d="M10 14h4M3 14l1.5-6H7M21 14l-1.5-6H17"/>',
+    bottle:'<path d="M10 2h4v3l1.5 2v13a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2V7L10 5z"/><path d="M8.5 11h7"/>',
+    pill:'<path d="M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7z"/><path d="M7 7l7 7"/>',
+    wave:'<path d="M2 12c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/><path d="M2 17c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/>',
+    foot:'<path d="M7.5 3C9.4 3 10.5 5 10.5 7.8S9.4 13 7.5 13 4.5 10.6 4.5 7.8 5.6 3 7.5 3zM5.5 15h4v2.5a2 2 0 0 1-4 0z"/><path d="M16.5 7c1.9 0 3 2 3 4.8S18.4 17 16.5 17s-3-2.4-3-5.2 1.1-4.8 3-4.8z"/>',
+    moon:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+    home:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+    bag:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'
   };
   var ic=function(n,s){s=s||18;return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+P[n]+'</svg>';};
 
@@ -195,19 +222,19 @@
   var tick='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+P.tick+'</svg>';
   var GAL=[['palm-avenue','Palm avenue (Vaau Magu)','Sandy path under leaning coconut palms'],['sunset','Island sunset','Red sun setting over the ocean'],['kayak','Lagoon kayaking','Two people kayaking on turquoise water'],['papaya','Papaya farms','Rows of papaya trees heavy with fruit'],['heron','Grey heron','Grey heron on the sea wall'],['frangipani','Frangipani blooms','Pink and white frangipani flowers'],['banyan','Banyan tunnel','Path through hanging banyan roots'],['harbour','Harbour at night','Thoddoo harbour lit up at night'],['screwpine','Screwpine fruit','Ripe red and green screwpine fruit'],['street','Bougainvillea lane','Quiet island street with bougainvillea'],['golden-clouds','Golden evening','Golden clouds over the harbour'],['farmer','Watermelon harvest','Local farmer carrying a watermelon'],['mosque','Mosque at dusk','Mosque minaret against a golden sky'],['coconuts','King coconuts','Bunch of orange king coconuts on a palm'],['night-street','Evening lane','Quiet village lane in the evening'],['banana-flower','Banana groves','Banana flower and young bananas']];
   var render=function(){
-    set('amen',(D.amen||['Air-conditioned rooms','Free Wi-Fi','Daily breakfast','Airport transfer help','Free bicycles','Snorkel gear']).map(function(a){return '<span>'+tick+esc(a)+'</span>';}).join(''));
+    var AI=['snow','wifi','cup','boat','bike','mask'];set('amen',(D.amen||['Air-conditioned rooms','Free Wi-Fi','Daily breakfast','Airport transfer help','Free bicycles','Snorkel gear']).map(function(a,i){return '<span><i class="ai">'+ic(AI[i]||'tick',17)+'</i>'+esc(a)+'</span>';}).join(''));
     var gal=GAL.map(function(x,i){var t=(D.gal&&D.gal[i])||[x[1],x[2]];return {src:'img/'+x[0]+'.jpg',sm:'img/sm/'+x[0]+'.jpg',cap:t[0],alt:t[1]};});
     var gg=set('gallery-grid',gal.map(function(g,i){return '<button type="button" data-g="'+i+'" aria-label="'+esc(g.cap)+'"><img loading="lazy" src="'+g.sm+'" alt="'+esc(g.alt)+'"><span>'+esc(g.cap)+'</span></button>';}).join(''));
     if(gg)gg.onclick=function(e){var b=e.target.closest('[data-g]');if(b)openLB(gal,+b.getAttribute('data-g'));};
     var facts=[['Location','Alif Alif Atoll','About 67 km north-west of Malé'],['Size','About 1.6 × 1.2 km','Easy to explore by bicycle'],['People','Around 1,900','Residents at the 2022 census'],['Known for','Watermelons','The country’s largest watermelon grower'],['From the airport','About 1–1.5 hrs','By speedboat from Velana Airport'],['Best season','November – April','Dry season, sunny and calm · 27–30 °C all year']];
-    set('facts',(D.facts||facts).map(function(f){return '<div class="fact"><small>'+esc(f[0])+'</small><b>'+esc(f[1])+'</b><span>'+esc(f[2])+'</span></div>';}).join(''));
+    var FI=['pin','ruler','people','leaf','boat','sun'];set('facts',(D.facts||facts).map(function(f,i){return '<div class="fact"><span class="fi">'+ic(FI[i]||'pin',20)+'</span><small>'+esc(f[0])+'</small><b>'+esc(f[1])+'</b><span>'+esc(f[2])+'</span></div>';}).join(''));
     var hl=[['Fruit farms','Papaya, banana, watermelon, passion fruit and more, grown in the island’s fertile soil. On a farm visit you can pick fruit straight from the tree; always ask the farmer first.'],['Bikini beaches & sunsets','Sunrise Beach in the north-east is quieter. Sunset Beach on the west coast is larger, and its sunsets are a nightly highlight.'],['Beaches & marine life','Powdery white sand, warm turquoise water and beaches that are usually uncrowded. The reef sits just below the surface, with colourful coral, tropical fish, turtles, reef sharks and manta rays (mantas mostly November to March).'],['Evening fruit bats','At dusk, hundreds of fruit bats fly between the island’s trees, a memorable sight.'],['Centuries of history','Once an important trading hub valued for its farm produce. Before Islam reached the Maldives the island had Buddhist influences, and archaeological finds, including remains of Buddhist structures, suggest it played a key role in the country’s pre-Islamic era.'],['Everyday island life','Walk the village, see traditional fishing life and taste home-cooked Maldivian food.']];
-    set('highlights',(D.hl||hl).map(function(h){return '<div class="hl-item">'+ic('pin',20)+'<div><b>'+esc(h[0])+'</b><span>'+esc(h[1])+'</span></div></div>';}).join(''));
+    var HI=['leaf','sun','wave','moon',null,'home'];set('highlights',(D.hl||hl).map(function(h,i){if(i===4)return '';return '<div class="hl-item"><span class="hi">'+ic(HI[i]||'pin',20)+'</span><div><b>'+esc(h[0])+'</b><span>'+esc(h[1])+'</span></div></div>';}).join(''));
     var tips=[['Dress code.','Swimwear is for the bikini beaches only. Away from the tourist beach, dress modestly and cover shoulders and knees.'],['Alcohol.','Not allowed on local islands, including Thoddoo. It is available on excursion boats or at resorts.'],['Fridays.','Shops and services close around midday for prayers.'],['Money.','There is an ATM. Carry some cash: US dollars and Maldivian rufiyaa are both used.'],['Health.','A health centre and pharmacy handle minor needs. Travel insurance is recommended.'],['Be respectful.','Ask before taking close-up photos of local people.']];
-    set('tips',(D.tips||tips).map(function(t){return '<li>'+tick+'<span><strong>'+esc(t[0])+'</strong> '+esc(t[1])+'</span></li>';}).join(''));
+    var TI=['shirt','noalc','cal','wallet','health','camera'];set('tips',(D.tips||tips).map(function(t,i){return '<li><span class="ti">'+ic(TI[i]||'tick',18)+'</span><span><strong>'+esc(t[0])+'</strong> '+esc(t[1])+'</span></li>';}).join(''));
     var pr=[['Visa','Free 30-day visa on arrival for most visitors. You need a passport valid 6+ months, a confirmed booking and the online traveller declaration (IMUGA).'],['Currency','Maldivian rufiyaa (MVR). US dollars are widely accepted and many places take cards.'],['Phone & internet','Buy a local SIM at the airport. Guesthouses, including Lagana Stay, offer free Wi-Fi.'],['Power','Type G plugs (UK style). Bring an adapter.'],['Weather','Warm all year, around 27–30 °C. Driest November to April.']];
-    set('practical',(D.pr||pr).map(function(p){return '<div><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></div>';}).join(''));
-    set('pack',(D.pack||['Light cotton clothes','Swimwear & cover-ups','Sandals','Reef-safe sunscreen','Hat & sunglasses','Dry bag for boat trips','Reusable water bottle','Seasickness tablets','Basic first-aid kit']).map(function(k){return '<span>'+esc(k)+'</span>';}).join(''));
+    var PI=['passport','coins','mobile','plug','sun'];set('practical',(D.pr||pr).map(function(p,i){return '<div><span class="pi">'+ic(PI[i]||'pin',19)+'</span><p><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></p></div>';}).join(''));
+    var KI=['shirt','wave','foot','sun','glasses','bag','bottle','pill','health'];set('pack',(D.pack||['Light cotton clothes','Swimwear & cover-ups','Sandals','Reef-safe sunscreen','Hat & sunglasses','Dry bag for boat trips','Reusable water bottle','Seasickness tablets','Basic first-aid kit']).map(function(k,i){return '<span>'+ic(KI[i]||'tick',15)+esc(k)+'</span>';}).join(''));
     /* rooms: unchanged content */
     var rooms=[['Standard Double','Double bed · Private bathroom · A/C · Free Wi-Fi','$70','room-standard','Bright double room with a large bed, wooden floor and air conditioning'],['Garden Deluxe','King bed · Private garden terrace · A/C · TV','$80','room-garden','King bed facing glass doors that open onto a flowering garden terrace'],['Family Room','Sleeps 3–4 · Two beds · Garden view · A/C','$95','room-family','Spacious room with two large beds and doors open to a green garden']];
     set('room-list',rooms.map(function(r,i){var t=(D.rooms&&D.rooms[i])||[r[0],r[1],r[4]];return '<article class="room rv"><div class="ph"><img loading="lazy" src="img/'+r[3]+'.jpg" alt="'+esc(t[2])+'" width="1000" height="750"></div><div class="in"><h3>'+esc(t[0])+'</h3><p class="meta">'+esc(t[1])+'</p><div class="foot"><span><small>'+T('room_from')+'</small> <strong>'+esc(r[2])+'</strong> <small>'+T('room_night')+'</small></span><a class="btn btn-green" href="#contact" data-room="'+esc(r[0])+'">'+T('room_book')+'</a></div></div></article>';}).join(''));
