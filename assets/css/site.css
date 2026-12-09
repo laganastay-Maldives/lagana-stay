@@ -661,3 +661,6 @@ form.bform p,form.bform .secure{color:var(--muted)}
 .hl-item .hi{flex-shrink:0;width:42px;height:42px;border-radius:12px;background:var(--mint);color:var(--green);display:flex;align-items:center;justify-content:center}
 .hl-item .hi svg{margin:0;color:inherit}
 @media (min-width:761px){.hl>:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc((100% - 32px)/2)}}
+
+.btn-viber{background:#7360F2;color:#fff}
+.btn-viber:hover{background:#5E4BD8}
