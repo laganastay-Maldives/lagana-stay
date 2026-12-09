@@ -3,10 +3,10 @@
   'use strict';
   /* ===== EDIT YOUR CONTACT DETAILS HERE ===== */
   var CONTACT={
-    whatsapp:'[NUMBER]',          // e.g. 9607771234 (country code, no + or spaces)
-    viber:'[NUMBER]',             // e.g. 9607771234
-    phone:'[+960 XXX XXXX]',      // shown on the page
-    email:'[email@laganastay.com]', // booking requests are sent here
+    whatsapp:'9609118533',          // e.g. 9607771234 (country code, no + or spaces)
+    viber:'9609118533',             // e.g. 9607771234
+    phone:'+960 911 8533',        // shown on the page
+    email:'info@laganamaldives.com', // booking requests are sent here
     instagram:'[HANDLE]',         // e.g. laganastay
     facebook:'[PAGE]',            // e.g. laganastay
     designer:'[DESIGNER-EMAIL]'   // website designer's email (footer credit link)
@@ -71,6 +71,9 @@
     $$('[data-text]',root).forEach(function(el){el.textContent=CONTACT[el.getAttribute('data-text')];});
   };
   wireLinks();
+  /* hide contact links that still have placeholder details */
+  var KEYS={whatsapp:1,viber:1,instagram:1,facebook:1,email:1,designer:1};
+  [].forEach.call(document.querySelectorAll('[data-link]'),function(a){var k=a.getAttribute('data-link');if(KEYS[k]&&!real(CONTACT[k])){var li=a.closest('li');(li&&!li.closest('.social')?li:a).hidden=true;}});
 
   /* ===== header ===== */
   var hdr=$('.hdr'), mb=$('.menu-btn');
