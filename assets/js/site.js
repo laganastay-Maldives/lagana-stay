@@ -483,12 +483,18 @@
     var dp=document.createElement('dialog');dp.className='offer';dp.setAttribute('aria-labelledby','dpTitle');document.body.appendChild(dp);
     var book=PAGE==='home'?'#contact':'index.html#contact';
     var tk='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
-    var fill=function(){dp.innerHTML='<button class="m-x" type="button" aria-label="'+esc(T('close'))+'">'+ic('x',20)+'</button><div class="offer-ph"><img src="img/sm/room-garden.jpg" alt="" width="720" height="540"><span class="offer-badge">'+T('dp_eyebrow')+'</span></div><div class="offer-in"><h2 id="dpTitle">'+T('dp_h')+'</h2><p>'+T('dp_p')+'</p><ul>'+['dp_1','dp_2','dp_3','dp_4'].map(function(k){return '<li>'+tk+'<span>'+T(k)+'</span></li>';}).join('')+'</ul><div class="offer-cta"><a class="btn btn-rust" href="'+book+'" data-go>'+T('dp_btn')+'</a><a class="btn btn-wa" href="'+waText('Hello Lagana Stay! I would like to book directly. My dates are: ')+'" target="_blank" rel="noopener">'+ic('wa',18)+'WhatsApp</a></div><button type="button" class="offer-later">'+T('dp_later')+'</button></div>';
+    var tkFine='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+    var fill=function(){dp.innerHTML='<button class="m-x offer-x" type="button" aria-label="'+esc(T('close'))+'">'+ic('x',16)+'</button>'
+      +'<div class="offer-ph"><img src="img/room-garden.jpg" alt="" width="1000" height="750"><span class="offer-badge">'+T('dp_eyebrow')+'</span></div>'
+      +'<div class="offer-in"><span class="offer-kicker">Lagana Stay · Thoddoo</span><h2 id="dpTitle">'+T('dp_h')+'</h2><span class="offer-rule" aria-hidden="true"></span><p>'+T('dp_p')+'</p>'
+      +'<ul>'+['dp_1','dp_2','dp_3','dp_4'].map(function(k){return '<li><i>'+tkFine+'</i><span>'+T(k)+'</span></li>';}).join('')+'</ul>'
+      +'<div class="offer-cta"><a class="btn btn-rust" href="'+book+'" data-go>'+T('dp_btn')+'</a><a class="btn btn-wa-line" href="'+waText('Hello Lagana Stay! I would like to book directly. My dates are: ')+'" target="_blank" rel="noopener">'+ic('wa',17)+'WhatsApp</a></div>'
+      +'<button type="button" class="offer-later">'+T('dp_later')+'</button></div>';
       $('.m-x',dp).addEventListener('click',function(){dp.close();});$('.offer-later',dp).addEventListener('click',function(){dp.close();});$('[data-go]',dp).addEventListener('click',function(){dp.close();});};
     dp.addEventListener('click',function(e){if(e.target===dp)dp.close();});
     dp.addEventListener('close',function(){document.documentElement.style.overflow='';});
     var maybeOffer=function(){if(shown)return;if(ck||busy()){pending=true;setTimeout(function(){if(!shown&&!ck&&!busy())maybeOffer();},6000);return;}
-      shown='1';store.set('lagana-offer','1',true);fill();document.documentElement.style.overflow='hidden';dp.showModal();var b=$('.btn-rust',dp);if(b)b.focus({preventScroll:true});dp.scrollTop=0;};
+      shown='1';store.set('lagana-offer','1',true);fill();document.documentElement.style.overflow='hidden';dp.setAttribute('tabindex','-1');dp.showModal();dp.focus({preventScroll:true});dp.scrollTop=0;};
     setTimeout(function(){maybeOffer('timer');},15000);
     sc();
   })();
