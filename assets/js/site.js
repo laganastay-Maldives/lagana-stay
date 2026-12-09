@@ -1,0 +1,442 @@
+/* Lagana Stay Thoddoo: shared site script (header, language, carousels, pop-ups, booking, chat) */
+(function(){
+  'use strict';
+  /* ===== EDIT YOUR CONTACT DETAILS HERE ===== */
+  var CONTACT={
+    whatsapp:'[NUMBER]',          // e.g. 9607771234 (country code, no + or spaces)
+    viber:'[NUMBER]',             // e.g. 9607771234
+    phone:'[+960 XXX XXXX]',      // shown on the page
+    email:'[email@laganastay.com]', // booking requests are sent here
+    instagram:'[HANDLE]',         // e.g. laganastay
+    facebook:'[PAGE]',            // e.g. laganastay
+    designer:'[DESIGNER-EMAIL]'   // website designer's email (footer credit link)
+  };
+  var real=function(v){return String(v).indexOf('[')<0;};
+  var LINKS={whatsapp:'https://wa.me/'+CONTACT.whatsapp,viber:'viber://chat?number=%2B'+CONTACT.viber,instagram:'https://instagram.com/'+CONTACT.instagram,facebook:'https://facebook.com/'+CONTACT.facebook,email:'mailto:'+CONTACT.email,designer:real(CONTACT.designer)?'mailto:'+CONTACT.designer+'?subject='+encodeURIComponent('Website enquiry (via Lagana Stay)'):'#',phone:'tel:'+CONTACT.phone.replace(/[^+\d]/g,'')};
+  var waText=function(t){return LINKS.whatsapp+'?text='+encodeURIComponent(t);};
+
+  var I18N=window.LS_I18N||{en:{}}, LANGS=window.LS_LANGS||[['en','English']];
+  var EN=I18N.en, D={}, LANG='en';
+  var T=function(k){return D[k]!=null&&D[k]!==''?D[k]:(EN[k]!=null?EN[k]:k);};
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  var $=function(s,r){return (r||document).querySelector(s);}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
+  var PAGE=document.body.getAttribute('data-page')||'home';
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ===== small inline icons ===== */
+  var P={
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    tag:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+    arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+    left:'<path d="M15 6l-6 6 6 6"/>', right:'<path d="M9 6l6 6-6 6"/>',
+    x:'<path d="M6 6l12 12M18 6L6 18"/>',
+    tick:'<path d="M20 6 9 17l-5-5"/>',
+    pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    wa:'<path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.5c0 3.2 3.3 6.5 6.5 6.5l1-1.6-2-1-1 .9c-1-.4-2.4-1.8-2.8-2.8l.9-1-1-2z"/>',
+    play:'<path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/>'
+  };
+  var ic=function(n,s){s=s||18;return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+P[n]+'</svg>';};
+
+  /* ===== contact links ===== */
+  var wireLinks=function(root){
+    $$('[data-link]',root).forEach(function(a){var k=a.getAttribute('data-link');if(LINKS[k])a.href=LINKS[k];});
+    $$('[data-text]',root).forEach(function(el){el.textContent=CONTACT[el.getAttribute('data-text')];});
+  };
+  wireLinks();
+
+  /* ===== header ===== */
+  var hdr=$('.hdr'), mb=$('.menu-btn');
+  var setMenu=function(o){hdr.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?T('menu_close'):T('menu_open'));};
+  if(mb)mb.addEventListener('click',function(){setMenu(!hdr.classList.contains('open'));});
+  $$('.hdr nav a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
+  var overHero=document.body.classList.contains('has-hero');
+  var onScroll=function(){if(overHero)hdr.classList.toggle('over',window.scrollY<40);};
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  if(PAGE==='home'&&'IntersectionObserver' in window){
+    var navLinks={};$$('nav.main a[href^="#"]').forEach(function(a){navLinks[a.getAttribute('href').slice(1)]=a;});
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){var l=navLinks[e.target.id];if(l)l.classList.toggle('on',e.isIntersecting);});},{rootMargin:'-45% 0px -50% 0px'});
+    Object.keys(navLinks).forEach(function(id){var el=document.getElementById(id);if(el)so.observe(el);});
+  }
+
+  /* ===== reveal on scroll ===== */
+  var rvo='IntersectionObserver' in window&&!reduce?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rvo.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'}):null;
+  var reveal=function(){$$('.rv:not(.in)').forEach(function(el){if(rvo)rvo.observe(el);else el.classList.add('in');});};
+
+  /* ===== video reels ===== */
+  (function(){
+    var box=$('.reels'); if(!box)return;
+    var vids=$$('video',box), started=false;
+    var tryPlay=function(v){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){if(!started)box.classList.add('tap');});};
+    vids.forEach(function(v){v.muted=true;v.setAttribute('muted','');v.addEventListener('playing',function(){box.classList.remove('tap');});if(reduce){v.removeAttribute('autoplay');v.pause();}});
+    if(reduce)box.classList.add('tap');
+    $$('.reel-play',box).forEach(function(b){b.addEventListener('click',function(){started=true;box.classList.remove('tap');vids.forEach(function(v){var p=v.play();if(p&&p.catch)p.catch(function(){});});});});
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!reduce||started)tryPlay(e.target);}else e.target.pause();});},{threshold:0.15});
+      vids.forEach(function(v){io.observe(v);});
+    } else if(!reduce) vids.forEach(tryPlay);
+  })();
+
+  /* ===== carousels with slider bar ===== */
+  var initCarousel=function(c){
+    var track=$('.track',c), range=$('.c-range',c), prev=$('.c-prev',c), next=$('.c-next',c);
+    if(!track)return;
+    var max=function(){return Math.max(0,track.scrollWidth-track.clientWidth);};
+    var rtl=function(){return getComputedStyle(track).direction==='rtl';};
+    var pos=function(){return Math.abs(track.scrollLeft);};
+    var update=function(){var m=max(),p=m?pos()/m*100:0;if(range){range.value=p;range.style.setProperty('--p',p+'%');}
+      if(prev)prev.disabled=pos()<4; if(next)next.disabled=pos()>m-4;
+      var ctl=$('.c-ctrl',c); if(ctl)ctl.style.visibility=m<4?'hidden':'visible';};
+    var step=function(d){var card=track.firstElementChild;var w=card?card.getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap||0):track.clientWidth;track.scrollBy({left:(rtl()?-d:d)*w,behavior:reduce?'auto':'smooth'});};
+    if(!c.__init){
+      c.__init=true;
+      track.addEventListener('scroll',function(){window.requestAnimationFrame(update);},{passive:true});
+      window.addEventListener('resize',update);
+      if(prev)prev.addEventListener('click',function(){step(-1);});
+      if(next)next.addEventListener('click',function(){step(1);});
+      if(range)range.addEventListener('input',function(){var v=max()*range.value/100;track.style.scrollBehavior='auto';track.scrollLeft=rtl()?-v:v;track.style.scrollBehavior='';range.style.setProperty('--p',range.value+'%');});
+      track.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();step(rtl()?-1:1);}if(e.key==='ArrowLeft'){e.preventDefault();step(rtl()?1:-1);}});
+    }
+    update();
+  };
+  var ctrlHTML=function(label){return '<div class="c-ctrl"><input class="c-range" type="range" min="0" max="100" step="0.1" value="0" aria-label="'+esc(T('slide_label'))+': '+esc(label)+'"><div class="c-btns"><button class="c-btn c-prev" type="button" aria-label="'+esc(T('prev'))+'">'+ic('left',20)+'</button><button class="c-btn c-next" type="button" aria-label="'+esc(T('next'))+'">'+ic('right',20)+'</button></div></div>';};
+
+  /* ===== pop-up details (modal) ===== */
+  var modal=document.createElement('dialog');modal.className='modal';modal.setAttribute('aria-labelledby','mTitle');document.body.appendChild(modal);
+  var lastFocus=null;
+  var closeModal=function(){if(modal.open){modal.close();}};
+  modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+  modal.addEventListener('close',function(){var v=$('video',modal);if(v)v.pause();document.documentElement.style.overflow='';if(lastFocus)lastFocus.focus();});
+  var openModal=function(it,kind){
+    lastFocus=document.activeElement;
+    var media=it.video?'<video src="'+it.video+'" poster="'+it.img+'" muted loop playsinline autoplay></video>':'<img src="'+it.img+'" alt="'+esc(it.alt||it.title)+'">';
+    var facts='';
+    if(kind==='xp'){facts='<div class="m-facts"><div><small>'+T('lbl_dur')+'</small><b>'+esc(it.dur)+'</b></div><div><small>'+T('lbl_best')+'</small><b>'+esc(it.best)+'</b></div><div><small>'+T('lbl_price')+'</small><b>'+esc(it.price)+'</b></div></div>';}
+    var list=(it.incl&&it.incl.length)?'<ul class="m-list">'+it.incl.map(function(x){return '<li>'+ic('tick',16)+'<span>'+esc(x)+'</span></li>';}).join('')+'</ul>':'';
+    var tip=it.tip?'<p class="m-note"><b>'+T('lbl_tip')+'</b> '+esc(it.tip)+'</p>':'';
+    var note=kind==='xp'?'<p class="m-note">'+T('price_note')+(it.note?' '+esc(it.note):'')+'</p>':'';
+    var msg=(kind==='xp'?'Hello Lagana Stay! I would like to ask about: ':'Hello Lagana Stay! A question about ')+it.title;
+    var cta='<div class="m-cta"><a class="btn btn-wa" href="'+waText(msg)+'" target="_blank" rel="noopener">'+ic('wa',18)+T(kind==='xp'?'btn_arrange':'btn_ask')+'</a><a class="btn btn-line" href="'+(PAGE==='home'?'#contact':'index.html#contact')+'" data-close>'+T('btn_stay')+'</a></div>';
+    modal.innerHTML='<button class="m-x" type="button" aria-label="'+esc(T('close'))+'">'+ic('x',20)+'</button><div class="m-grid"><div class="m-ph">'+media+'</div><div class="m-body"><span class="m-tag">'+esc(it.catName||T('attr_eyebrow'))+'</span><h2 id="mTitle">'+esc(it.title)+'</h2><p>'+esc(it.desc)+'</p>'+facts+list+tip+cta+note+'</div></div>';
+    $('.m-x',modal).addEventListener('click',closeModal);
+    $$('[data-close]',modal).forEach(function(a){a.addEventListener('click',closeModal);});
+    document.documentElement.style.overflow='hidden';
+    modal.showModal();$('.m-x',modal).focus();
+  };
+
+  /* ===== lightbox ===== */
+  var lb=document.createElement('dialog');lb.className='lb';lb.setAttribute('aria-label','Photo viewer');document.body.appendChild(lb);
+  var LBI=[],lbi=0;
+  lb.innerHTML='<div class="lb-in"><img alt=""><div class="lb-cap"></div><button class="lb-nav lb-prev" type="button" aria-label="Previous photo">'+ic('left',24)+'</button><button class="lb-nav lb-next" type="button" aria-label="Next photo">'+ic('right',24)+'</button><button class="m-x" type="button" aria-label="Close">'+ic('x',20)+'</button></div>';
+  var lbShow=function(i){lbi=(i+LBI.length)%LBI.length;var x=LBI[lbi];$('img',lb).src=x.src;$('img',lb).alt=x.alt;$('.lb-cap',lb).innerHTML=esc(x.cap)+'<small>'+(lbi+1)+' / '+LBI.length+'</small>';};
+  $('.lb-prev',lb).addEventListener('click',function(){lbShow(lbi-1);});
+  $('.lb-next',lb).addEventListener('click',function(){lbShow(lbi+1);});
+  $('.m-x',lb).addEventListener('click',function(){lb.close();});
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('lb-in'))lb.close();});
+  lb.addEventListener('keydown',function(e){if(e.key==='ArrowRight')lbShow(lbi+1);if(e.key==='ArrowLeft')lbShow(lbi-1);});
+  lb.addEventListener('close',function(){document.documentElement.style.overflow='';});
+  var openLB=function(items,i){LBI=items;lbShow(i);document.documentElement.style.overflow='hidden';lb.showModal();};
+
+  /* ===== content: experiences (prices are guides from local operators, Dec 2026) ===== */
+  var CATS={sea:'cat_sea',island:'cat_island',sunset:'cat_sunset'};
+  var XP=[
+    {id:'turtles',cat:'sea',img:'img/exp/turtle.jpg',sm:'img/sm/turtle.jpg',title:'Turtle & reef snorkelling',short:'Swim with turtles and colourful reef fish just off Thoddoo’s shore.',desc:'Thoddoo’s reef sits close to the beach, so you can be among coral and tropical fish within minutes. A local guide takes you to the spots where turtles feed, and many trips include an underwater video of your swim.',dur:'1–2 hours',best:'All year',price:'from about $20',incl:['Snorkel gear (free for our guests)','Local snorkel guide','Underwater video on most trips']},
+    {id:'mantas',cat:'sea',img:'img/exp/manta.jpg',sm:'img/sm/manta.jpg',title:'Manta ray snorkelling',short:'Float above graceful manta rays at a cleaning station near Thoddoo.',desc:'Manta rays visit cleaning stations around North Ari Atoll, a short boat ride from Thoddoo, where small fish clean them. You snorkel at the surface while they glide below. Sightings are never guaranteed, but local crews know where to look and often try more than one spot.',dur:'About 2 hours',best:'Most reliable Nov – Apr',price:'from about $40',incl:['Boat, crew and snorkel gear','Life jackets for every guest','Drinking water on board']},
+    {id:'sharks',cat:'sea',img:'img/exp/nurse-shark.jpg',sm:'img/sm/nurse-shark.jpg',title:'Nurse sharks & sandbank',short:'Our guests’ favourite half-day trip: gentle sharks, mantas and a white sandbank.',desc:'A half-day boat trip that combines snorkelling with gentle nurse sharks, a search for manta rays and free time on a white sandbank in the middle of the lagoon. Perfect for photos and suitable for confident swimmers of all ages.',dur:'About 4 hours',best:'All year',price:'from about $65',incl:['Three stops in one trip','Boat, crew and snorkel gear','Drone and underwater video on request']},
+    {id:'whaleshark',cat:'sea',img:'img/exp/whale-shark.jpg',sm:'img/sm/whale-shark.jpg',title:'Whale shark safari',short:'Search for the world’s largest fish in South Ari Atoll.',desc:'South Ari Atoll is one of the few places on Earth where whale sharks are seen all year round. This full-day trip heads south by speedboat to search for them, with snorkel stops along the way. A long day, and an unforgettable one.',dur:'Full day',best:'All year',price:'from about $150',incl:['Speedboat and experienced crew','Snorkel stops on the way','Lunch can be arranged'],note:'This trip runs with a minimum group size.'},
+    {id:'dolphins',cat:'sunset',img:'video/dolphins.jpg',sm:'img/sm/dolphins.jpg',video:'video/dolphins.mp4',title:'Sunset dolphin cruise',short:'Watch spinner dolphins leap beside the boat as the sky turns gold.',desc:'Leave the harbour in the late afternoon and cruise towards Rasdhoo, where pods of spinner dolphins are often seen racing and leaping beside the boat. Stay out for the sunset on the way home.',dur:'2–3 hours',best:'All year, late afternoon',price:'from about $65',incl:['Departs around 16:30','Soft drinks and fruit on board','Sunset on the open sea']},
+    {id:'diving',cat:'sea',img:'img/exp/scuba.jpg',sm:'img/sm/scuba.jpg',title:'Scuba diving',short:'Dive the channels and coral gardens of Ari Atoll, one of the world’s great dive regions.',desc:'Ari Atoll is famous for its channels, overhangs and thilas full of life. Thoddoo’s local dive centre offers fun dives for certified divers, and try-dives and courses for beginners. We will introduce you and help plan your dives.',dur:'Half day (1–2 dives)',best:'All year',price:'on request',incl:['Fun dives for certified divers','Try-dives and courses for beginners','Equipment rental available']},
+    {id:'sandbank',cat:'sea',img:'img/exp/sandbank.jpg',sm:'img/sm/sandbank.jpg',title:'Sandbank escape',short:'A strip of pure white sand surrounded by turquoise water.',desc:'Spend a few hours on a sandbank in the middle of the atoll: swim, snorkel, take photos and enjoy the Maldives at its most beautiful. A picnic can be added.',dur:'Half day',best:'Calm days, Nov – Apr',price:'from about $65',incl:['Boat transfer and crew','Snorkel gear','Fish feeding on many trips']},
+    {id:'fishing',cat:'sunset',img:'img/exp/fishing.jpg',sm:'img/sm/fishing.jpg',title:'Sunset & night fishing',short:'Try traditional Maldivian hand-line fishing with local fishermen.',desc:'Head out as the sun goes down and learn the traditional Maldivian way of fishing with a hand line. Your catch can be grilled for dinner back on the island. Big-game fishing trips can also be arranged.',dur:'About 2 hours',best:'All year',price:'from about $35',incl:['Boat, lines and bait','Local fishermen as guides','Barbecue of your catch on request']},
+    {id:'hopping',cat:'island',img:'img/exp/island-hopping.jpg',sm:'img/sm/island-hopping.jpg',title:'Island hopping',short:'Visit Rasdhoo, Ukulhas or Mathiveri, neighbouring islands each with their own character.',desc:'A short boat ride takes you to the neighbouring islands of Alif Alif Atoll, each with its own cafés, beaches and village life. Resort day visits, with lunch and drinks, can also be arranged.',dur:'About 3 hours',best:'All year',price:'from about $65',incl:['Return boat transfer','Free time on the island','Resort day visits on request']},
+    {id:'cycling',cat:'island',img:'img/palm-avenue.jpg',sm:'img/sm/palm-avenue.jpg',title:'Cycle the island',short:'Ride sandy, palm-lined lanes past farms and down to the beaches.',desc:'Thoddoo is small and flat, perfect for exploring by bicycle. Ride along palm-lined sandy lanes, past fruit farms and down to the beaches at your own pace.',dur:'As long as you like',best:'Morning or late afternoon',price:'Free for our guests',incl:['Bicycles free for our guests','Simple island map from us','Stop for fresh coconut on the way']},
+    {id:'farms',cat:'island',img:'img/farmer.jpg',sm:'img/sm/farmer.jpg',title:'Fruit farm visit',short:'See where the Maldives’ watermelons, papayas and bananas grow.',desc:'Thoddoo is the Maldives’ farming island and its biggest watermelon grower. Visit a family farm, learn how fruit grows in the island’s sandy soil and taste it fresh. Please always ask the farmer before picking anything.',dur:'1–2 hours',best:'Morning',price:'Free (fruit to buy)',incl:['Introduction to a local farmer','Seasonal fruit tasting','Great photos among the papaya trees']},
+    {id:'kayak',cat:'island',img:'img/kayak.jpg',sm:'img/sm/kayak.jpg',title:'Lagoon kayaking',short:'Paddle the calm turquoise lagoon at your own pace.',desc:'The lagoon around Thoddoo is shallow, calm and incredibly clear. Paddle out in the early morning or just before sunset, when the light is softest.',dur:'1 hour or more',best:'Calm mornings',price:'Ask us',incl:['Single or double kayaks','Life jackets','Ideal for beginners']},
+    {id:'village',cat:'island',img:'img/street.jpg',sm:'img/sm/street.jpg',title:'Village & culture walk',short:'Sandy streets, bougainvillea, mosques and a cup of island tea.',desc:'Walk through quiet sandy streets lined with bougainvillea, see the mosques and the harbour, and stop for tea and hedhikaa (Maldivian snacks) at a local café. Our family will gladly share stories about island life.',dur:'1–2 hours',best:'Late afternoon',price:'Free',incl:['Local tips from our family','Cafés with Maldivian snacks','Please dress modestly in the village']},
+    {id:'dinner',cat:'sunset',img:'img/exp/beach-dinner.jpg',sm:'img/sm/beach-dinner.jpg',title:'Romantic beach dinner',short:'A candle-lit table on the sand, just for two.',desc:'A private table on the beach, lit by candles, with a freshly cooked dinner served as the stars come out. Perfect for honeymoons, anniversaries and proposals.',dur:'About 1–1.5 hours',best:'Evenings, all year',price:'from about $150 per couple',incl:['Private set-up with candles and flowers','Freshly cooked dinner','Floating lagoon dinners on request']},
+    {id:'sunset',cat:'sunset',img:'img/sunset.jpg',sm:'img/sm/sunset.jpg',title:'Sunset on Sunset Beach',short:'End every day with the sun dropping into the Indian Ocean.',desc:'Thoddoo’s west-facing tourist beach is the place to be at the end of the day. Swim in the warm lagoon, then watch the sky turn orange and pink over the ocean.',dur:'Every evening',best:'Around 17:30 – 18:30',price:'Free',incl:['Swimwear welcome on this beach','Calm, warm water','A short walk or bike ride from us']}
+  ];
+  /* ===== content: Thoddoo attractions ===== */
+  var ATTR=[
+    {id:'sunset-beach',img:'img/sunset.jpg',sm:'img/sm/sunset.jpg',title:'Sunset Beach',short:'The larger bikini beach on the west coast, with the island’s best sunsets.',desc:'Thoddoo’s larger tourist beach, on the west coast, has soft white sand, calm turquoise water and the best sunsets on the island. Swimwear is welcome here.',tip:'Arrive around 17:30 to find a good spot for the sunset.'},
+    {id:'sunrise-beach',img:'video/thoddoo-aerial.jpg',sm:'img/sm/thoddoo-aerial.jpg',title:'Sunrise Beach',short:'A quieter bikini beach in the north-east, close to the village.',desc:'A calmer tourist beach in the north-east of the island, close to the village. The water is shallow and clear, and the reef is close to shore, so it is great for an easy morning swim and snorkel.',tip:'Best in the soft morning light.'},
+    {id:'house-reef',img:'video/house-reef.jpg',sm:'img/sm/house-reef.jpg',video:'video/house-reef.mp4',title:'The house reef',short:'Coral, schools of snapper and turtles, a short swim from the beach.',desc:'Thoddoo’s reef starts just off the beach. Snorkel among coral and schools of yellow snapper, and look out for turtles, rays and small reef sharks.',tip:'Ask us about currents and the best entry points before you swim out.'},
+    {id:'farms',img:'img/papaya.jpg',sm:'img/sm/papaya.jpg',title:'Fruit farms',short:'Watermelons, papayas, bananas and more grow across a third of the island.',desc:'About a third of Thoddoo is farmland. Watermelons, papayas, bananas, passion fruit, chillies and betel leaf grow here, and Thoddoo is the country’s largest watermelon producer, most of it shipped to Malé.',tip:'Farmers are friendly. Always ask before taking photos or picking fruit.'},
+    {id:'palm-avenue',img:'img/palm-avenue.jpg',sm:'img/sm/palm-avenue.jpg',title:'Palm avenue',short:'A sandy lane under leaning coconut palms.',desc:'One of the most photographed places on the island: a quiet sandy lane lined with tall, leaning coconut palms. Beautiful by bicycle in the late afternoon.',tip:'Go in the golden hour for the best photos.'},
+    {id:'banyan',img:'img/banyan.jpg',sm:'img/sm/banyan.jpg',title:'Banyan tunnel',short:'A shady path beneath hanging banyan roots.',desc:'A cool, shady path beneath the hanging roots of old banyan trees, a peaceful escape from the midday sun and a favourite with photographers.',tip:'A nice stop on a bike ride around the island.'},
+    {id:'harbour',img:'img/harbour.jpg',sm:'img/sm/harbour.jpg',title:'Thoddoo harbour',short:'Your arrival point, glowing with lights at night.',desc:'Where every journey to Thoddoo begins. Busy with fishing and transfer boats in the morning, and beautiful at night when the harbour lights reflect on the water.',tip:'Lovely for an evening walk after dinner.'},
+    {id:'flowers',img:'img/frangipani.jpg',sm:'img/sm/frangipani.jpg',title:'Flower-filled lanes',short:'Frangipani, bougainvillea and hibiscus all year round.',desc:'The village streets are lined with frangipani, bougainvillea and hibiscus that bloom all year, filling the air with scent in the evening.',tip:'The quiet back streets are the prettiest.'},
+    {id:'mosque',img:'img/mosque.jpg',sm:'img/sm/mosque.jpg',title:'Mosques & village life',short:'The heart of the island community.',desc:'Thoddoo’s mosques are at the heart of daily life on the island. Visitors are welcome to admire them from outside. Please dress modestly in the village, covering shoulders and knees.',tip:'On Fridays, shops close around midday for prayers.'},
+    {id:'dusk',img:'img/golden-clouds.jpg',sm:'img/sm/golden-clouds.jpg',title:'Golden evenings & fruit bats',short:'Hundreds of fruit bats fly across a golden sky at dusk.',desc:'As the sun goes down, the sky over the harbour glows gold, and hundreds of fruit bats fly between the island’s trees, a sight guests always remember.',tip:'Look up from the harbour or the beach around sunset.'}
+  ];
+
+  var xpCard=function(x,i){
+    return '<button class="card" type="button" data-xp="'+i+'"><div class="ph"><img loading="lazy" src="'+x.sm+'" alt="'+esc(x.title)+'" width="720" height="540"><span class="tagc">'+esc(T(CATS[x.cat]))+'</span></div><div class="in"><h3>'+esc(x.title)+'</h3><p>'+esc(x.short)+'</p><div class="meta"><span>'+ic('clock',15)+esc(x.dur)+'</span><span>'+ic('tag',15)+esc(x.price)+'</span></div><span class="more">'+T('btn_details')+ic('arrow',15)+'</span></div></button>';
+  };
+  var attrCard=function(a,i){
+    return '<button class="card over" type="button" data-attr="'+i+'"><div class="ph"><img loading="lazy" src="'+a.sm+'" alt="'+esc(a.title)+'"></div><div class="in"><h3>'+esc(a.title)+'</h3><p>'+esc(a.short)+'</p><span class="more">'+T('btn_view')+ic('arrow',15)+'</span></div></button>';
+  };
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-xp],[data-attr]');if(!b)return;
+    if(b.hasAttribute('data-xp')){var x=XP[+b.getAttribute('data-xp')];x.catName=T(CATS[x.cat]);openModal(x,'xp');}
+    else openModal(ATTR[+b.getAttribute('data-attr')],'attr');
+  });
+  var set=function(id,html){var el=document.getElementById(id);if(el)el.innerHTML=html;return el;};
+  var carousel=function(id,items,cardFn,label){
+    var el=document.getElementById(id);if(!el)return;
+    el.innerHTML='<div class="track" tabindex="0" role="region" aria-label="'+esc(label)+'">'+items.map(function(p){return cardFn(p[0],p[1]);}).join('')+'</div>'+ctrlHTML(label);
+    el.__init=false;initCarousel(el);
+  };
+
+  /* ===== render translatable lists ===== */
+  var tick='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+P.tick+'</svg>';
+  var GAL=[['palm-avenue','Palm avenue (Vaau Magu)','Sandy path under leaning coconut palms'],['sunset','Island sunset','Red sun setting over the ocean'],['kayak','Lagoon kayaking','Two people kayaking on turquoise water'],['papaya','Papaya farms','Rows of papaya trees heavy with fruit'],['heron','Grey heron','Grey heron on the sea wall'],['frangipani','Frangipani blooms','Pink and white frangipani flowers'],['banyan','Banyan tunnel','Path through hanging banyan roots'],['harbour','Harbour at night','Thoddoo harbour lit up at night'],['screwpine','Screwpine fruit','Ripe red and green screwpine fruit'],['street','Bougainvillea lane','Quiet island street with bougainvillea'],['golden-clouds','Golden evening','Golden clouds over the harbour'],['farmer','Watermelon harvest','Local farmer carrying a watermelon'],['mosque','Mosque at dusk','Mosque minaret against a golden sky'],['coconuts','King coconuts','Bunch of orange king coconuts on a palm'],['night-street','Evening lane','Quiet village lane in the evening'],['banana-flower','Banana groves','Banana flower and young bananas']];
+  var render=function(){
+    set('amen',(D.amen||['Air-conditioned rooms','Free Wi-Fi','Daily breakfast','Airport transfer help','Free bicycles','Snorkel gear']).map(function(a){return '<span>'+tick+esc(a)+'</span>';}).join(''));
+    var gal=GAL.map(function(x,i){var t=(D.gal&&D.gal[i])||[x[1],x[2]];return {src:'img/'+x[0]+'.jpg',sm:'img/sm/'+x[0]+'.jpg',cap:t[0],alt:t[1]};});
+    var gg=set('gallery-grid',gal.map(function(g,i){return '<button type="button" data-g="'+i+'" aria-label="'+esc(g.cap)+'"><img loading="lazy" src="'+g.sm+'" alt="'+esc(g.alt)+'"><span>'+esc(g.cap)+'</span></button>';}).join(''));
+    if(gg)gg.onclick=function(e){var b=e.target.closest('[data-g]');if(b)openLB(gal,+b.getAttribute('data-g'));};
+    var facts=[['Location','Alif Alif Atoll','About 67 km north-west of Malé'],['Size','About 1.6 × 1.2 km','Easy to explore by bicycle'],['People','Around 1,900','Residents at the 2022 census'],['Known for','Watermelons','The country’s largest watermelon grower'],['From the airport','About 1–1.5 hrs','By speedboat from Velana Airport'],['Best season','November – April','Dry season, sunny and calm · 27–30 °C all year']];
+    set('facts',(D.facts||facts).map(function(f){return '<div class="fact"><small>'+esc(f[0])+'</small><b>'+esc(f[1])+'</b><span>'+esc(f[2])+'</span></div>';}).join(''));
+    var hl=[['Fruit farms','Papaya, banana, watermelon, passion fruit and more, grown in the island’s fertile soil. On a farm visit you can pick fruit straight from the tree; always ask the farmer first.'],['Bikini beaches & sunsets','Sunrise Beach in the north-east is quieter. Sunset Beach on the west coast is larger, and its sunsets are a nightly highlight.'],['Beaches & marine life','Powdery white sand, warm turquoise water and beaches that are usually uncrowded. The reef sits just below the surface, with colourful coral, tropical fish, turtles, reef sharks and manta rays (mantas mostly November to March).'],['Evening fruit bats','At dusk, hundreds of fruit bats fly between the island’s trees, a memorable sight.'],['Centuries of history','Once an important trading hub valued for its farm produce. Before Islam reached the Maldives the island had Buddhist influences, and archaeological finds, including remains of Buddhist structures, suggest it played a key role in the country’s pre-Islamic era.'],['Everyday island life','Walk the village, see traditional fishing life and taste home-cooked Maldivian food.']];
+    set('highlights',(D.hl||hl).map(function(h){return '<div class="hl-item">'+ic('pin',20)+'<div><b>'+esc(h[0])+'</b><span>'+esc(h[1])+'</span></div></div>';}).join(''));
+    var tips=[['Dress code.','Swimwear is for the bikini beaches only. Away from the tourist beach, dress modestly and cover shoulders and knees.'],['Alcohol.','Not allowed on local islands, including Thoddoo. It is available on excursion boats or at resorts.'],['Fridays.','Shops and services close around midday for prayers.'],['Money.','There is an ATM. Carry some cash: US dollars and Maldivian rufiyaa are both used.'],['Health.','A health centre and pharmacy handle minor needs. Travel insurance is recommended.'],['Be respectful.','Ask before taking close-up photos of local people.']];
+    set('tips',(D.tips||tips).map(function(t){return '<li>'+tick+'<span><strong>'+esc(t[0])+'</strong> '+esc(t[1])+'</span></li>';}).join(''));
+    var pr=[['Visa','Free 30-day visa on arrival for most visitors. You need a passport valid 6+ months, a confirmed booking and the online traveller declaration (IMUGA).'],['Currency','Maldivian rufiyaa (MVR). US dollars are widely accepted and many places take cards.'],['Phone & internet','Buy a local SIM at the airport. Guesthouses, including Lagana Stay, offer free Wi-Fi.'],['Power','Type G plugs (UK style). Bring an adapter.'],['Weather','Warm all year, around 27–30 °C. Driest November to April.']];
+    set('practical',(D.pr||pr).map(function(p){return '<div><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></div>';}).join(''));
+    set('pack',(D.pack||['Light cotton clothes','Swimwear & cover-ups','Sandals','Reef-safe sunscreen','Hat & sunglasses','Dry bag for boat trips','Reusable water bottle','Seasickness tablets','Basic first-aid kit']).map(function(k){return '<span>'+esc(k)+'</span>';}).join(''));
+    /* rooms: unchanged content */
+    var rooms=[['Standard Double','Double bed · Private bathroom · A/C · Free Wi-Fi','$70','room-standard','Bright double room with a large bed, wooden floor and air conditioning'],['Garden Deluxe','King bed · Private garden terrace · A/C · TV','$80','room-garden','King bed facing glass doors that open onto a flowering garden terrace'],['Family Room','Sleeps 3–4 · Two beds · Garden view · A/C','$95','room-family','Spacious room with two large beds and doors open to a green garden']];
+    set('room-list',rooms.map(function(r,i){var t=(D.rooms&&D.rooms[i])||[r[0],r[1],r[4]];return '<article class="room rv"><div class="ph"><img loading="lazy" src="img/'+r[3]+'.jpg" alt="'+esc(t[2])+'" width="1000" height="750"></div><div class="in"><h3>'+esc(t[0])+'</h3><p class="meta">'+esc(t[1])+'</p><div class="foot"><span><small>'+T('room_from')+'</small> <strong>'+esc(r[2])+'</strong> <small>'+T('room_night')+'</small></span><a class="btn btn-green" href="#contact" data-room="'+esc(r[0])+'">'+T('room_book')+'</a></div></div></article>';}).join(''));
+    /* experiences */
+    var all=XP.map(function(x,i){return [x,i];});
+    carousel('xp-home',all.slice(0,8),xpCard,T('nav_exp'));
+    Object.keys(CATS).forEach(function(c){carousel('xp-'+c,all.filter(function(p){return p[0].cat===c;}),xpCard,T(CATS[c]));});
+    var cnt=function(c){return c==='all'?XP.length:XP.filter(function(x){return x.cat===c;}).length;};
+    $$('.chips-f button').forEach(function(b){var s=$('small',b);if(s)s.textContent=cnt(b.getAttribute('data-cat'));});
+    /* attractions */
+    carousel('attr',ATTR.map(function(a,i){return [a,i];}),attrCard,T('attr_eyebrow'));
+    /* season bar with localised month names */
+    var sb=document.getElementById('season');
+    if(sb){var kind=['dry','dry','dry','dry','mid','wet','wet','wet','wet','wet','mid','dry'],fmt;try{fmt=new Intl.DateTimeFormat(LANG,{month:'short'});}catch(e){fmt=null;}
+      sb.innerHTML=kind.map(function(k,m){var n=fmt?fmt.format(new Date(2026,m,15)):['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m];return '<div class="'+k+'"><i></i>'+esc(n)+'</div>';}).join('');}
+    reveal();
+  };
+
+  /* ===== experiences page filter ===== */
+  $$('.chips-f button').forEach(function(b){b.addEventListener('click',function(){
+    var c=b.getAttribute('data-cat');$$('.chips-f button').forEach(function(x){x.setAttribute('aria-pressed',x===b);});
+    $$('.xp-group').forEach(function(g){g.hidden=!(c==='all'||g.getAttribute('data-cat')===c);});
+    $$('.xp-group:not([hidden]) .carousel').forEach(function(el){el.__init=true;initCarousel(el);});
+  });});
+
+  $$('[data-jump]').forEach(function(a){a.addEventListener('click',function(){var b=$('.chips-f button[data-cat="'+a.getAttribute('data-jump')+'"]');if(b)b.click();});});
+  /* ===== booking form (home) ===== */
+  (function(){
+    var f=document.getElementById('bookForm');if(!f)return;
+    var countries='Afghanistan|Albania|Algeria|Andorra|Angola|Antigua and Barbuda|Argentina|Armenia|Australia|Austria|Azerbaijan|Bahamas|Bahrain|Bangladesh|Barbados|Belarus|Belgium|Belize|Benin|Bhutan|Bolivia|Bosnia and Herzegovina|Botswana|Brazil|Brunei|Bulgaria|Burkina Faso|Burundi|Cabo Verde|Cambodia|Cameroon|Canada|Central African Republic|Chad|Chile|China|Colombia|Comoros|Congo|Costa Rica|Côte d’Ivoire|Croatia|Cuba|Cyprus|Czechia|Democratic Republic of the Congo|Denmark|Djibouti|Dominica|Dominican Republic|Ecuador|Egypt|El Salvador|Equatorial Guinea|Eritrea|Estonia|Eswatini|Ethiopia|Fiji|Finland|France|Gabon|Gambia|Georgia|Germany|Ghana|Greece|Grenada|Guatemala|Guinea|Guinea-Bissau|Guyana|Haiti|Honduras|Hong Kong|Hungary|Iceland|India|Indonesia|Iran|Iraq|Ireland|Israel|Italy|Jamaica|Japan|Jordan|Kazakhstan|Kenya|Kiribati|Kosovo|Kuwait|Kyrgyzstan|Laos|Latvia|Lebanon|Lesotho|Liberia|Libya|Liechtenstein|Lithuania|Luxembourg|Macau|Madagascar|Malawi|Malaysia|Maldives|Mali|Malta|Marshall Islands|Mauritania|Mauritius|Mexico|Micronesia|Moldova|Monaco|Mongolia|Montenegro|Morocco|Mozambique|Myanmar|Namibia|Nauru|Nepal|Netherlands|New Zealand|Nicaragua|Niger|Nigeria|North Korea|North Macedonia|Norway|Oman|Pakistan|Palau|Palestine|Panama|Papua New Guinea|Paraguay|Peru|Philippines|Poland|Portugal|Qatar|Romania|Russia|Rwanda|Saint Kitts and Nevis|Saint Lucia|Saint Vincent and the Grenadines|Samoa|San Marino|São Tomé and Príncipe|Saudi Arabia|Senegal|Serbia|Seychelles|Sierra Leone|Singapore|Slovakia|Slovenia|Solomon Islands|Somalia|South Africa|South Korea|South Sudan|Spain|Sri Lanka|Sudan|Suriname|Sweden|Switzerland|Syria|Taiwan|Tajikistan|Tanzania|Thailand|Timor-Leste|Togo|Tonga|Trinidad and Tobago|Tunisia|Türkiye|Turkmenistan|Tuvalu|Uganda|Ukraine|United Arab Emirates|United Kingdom|United States|Uruguay|Uzbekistan|Vanuatu|Vatican City|Venezuela|Vietnam|Yemen|Zambia|Zimbabwe'.split('|');
+    var sel=document.getElementById('country');
+    countries.forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o);});
+    var kids=document.getElementById('kids'), agesWrap=document.getElementById('agesWrap');
+    kids.addEventListener('change',function(){agesWrap.hidden=kids.value==='0';});
+    var today=new Date().toISOString().slice(0,10), fin=document.getElementById('in'), fout=document.getElementById('out');
+    fin.min=today; fout.min=today;
+    fin.addEventListener('change',function(){fout.min=fin.value||today; if(fout.value&&fout.value<=fin.value) fout.value='';});
+    /* booking bar in the hero copies its values into the form */
+    var bb=document.getElementById('bookbar');
+    if(bb){var bi=$('[name=bin]',bb),bo=$('[name=bout]',bb);bi.min=today;bo.min=today;
+      bi.addEventListener('change',function(){bo.min=bi.value||today;if(bo.value&&bo.value<=bi.value)bo.value='';});
+      bb.addEventListener('submit',function(e){e.preventDefault();fin.value=bi.value;fout.value=bo.value;fout.min=fin.value||today;
+        document.getElementById('adults').value=$('[name=badults]',bb).value;document.getElementById('room').value=$('[name=broom]',bb).value;
+        document.getElementById('contact').scrollIntoView({behavior:reduce?'auto':'smooth'});setTimeout(function(){document.getElementById('who').focus({preventScroll:true});},reduce?0:700);});}
+    document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-room]');if(a){var r=document.getElementById('room');[].forEach.call(r.options,function(o){if(o.value===a.getAttribute('data-room'))r.value=o.value;});}});
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var out=document.getElementById('sent'), btn=document.getElementById('sendBtn');
+      var party=f.adults.value+' adult(s)'+(f.kids.value!=='0'?', '+f.kids.value+' child(ren)'+(f.ages.value?' aged '+f.ages.value:''):'');
+      var data={Room:f.room.value,Guests:party,'Check-in':f['in'].value,'Check-out':f.out.value,Name:f.who.value,Country:f.country.value,Email:f.email.value,Phone:f.phone.value};
+      if(f.notes&&f.notes.value)data.Notes=f.notes.value;
+      var lines=Object.keys(data).map(function(k){return k+': '+data[k];}).join('\n');
+      var msg='Hello Lagana Stay Thoddoo! I would like to book:\n'+lines;
+      var mail='mailto:'+CONTACT.email+'?subject='+encodeURIComponent('Booking request: '+f.room.value+', '+f['in'].value)+'&body='+encodeURIComponent(msg);
+      var choices='<div class="row"><a class="btn btn-rust btn-sm" href="'+mail+'">'+T('f_by_email')+'</a><a class="btn btn-wa btn-sm" href="'+waText(msg)+'" target="_blank" rel="noopener">'+T('f_by_wa')+'</a></div>';
+      var fallback=function(){out.innerHTML=T('f_ready')+choices; out.hidden=false; btn.disabled=false; btn.textContent=T('f_send');};
+      if(!real(CONTACT.email)||!window.fetch){fallback();return;}
+      btn.disabled=true; btn.textContent=T('f_sending');
+      data._subject='New booking request: '+f.room.value+' ('+f['in'].value+' to '+f.out.value+')';
+      data._replyto=f.email.value; data._template='table'; data._captcha='false';
+      fetch('https://formsubmit.co/ajax/'+encodeURIComponent(CONTACT.email),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+        .then(function(r){return r.json();})
+        .then(function(j){ if(String(j.success)!=='true') throw 0;
+          out.innerHTML=T('f_thanks').replace('{name}',esc(f.who.value));
+          out.hidden=false; f.reset(); agesWrap.hidden=true; btn.disabled=false; btn.textContent=T('f_send'); })
+        .catch(fallback);
+    });
+  })();
+
+  /* hide review cards until real reviews are pasted in */
+  (function(){var r=document.getElementById('reviews');if(!r)return;var real=$$('figure',r).filter(function(f){return f.textContent.indexOf('[')<0;});
+    $$('figure',r).forEach(function(f){if(f.textContent.indexOf('[')>-1)f.remove();});if(!real.length)r.hidden=true;
+    $$('a[href="#reviews"]').forEach(function(a){if(!real.length)a.remove();});})();
+
+  /* ===== language switcher ===== */
+  (function(){
+    var FONTS={ar:'family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700'};
+    var loaded={};
+    var btn=$('.lang-btn'), menu=$('.lang-menu'), row=$('.lang-row'), cur=$('.lang-cur');
+    menu.innerHTML=LANGS.map(function(l){return '<button type="button" role="menuitemradio" data-lang="'+l[0]+'" lang="'+l[0]+'"><span>'+l[1]+'</span><small>'+l[0].toUpperCase()+'</small></button>';}).join('');
+    row.innerHTML=LANGS.map(function(l){return '<button type="button" data-lang="'+l[0]+'" lang="'+l[0]+'">'+l[1]+'</button>';}).join('');
+    var openMenu=function(o){menu.hidden=!o;btn.setAttribute('aria-expanded',o);};
+    btn.addEventListener('click',function(e){e.stopPropagation();openMenu(menu.hidden);});
+    document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.lang'))openMenu(false);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')openMenu(false);});
+    var apply=function(code,save){
+      if(!I18N[code])code='en'; LANG=code; D=code==='en'?{}:I18N[code];
+      var h=document.documentElement; h.lang=code; h.dir=code==='ar'?'rtl':'ltr';
+      if(FONTS[code]&&!loaded[code]){loaded[code]=1;var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+FONTS[code]+'&display=swap';document.head.appendChild(l);}
+      $$('[data-i18n]').forEach(function(el){el.innerHTML=T(el.getAttribute('data-i18n'));});
+      $$('[data-i18n-ph]').forEach(function(el){el.placeholder=T(el.getAttribute('data-i18n-ph'));});
+      $$('[data-i18n-alt]').forEach(function(el){el.alt=T(el.getAttribute('data-i18n-alt'));});
+      $$('[data-i18n-aria]').forEach(function(el){el.setAttribute('aria-label',T(el.getAttribute('data-i18n-aria')));});
+      $$('#room option,#broom option').forEach(function(o,i){var k=i%3;o.textContent=(D.rooms&&D.rooms[k])?D.rooms[k][0]:o.value;});
+      render();
+      if(mb) mb.setAttribute('aria-label',hdr.classList.contains('open')?T('menu_close'):T('menu_open'));
+      cur.textContent=code.toUpperCase();
+      $$('[data-lang]').forEach(function(b){var on=b.getAttribute('data-lang')===code;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});
+      if(save){try{if(localStorage.getItem('lagana-consent')==='all')localStorage.setItem('lagana-lang',code);}catch(e){}}
+    };
+    $$('[data-lang]').forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-lang'),true);openMenu(false);});});
+    var pick=null;
+    try{var q=new URLSearchParams(location.search).get('lang');if(q&&I18N[q])pick=q;}catch(e){}
+    if(!pick){try{var sv=localStorage.getItem('lagana-lang');if(sv&&I18N[sv])pick=sv;}catch(e){}}
+    if(!pick){var nl=(navigator.languages||[navigator.language||'en']);for(var i=0;i<nl.length&&!pick;i++){var c=String(nl[i]).slice(0,2).toLowerCase();if(I18N[c])pick=c;}}
+    apply(pick||'en',false);
+  })();
+
+  var PAGES={rooms:'index.html#rooms',contact:'index.html#contact',gallery:'index.html#gallery',faq:'index.html#faq',experiences:'experiences.html',thoddoo:'thoddoo.html','getting-here':'thoddoo.html#getting-here'};
+  var here=function(id){var p=PAGES[id]||('#'+id);var file=p.split('#')[0];var cur=(location.pathname.split('/').pop()||'index.html');if(file===cur&&p.indexOf('#')>-1)return '#'+p.split('#')[1];return p;};
+
+  /* ===== Chat assistant: edit answers in the FAQ list below ===== */
+  (function(){
+    var launch=document.querySelector('.cb-launch'), panel=document.getElementById('cbPanel'), log=document.getElementById('cbLog'), form=document.getElementById('cbForm'), inp=document.getElementById('cbIn');
+    var WA=function(t){return '<a href="'+LINKS.whatsapp+'" target="_blank" rel="noopener">'+(t||'message us on WhatsApp')+'</a>';};
+    var GO=function(id,t){if(id==='activities')id='experiences';return '<a href="'+here(id)+'" data-close>'+t+'</a>';};
+    var FAQ=[
+      {id:'season',label:'Best time to visit',k:['best time','when','season','month','weather','rain','rainy','monsoon','temperature','hot','climate','sunny','december','january','february','march','april','may','june','july','august','september','october','november','visit'],
+       a:'<p>Thoddoo is warm all year, around <b>27–30 °C</b>.</p><ul><li><b>December – April:</b> dry season, sunny with calm seas and the clearest water. Peak time, so book early.</li><li><b>Late April, May and late November:</b> great value, still lots of sunshine.</li><li><b>May – November:</b> green season with some showers and windier days, but quieter and lower prices.</li></ul><p>Manta rays are seen most from November to March.</p>',rel:['transfer','activities','pack']},
+      {id:'transfer',label:'Getting to Thoddoo',k:['get','getting','reach','arrive','arrival','transfer','speedboat','speed boat','boat','ferry','airport','male','malé','velana','how far','distance','journey','travel to','pickup','pick up','jetty','speedboat','ferry','transfer','transfers','the speedboat','speedboat cost','speedboat price','boat cost','boat price','transfer cost','transfer price','cost of transfer'],
+       a:'<p>Thoddoo is about <b>1 hr 20 by speedboat</b> from Velana International Airport (Malé). We book your transfer and meet you at the Thoddoo jetty.</p><ul><li><b>Shared speedboat:</b> $35 per person, one way. Daily.</li><li><b>Private speedboat:</b> about 1 hr, any time. Ask us for a quote.</li><li><b>Public ferry:</b> cheapest, several hours, a few days a week, no Friday service.</li></ul><p>See the full '+GO('getting-here','transfer guide')+'.</p>',rel:['timetable','late','price']},
+      {id:'timetable',label:'Speedboat timetable',k:['timetable','schedule','time','times','depart','departure','leave','leaving','return','back to airport','what time','last boat','first boat'],
+       a:'<p>Shared speedboat, every day:</p><ul><li><b>Malé airport → Thoddoo:</b> 10:15 and 16:00</li><li><b>Thoddoo → Malé airport:</b> 06:45 and 13:00 (Fridays 14:00 instead of 13:00)</li></ul><p>Times depend on the weather and can change. Book 2–3 days ahead and we will confirm your seat.</p>',rel:['late','transfer','price']},
+      {id:'late',label:'Arriving late',k:['late','lands','landing','land at','flight lands','pm','night','evening','missed','miss','after 4','after 16','delay','delayed','overnight','early flight','early morning'],
+       a:'<p>The last shared speedboat leaves the airport at <b>16:00</b>. If you land later, you can take a <b>private speedboat</b> or spend one night near the airport and join the morning boat.</p><p>For early flights home, the 06:45 boat reaches the airport in good time. Send us your flight times and we will plan it for you.</p>',rel:['transfer','timetable','human']},
+      {id:'price',label:'Room prices',k:['price','prices','rate','rates','cost','how much','cheap','expensive','per night','budget','room','rooms','availability','available','deluxe','family room','standard','double','king'],
+       a:'<p>Our rooms, per night:</p><ul><li><b>Standard Double</b> from $70</li><li><b>Garden Deluxe</b> from $80</li><li><b>Family Room</b> from $95 (sleeps 3–4)</li></ul><p>All rooms have air conditioning, private bathroom and free Wi-Fi, with breakfast included. Check '+GO('rooms','the rooms')+' or '+GO('contact','send your dates')+' for availability.</p>',rel:['book','breakfast','tax']},
+      {id:'book',label:'How to book',k:['book','booking','reserve','reservation','pay','payment','deposit','card','cancel','cancellation','refund','confirm','direct'],
+       a:'<p>Book direct with our family for the best rate: fill in the '+GO('contact','booking form')+' or '+WA()+'. We reply within a few hours with availability, the total price and our payment and cancellation terms.</p>',rel:['price','human','tax']},
+      {id:'tax',label:'Taxes',k:['tax','taxes','green tax','fee','fees','service charge','gst','tgst','extra charge'],
+       a:'<p>The Maldives government charges a <b>Green Tax</b> per guest per night, and tourism tax applies to accommodation. We will show every charge clearly in your quote, so there are no surprises.</p>',rel:['book','price']},
+      {id:'visa',label:'Visa & entry',k:['visa','passport','entry','immigration','imuga','declaration','arrival card','enter','border','requirements','document','documents'],
+       a:'<p>Most visitors get a <b>free 30-day tourist visa on arrival</b>. You will need:</p><ul><li>A valid passport (many airlines ask for 6 months validity)</li><li>A confirmed hotel or guesthouse booking</li><li>A return or onward ticket</li><li>The free online traveller declaration on the official <b>IMUGA</b> portal, within 96 hours before you arrive</li></ul><p>Rules can change, so please check with Maldives Immigration before you travel.</p>',rel:['money','transfer','pack']},
+      {id:'money',label:'Money & ATM',k:['money','currency','cash','atm','dollar','dollars','usd','rufiyaa','mvr','exchange','bank','credit card','debit','pay by card'],
+       a:'<p>The local currency is the <b>Maldivian rufiyaa (MVR)</b>, and US dollars are widely accepted. Thoddoo has an <b>ATM</b>, but carry some cash, as small shops may be cash only and card payments can have minimums.</p>',rel:['friday','price']},
+      {id:'dress',label:'Dress code',k:['dress','wear','clothes','clothing','bikini','swimsuit','swimwear','cover','modest','shorts','what to wear'],
+       a:'<p>Thoddoo is a local island, so:</p><ul><li><b>Swimwear and bikinis</b> are for the tourist (bikini) beaches only.</li><li>In the village, please cover <b>shoulders and knees</b>. Light cotton tops, sarongs or loose trousers are perfect.</li></ul>',rel:['beach','alcohol','pack']},
+      {id:'beach',label:'Beaches',k:['beach','beaches','swim','swimming','sunset beach','sunrise beach','bikini beach','sand','lagoon','sunset','sunrise'],
+       a:'<p>Thoddoo has two tourist beaches where swimwear is welcome: <b>Sunrise Beach</b> in the north-east, quiet and close to the village, and <b>Sunset Beach</b> on the west, larger, with beautiful sunsets every evening. The water is warm, clear and turquoise, with the reef close to shore.</p>',rel:['activities','dress','season']},
+      {id:'alcohol',label:'Alcohol',k:['alcohol','beer','wine','drink','drinks','bar','cocktail','liquor','pork'],
+       a:'<p>Alcohol is not allowed on local islands, including Thoddoo, and cannot be brought in. If you would like a drink, we can arrange an excursion boat or a day trip to a resort.</p>',rel:['activities','food']},
+      {id:'food',label:'Food & breakfast',k:['food','breakfast','dinner','lunch','meal','meals','eat','restaurant','cafe','vegetarian','vegan','halal','diet','allergy','cook','cooking','maldivian food','fruit'],
+       a:'<p><b>Breakfast is included</b>, Maldivian style: mas huni (tuna, coconut and chilli) with warm roshi, plus fresh island fruit. Our family kitchen also cooks local dishes like grilled reef fish and tuna curry. Tell us about any dietary needs and we will gladly cook for you. Thoddoo also has several small cafés.</p>',rel:['price','activities']},
+      {id:'activities',label:'Things to do',k:['things to do','what to do','what can we do','what can i do','activity','activities','excursion','excursions','trip','trips','tour','tours','snorkel','snorkelling','snorkeling','dive','diving','scuba','manta','mantas','shark','sharks','turtle','turtles','dolphin','dolphins','fishing','sandbank','kayak','romantic','cycle','cycling','bike','bicycle','farm','farms'],
+       a:'<p>We arrange every trip with trusted local crews:</p><ul><li>Snorkelling (day and night) with turtles and reef fish</li><li>Scuba diving with local dive centres</li><li>Manta and shark trips (mantas mostly November–March)</li><li>Dolphin watching at sunset</li><li>Fishing, sandbank trips and romantic dinners</li><li>Free bicycles to explore the farms and village</li></ul><p>See all '+GO('experiences','experiences')+'.</p>',rel:['season','beach','book']},
+      {id:'wifi',label:'Wi-Fi & SIM',k:['wifi','wi-fi','internet','sim','esim','data','mobile','phone signal','4g','5g','network','connection'],
+       a:'<p>We offer <b>free Wi-Fi</b>. Mobile coverage on Thoddoo is good, and you can buy a local SIM or eSIM (Ooredoo or Dhiraagu) at the airport for reliable data.</p>',rel:['power','pack']},
+      {id:'power',label:'Plugs & power',k:['plug','plugs','socket','power','adapter','adaptor','voltage','electric','charger','charging'],
+       a:'<p>The Maldives uses <b>Type G plugs</b> (UK style, three square pins), 230 V. Please bring an adapter if your devices use a different plug.</p>',rel:['pack','wifi']},
+      {id:'pack',label:'What to pack',k:['pack','packing','bring','luggage','suitcase','sunscreen','what should i bring','essentials'],
+       a:'<p>Pack light: cotton clothes, swimwear and a cover-up, sandals, <b>reef-safe sunscreen</b>, hat and sunglasses, a dry bag for boat trips, a reusable water bottle, seasickness tablets and a small first-aid kit. We provide snorkel gear and bicycles.</p>',rel:['dress','power','season']},
+      {id:'friday',label:'Fridays',k:['friday','fridays','prayer','prayers','closed','open','shops','shop','opening hours','ramadan','holiday'],
+       a:'<p>On <b>Fridays</b>, shops and services close around midday for prayers, and the public ferry does not run. The shared speedboat back to the airport leaves at 14:00 instead of 13:00. During Ramadan, cafés and shops may keep shorter hours.</p>',rel:['timetable','money']},
+      {id:'health',label:'Health & safety',k:['health','hospital','doctor','clinic','pharmacy','medicine','sick','emergency','insurance','safe','safety','secure','crime','mosquito','vaccine','vaccination'],
+       a:'<p>Thoddoo is a friendly, quiet and safe island. There is a <b>health centre and pharmacy</b> for minor needs; serious cases go to Malé, so we recommend travel insurance. Bring insect repellent for the evenings.</p>',rel:['visa','pack']},
+      {id:'family',label:'Travelling with kids',k:['kid','kids','child','children','baby','babies','infant','family','families','toddler','cot','crib'],
+       a:'<p>Families are very welcome! Our <b>Family Room</b> sleeps 3–4, the beaches are calm and shallow, and children love the bicycle rides and farm visits. Add your children and their ages in the '+GO('contact','booking form')+' and we will prepare everything.</p>',rel:['price','activities','book']},
+      {id:'island',label:'About Thoddoo',k:['thoddoo','island','where','location','located','atoll','alif','map','about','farm island','watermelon','population','history'],
+       a:'<p>Thoddoo is in <b>Alif Alif Atoll</b>, about 67 km north-west of Malé. It is the Maldives\' green farming island, famous for watermelons, papaya and bananas, with white beaches, a rich reef and around 1,900 friendly residents. '+GO('thoddoo','Discover Thoddoo')+'.</p>',rel:['beach','activities','transfer']},
+      {id:'human',label:'Talk to a person',k:['human','person','someone','staff','owner','contact','call','phone','email','whatsapp','viber','talk','speak','help','agent'],
+       a:'<p>Of course! '+WA('Message our family on WhatsApp')+', or use the '+GO('contact','contact form')+'. We usually reply within a few hours.</p>',rel:['book','price']}
+    ];
+    var BY={}; FAQ.forEach(function(f){BY[f.id]=f;});
+    var START=['season','transfer','price','visa','activities','dress'];
+    var norm=function(t){return (' '+t.toLowerCase().replace(/[^a-z0-9é\s-]/g,' ').replace(/\s+/g,' ')+' ');};
+    var match=function(t){
+      var n=norm(t),best=null,score=0;
+      FAQ.forEach(function(f){var sc=0;f.k.forEach(function(k){if(n.indexOf(' '+k+' ')>-1||(k.length>4&&n.indexOf(k)>-1))sc+=k.indexOf(' ')>-1?3:1;});if(sc>score){score=sc;best=f;}});
+      return best;
+    };
+    var add=function(cls,html){var d=document.createElement('div');d.className='cb-msg '+cls;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;};
+    var chips=function(ids){var c=document.createElement('div');c.className='cb-chips';ids.forEach(function(id){var f=BY[id];if(!f)return;var b=document.createElement('button');b.type='button';b.textContent=f.label;b.addEventListener('click',function(){c.remove();ask(f.label,f);});c.appendChild(b);});log.appendChild(c);log.scrollTop=log.scrollHeight;};
+    var reply=function(html,rel){var t=document.createElement('div');t.className='cb-typing';t.innerHTML='<i></i><i></i><i></i>';log.appendChild(t);log.scrollTop=log.scrollHeight;
+      setTimeout(function(){t.remove();add('cb-bot',html);if(rel)chips(rel);},550);};
+    var ask=function(text,forced){
+      add('cb-me',esc(text));
+      var n=norm(text);
+      if(!forced&&/ (hi|hello|hey|salam|assalamu|good morning|good evening) /.test(n)&&n.length<26){reply('<p>Hello and welcome! How can I help you plan your stay on Thoddoo?</p>',START);return;}
+      if(!forced&&/ (thanks|thank you|thx|great|perfect|ok thanks|shukuriyya) /.test(n)){reply('<p>You are very welcome! Anything else I can help with?</p>',['book','human']);return;}
+      var f=forced||(/(^|\D)(1[0-2]|[4-9]) ?(pm|p\.m)/.test(text.toLowerCase())&&/land|arriv|flight|reach/.test(text.toLowerCase())?BY.late:null)||match(text);
+      if(f){reply(f.a,f.rel);}else{reply('<p>Good question! I don\'t have the answer to that one here, but our family will gladly help. '+WA('Ask us on WhatsApp')+' or use the '+GO('contact','contact form')+'.</p><p>Or choose a topic:</p>',START);}
+    };
+    var opened=false;
+    var open=function(o){panel.hidden=!o;launch.setAttribute('aria-expanded',o);
+      if(o&&!opened){opened=true;add('cb-bot','<p><b>Hello, and welcome to Lagana Stay!</b></p><p>I can answer common questions about your trip to Thoddoo. Choose a topic or type your question.</p>');chips(START);}
+      if(o&&window.matchMedia('(min-width:601px)').matches)inp.focus(); if(!o)launch.focus();};
+    launch.addEventListener('click',function(){open(true);});
+    panel.querySelector('.cb-x').addEventListener('click',function(){open(false);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)open(false);});
+    log.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-close]');if(a&&window.matchMedia('(max-width:600px)').matches)open(false);});
+    form.addEventListener('submit',function(e){e.preventDefault();var t=inp.value.trim();if(!t)return;inp.value='';ask(t);});
+  })();
+
+  /* ===== privacy notice, direct-booking offer and modern touches ===== */
+  (function(){
+    var store={get:function(k,ss){try{return (ss?sessionStorage:localStorage).getItem(k);}catch(e){return null;}},set:function(k,v,ss){try{(ss?sessionStorage:localStorage).setItem(k,v);}catch(e){}}};
+    /* scroll progress + back to top */
+    var prog=document.createElement('div');prog.className='progress';prog.setAttribute('aria-hidden','true');document.body.appendChild(prog);
+    var top=document.createElement('button');top.type='button';top.className='to-top';top.setAttribute('aria-label',T('top'));top.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';document.body.appendChild(top);
+    top.addEventListener('click',function(){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});});
+    var depth=0;
+    var sc=function(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight,p=m>0?window.scrollY/m:0;depth=Math.max(depth,p);prog.style.transform='scaleX('+p+')';top.classList.toggle('show',window.scrollY>900);if(depth>.45)maybeOffer('scroll');};
+    window.addEventListener('scroll',sc,{passive:true});
+    /* live time on Thoddoo (UTC+5) */
+    var clk=document.getElementById('tclock');
+    if(clk){var tick2=function(){var d=new Date(Date.now()+(new Date().getTimezoneOffset()+300)*60000);clk.textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);};tick2();setInterval(tick2,20000);}
+    /* share buttons */
+    document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-share]');if(!b)return;var url=location.href.split('#')[0],t=document.title;
+      if(navigator.share){navigator.share({title:t,url:url}).catch(function(){});}
+      else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){var o=b.textContent;b.textContent=T('copied');setTimeout(function(){b.innerHTML=b.__h;},1800);});b.__h=b.innerHTML;}});
+    /* privacy notice */
+    var ck=null;
+    if(!store.get('lagana-consent')){
+      ck=document.createElement('section');ck.className='ck';ck.setAttribute('role','dialog');ck.setAttribute('aria-live','polite');ck.setAttribute('aria-label',T('ck_t'));
+      ck.innerHTML='<div class="ck-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-5-5 4 4 0 0 1-4-4z"/><circle cx="8.5" cy="11" r="1"/><circle cx="12" cy="16" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></div><div class="ck-tx"><b data-i18n="ck_t">'+T('ck_t')+'</b><p data-i18n="ck_p">'+T('ck_p')+'</p></div><div class="ck-act"><button type="button" class="btn btn-line btn-sm" data-ck="essential" data-i18n="ck_essential">'+T('ck_essential')+'</button><button type="button" class="btn btn-green btn-sm" data-ck="all" data-i18n="ck_accept">'+T('ck_accept')+'</button></div>';
+      document.body.appendChild(ck);requestAnimationFrame(function(){ck.classList.add('in');});
+      $$('[data-ck]',ck).forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-ck');store.set('lagana-consent',v);if(v==='all')store.set('lagana-lang',LANG);ck.classList.remove('in');setTimeout(function(){ck.remove();ck=null;if(pending)maybeOffer('after-consent');},350);});});
+    }
+    /* direct-booking offer: once per visit, after 15 seconds or halfway down the page */
+    var pending=false, shown=store.get('lagana-offer',true);
+    var busy=function(){return modal.open||lb.open||(document.getElementById('cbPanel')&&!document.getElementById('cbPanel').hidden)||document.querySelector('.hdr.open')||document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);};
+    var dp=document.createElement('dialog');dp.className='offer';dp.setAttribute('aria-labelledby','dpTitle');document.body.appendChild(dp);
+    var book=PAGE==='home'?'#contact':'index.html#contact';
+    var tk='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+    var fill=function(){dp.innerHTML='<button class="m-x" type="button" aria-label="'+esc(T('close'))+'">'+ic('x',20)+'</button><div class="offer-ph"><img src="img/sm/room-garden.jpg" alt="" width="720" height="540"><span class="offer-badge">'+T('dp_eyebrow')+'</span></div><div class="offer-in"><h2 id="dpTitle">'+T('dp_h')+'</h2><p>'+T('dp_p')+'</p><ul>'+['dp_1','dp_2','dp_3','dp_4'].map(function(k){return '<li>'+tk+'<span>'+T(k)+'</span></li>';}).join('')+'</ul><div class="offer-cta"><a class="btn btn-rust" href="'+book+'" data-go>'+T('dp_btn')+'</a><a class="btn btn-wa" href="'+waText('Hello Lagana Stay! I would like to book directly. My dates are: ')+'" target="_blank" rel="noopener">'+ic('wa',18)+'WhatsApp</a></div><button type="button" class="offer-later">'+T('dp_later')+'</button></div>';
+      $('.m-x',dp).addEventListener('click',function(){dp.close();});$('.offer-later',dp).addEventListener('click',function(){dp.close();});$('[data-go]',dp).addEventListener('click',function(){dp.close();});};
+    dp.addEventListener('click',function(e){if(e.target===dp)dp.close();});
+    dp.addEventListener('close',function(){document.documentElement.style.overflow='';});
+    var maybeOffer=function(){if(shown)return;if(ck||busy()){pending=true;setTimeout(function(){if(!shown&&!ck&&!busy())maybeOffer();},6000);return;}
+      shown='1';store.set('lagana-offer','1',true);fill();document.documentElement.style.overflow='hidden';dp.showModal();var b=$('.btn-rust',dp);if(b)b.focus({preventScroll:true});dp.scrollTop=0;};
+    setTimeout(function(){maybeOffer('timer');},15000);
+    sc();
+  })();
+})();

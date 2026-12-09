@@ -1,0 +1,19 @@
+# Photo credits
+
+Photos of Lagana Stay, its rooms and Thoddoo island (`img/*.jpg`, `video/`) belong to Lagana Stay Thoddoo.
+
+Excursion and transport photos in `img/exp/` are from [Pexels](https://www.pexels.com/license/) (free for commercial use, no attribution required):
+
+| File | Pexels photo |
+|---|---|
+| turtle.jpg | https://www.pexels.com/photo/13010773/ |
+| manta.jpg | https://www.pexels.com/photo/26508365/ |
+| nurse-shark.jpg | https://www.pexels.com/photo/8019037/ |
+| whale-shark.jpg | https://www.pexels.com/photo/7001492/ |
+| sandbank.jpg | https://www.pexels.com/photo/15923578/ |
+| island-hopping.jpg | https://www.pexels.com/photo/28843918/ |
+| scuba.jpg | https://www.pexels.com/photo/28584677/ |
+| fishing.jpg | https://www.pexels.com/photo/39486270/ |
+| beach-dinner.jpg | https://www.pexels.com/photo/5864611/ |
+| speedboat.jpg | https://www.pexels.com/photo/40408061/ |
+| private-boat.jpg | https://www.pexels.com/photo/40408065/ |
