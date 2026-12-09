@@ -740,3 +740,7 @@ form.bform > *{min-width:0}
   .guide .gbox{display:flex;flex-direction:column}
   .guide .gbox.green ul,.guide .gbox .plan-list{flex:1;align-content:space-between}
 }
+
+.btn-icon{width:50px;padding:0;background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.35)}
+.btn-icon:hover{background:var(--gold);color:var(--deep);border-color:var(--gold)}
+@media (max-width:600px){.book .row .btn-icon{width:48px;flex:0 0 48px}}
