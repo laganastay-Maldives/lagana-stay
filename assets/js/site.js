@@ -9,7 +9,7 @@
     email:'info@laganamaldives.com', // booking requests are sent here
     instagram:'[HANDLE]',         // e.g. laganastay
     facebook:'[PAGE]',            // e.g. laganastay
-    designer:'[DESIGNER-EMAIL]'   // website designer's email (footer credit link)
+    designer:'rashidmohmednk@gmail.com'   // website designer's email (footer credit link)
   };
   var real=function(v){return String(v).indexOf('[')<0;};
   var LINKS={whatsapp:'https://wa.me/'+CONTACT.whatsapp,viber:'viber://chat?number=%2B'+CONTACT.viber,instagram:'https://instagram.com/'+CONTACT.instagram,facebook:'https://facebook.com/'+CONTACT.facebook,email:'mailto:'+CONTACT.email,designer:real(CONTACT.designer)?'mailto:'+CONTACT.designer+'?subject='+encodeURIComponent('Website enquiry (via Lagana Stay)'):'#',phone:'tel:'+CONTACT.phone.replace(/[^+\d]/g,'')};
