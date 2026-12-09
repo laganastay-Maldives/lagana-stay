@@ -72,7 +72,8 @@
   };
   wireLinks();
   /* hide contact links that still have placeholder details */
-  var KEYS={whatsapp:1,viber:1,instagram:1,facebook:1,email:1,designer:1};
+  var KEYS={whatsapp:1,viber:1,email:1,designer:1};
+  [].forEach.call(document.querySelectorAll('[data-link=instagram],[data-link=facebook]'),function(a){if(!real(CONTACT[a.getAttribute('data-link')])){a.removeAttribute('target');a.href='#contact';a.addEventListener('click',function(e){e.preventDefault();});}});
   /* hide the address until a real one is added (translations keep the [Address] placeholder) */
   [].forEach.call(document.querySelectorAll('[data-i18n=ct_addr]'),function(el){var li=el.closest('li');if(li)li.setAttribute('data-addr','');});
   [].forEach.call(document.querySelectorAll('[data-link]'),function(a){var k=a.getAttribute('data-link');if(KEYS[k]&&!real(CONTACT[k])){var li=a.closest('li');(li&&!li.closest('.social')?li:a).hidden=true;}});
