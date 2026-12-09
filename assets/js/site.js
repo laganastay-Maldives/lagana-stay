@@ -357,7 +357,10 @@
 
   /* hide review cards until real reviews are pasted in */
   (function(){var r=document.getElementById('reviews');if(!r)return;var real=$$('figure',r).filter(function(f){return f.textContent.indexOf('[')<0;});
-    $$('figure',r).forEach(function(f){if(f.textContent.indexOf('[')>-1)f.remove();});if(!real.length)r.hidden=true;
+    $$('figure',r).forEach(function(f){if(f.textContent.indexOf('[')>-1)f.remove();});if(!real.length)r.classList.add('no-reviews');
+    var sw=document.getElementById('shareWa'),sm=document.getElementById('shareMail');
+    if(sw)sw.addEventListener('click',function(){sw.href='https://wa.me/'+CONTACT.whatsapp+'?text='+encodeURIComponent(T('share_msg'));});
+    if(sm)sm.addEventListener('click',function(){sm.href='mailto:'+CONTACT.email+'?subject='+encodeURIComponent(T('share_subj'))+'&body='+encodeURIComponent(T('share_msg'));});
     $$('a[href="#reviews"]').forEach(function(a){if(!real.length)a.remove();});})();
 
   /* ===== language switcher ===== */
