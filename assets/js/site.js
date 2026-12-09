@@ -97,6 +97,13 @@
   var rvo='IntersectionObserver' in window&&!reduce?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rvo.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'}):null;
   var reveal=function(){$$('.rv:not(.in)').forEach(function(el){if(rvo)rvo.observe(el);else el.classList.add('in');});};
 
+  /* ===== home hero background video: small file on phones, full HD on larger screens ===== */
+  (function(){var v=document.querySelector('video.hero-video');if(!v)return;
+    var small=window.matchMedia('(max-width:760px)').matches||(navigator.connection&&navigator.connection.saveData);
+    v.src=v.getAttribute(small?'data-src-sm':'data-src');v.muted=true;
+    if(reduce){v.removeAttribute('autoplay');v.pause();return;}
+    var pl=v.play();if(pl&&pl.catch)pl.catch(function(){});
+  })();
   /* ===== video reels ===== */
   (function(){
     var box=$('.reels'); if(!box)return;
