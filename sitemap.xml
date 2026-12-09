@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.laganamaldives.com/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://www.laganamaldives.com/img/room-garden.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.laganamaldives.com/img/room-standard.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.laganamaldives.com/img/room-family.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.laganamaldives.com/img/palm-avenue.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.laganamaldives.com/img/sunset.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.laganamaldives.com/experiences.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://www.laganamaldives.com/img/exp/manta.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.laganamaldives.com/img/exp/turtle.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.laganamaldives.com/img/exp/whale-shark.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.laganamaldives.com/img/exp/sandbank.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.laganamaldives.com/thoddoo.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://www.laganamaldives.com/img/sunset.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.laganamaldives.com/img/papaya.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.laganamaldives.com/img/harbour.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.laganamaldives.com/img/banyan.jpg</image:loc></image:image>
+  </url>
+</urlset>

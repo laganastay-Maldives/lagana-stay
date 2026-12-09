@@ -73,6 +73,8 @@
   wireLinks();
   /* hide contact links that still have placeholder details */
   var KEYS={whatsapp:1,viber:1,instagram:1,facebook:1,email:1,designer:1};
+  /* hide the address until a real one is added (translations keep the [Address] placeholder) */
+  [].forEach.call(document.querySelectorAll('[data-i18n=ct_addr]'),function(el){var li=el.closest('li');if(li)li.setAttribute('data-addr','');});
   [].forEach.call(document.querySelectorAll('[data-link]'),function(a){var k=a.getAttribute('data-link');if(KEYS[k]&&!real(CONTACT[k])){var li=a.closest('li');(li&&!li.closest('.social')?li:a).hidden=true;}});
 
   /* ===== header ===== */
@@ -333,6 +335,7 @@
       $$('[data-i18n-aria]').forEach(function(el){el.setAttribute('aria-label',T(el.getAttribute('data-i18n-aria')));});
       $$('#room option,#broom option').forEach(function(o,i){var k=i%3;o.textContent=(D.rooms&&D.rooms[k])?D.rooms[k][0]:o.value;});
       render();
+      $$('li[data-addr]').forEach(function(li){li.hidden=li.textContent.indexOf('[')>-1;});
       if(mb) mb.setAttribute('aria-label',hdr.classList.contains('open')?T('menu_close'):T('menu_open'));
       cur.textContent=code.toUpperCase();
       $$('[data-lang]').forEach(function(b){var on=b.getAttribute('data-lang')===code;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});
