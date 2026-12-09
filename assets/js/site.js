@@ -157,12 +157,12 @@
     var tip=it.tip?'<p class="m-note"><b>'+T('lbl_tip')+'</b> '+esc(it.tip)+'</p>':'';
     var note=kind==='xp'?'<p class="m-note">'+T('price_note')+(it.note?' '+esc(it.note):'')+'</p>':'';
     var msg=(kind==='xp'?'Hello Lagana Stay! I would like to ask about: ':'Hello Lagana Stay! A question about ')+(it.waTitle||it.title);
-    var cta='<div class="m-cta"><a class="btn btn-wa" href="'+waText(msg)+'" target="_blank" rel="noopener">'+ic('wa',18)+T(kind==='xp'?'btn_arrange':'btn_ask')+'</a><a class="btn btn-line" href="'+(PAGE==='home'?'#contact':'index.html#contact')+'" data-close>'+T('btn_stay')+'</a></div>';
+    var cta='<div class="m-cta"><a class="btn btn-rust" href="'+waText(msg)+'" target="_blank" rel="noopener">'+ic('wa',18)+T(kind==='xp'?'btn_arrange':'btn_ask')+'</a><a class="btn btn-line" href="'+(PAGE==='home'?'#contact':'index.html#contact')+'" data-close>'+T('btn_stay')+'</a></div>';
     modal.innerHTML='<button class="m-x" type="button" aria-label="'+esc(T('close'))+'">'+ic('x',20)+'</button><div class="m-grid"><div class="m-ph">'+media+'</div><div class="m-body"><span class="m-tag">'+esc(it.catName||T('attr_eyebrow'))+'</span><h2 id="mTitle">'+esc(it.title)+'</h2><p>'+esc(it.desc)+'</p>'+facts+list+tip+cta+note+'</div></div>';
     $('.m-x',modal).addEventListener('click',closeModal);
     $$('[data-close]',modal).forEach(function(a){a.addEventListener('click',closeModal);});
     document.documentElement.style.overflow='hidden';
-    modal.showModal();$('.m-x',modal).focus();
+    modal.setAttribute('tabindex','-1');modal.showModal();modal.focus({preventScroll:true});
   };
 
   /* ===== lightbox ===== */
