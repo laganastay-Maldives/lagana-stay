@@ -350,7 +350,7 @@
       e.preventDefault();
       var out=document.getElementById('sent'), btn=document.getElementById('sendBtn');
       var party=f.adults.value+' adult(s)'+(f.kids.value!=='0'?', '+f.kids.value+' child(ren)'+(f.ages.value?' aged '+f.ages.value:''):'');
-      var data={Room:f.room.value,Guests:party,'Check-in':f['in'].value,'Check-out':f.out.value,Name:f.who.value,Country:f.country.value,Email:f.email.value,Phone:(/^\s*(\+|00)/.test(f.phone.value)?f.phone.value:(f.dial?f.dial.value+' ':'')+f.phone.value.replace(/^\s*0+/,'')).trim()};
+      var data={Room:f.room.value,Guests:party,'Check-in':f['in'].value,'Check-out':f.out.value,Name:f.who.value,Country:f.country.value,Email:f.email.value,Phone:(/^\s*(\+|00)/.test(f.phone.value)?f.phone.value:(f.dial?f.dial.value+' ':'')+(f.dial&&f.dial.value==='+39'?f.phone.value.trim():f.phone.value.replace(/^\s*0+/,''))).trim()};
       if(f.notes&&f.notes.value)data.Notes=f.notes.value;
       var lines=Object.keys(data).map(function(k){return k+': '+data[k];}).join('\n');
       var msg='Hello Lagana Stay Thoddoo! I would like to book:\n'+lines;
