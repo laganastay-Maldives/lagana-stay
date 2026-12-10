@@ -1003,3 +1003,12 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
   .ftr ul{gap:0}
   .ftr ul a,.ftr ul li > span{display:inline-flex;align-items:center;min-height:40px;padding:6px 0}
 }
+/* phone field with country code */
+form.bform .tel-row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:8px;font-weight:400}
+form.bform .dial{position:relative;display:block;min-width:0}
+form.bform .dial select{position:absolute;inset:0;opacity:0;cursor:pointer;height:100%}
+form.bform .dial-show{display:flex;align-items:center;justify-content:space-between;gap:6px;height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:var(--cream);color:var(--muted);font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden}
+form.bform .dial-show.set{color:var(--ink)}
+form.bform .dial-show::after{content:"";flex:none;width:8px;height:8px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:.6}
+form.bform .dial:focus-within .dial-show{border-color:var(--green);box-shadow:0 0 0 4px rgba(30,86,49,.12)}
+@media (max-width:760px){form.bform .dial-show{height:48px}form.bform .tel-row{grid-template-columns:108px minmax(0,1fr)}}
