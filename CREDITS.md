@@ -32,3 +32,5 @@ Earlier phone front video, no longer shown, `video/hero-lagoon-mobile.mp4` (and 
 
 ## Fonts
 Noto Serif Display, Commissioner, Playfair Display, Tajawal and Amiri, hosted in `assets/fonts/`, are free under the SIL Open Font License 1.1.
+
+Icons: Phosphor Icons (MIT License). WhatsApp, Viber, Facebook logos: Simple Icons (CC0); the logos belong to their owners.
