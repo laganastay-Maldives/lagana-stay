@@ -2104,3 +2104,17 @@ svg.app path{fill:#fff!important;stroke:none!important}svg.app-ml path{fill:none
 .tt > div{display:flex;flex-direction:column;align-items:center!important;text-align:center!important}
 @media (max-width:760px){.ftr-bottom{flex-direction:column!important;gap:8px}.ftr-bottom > *{margin-inline:auto!important;text-align:center!important}}
 .m-body .btn-ghost{border-color:var(--rule)!important}.m-body .btn-ghost:hover{border-color:var(--ink)!important}
+
+/* "Book direct for our best price": two-line lettering, upright then italic, as in the logo */
+.bd,.bp{display:block}
+h2 .bd{font-weight:400!important;letter-spacing:-.018em;line-height:1.05}
+h2 .bp{font-family:"Playfair Display",var(--display),serif!important;font-style:italic!important;font-weight:400!important;color:var(--cta)!important;letter-spacing:0;line-height:1.2;margin-top:.12em}
+.direct .h2{max-width:none!important}
+.direct .bd{font-size:clamp(42px,4.6vw,64px)}.direct .bp{font-size:clamp(28px,2.9vw,40px)}
+.offer-in h2{margin-bottom:12px!important}
+.offer-in .bd{font-size:36px}.offer-in .bp{font-size:23px}
+@media (max-width:760px){.offer-in .bd{font-size:33px}.offer-in .bp{font-size:21.5px}}
+:lang(ru) .direct .bd,:lang(it) .direct .bd,:lang(sk) .direct .bd{font-size:clamp(33px,3.5vw,48px)}:lang(ru) .direct .bp{font-size:clamp(25px,2.6vw,36px)}
+:lang(ru) .offer-in .bd,:lang(it) .offer-in .bd,:lang(sk) .offer-in .bd{font-size:28px}:lang(ru) .offer-in .bp{font-size:21px}
+:lang(ar) h2 .bd,:lang(ar) h2 .bp{font-family:inherit!important;font-style:normal!important;letter-spacing:0;line-height:1.4}
+:lang(ar) h2 .bd{font-weight:500!important}
