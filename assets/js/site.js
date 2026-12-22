@@ -248,9 +248,9 @@
   var render=function(){
     var AI=['snow','wifi','cup','boat','bike','mask'];set('amen',(D.amen||['Air-conditioned rooms','Free Wi-Fi','Daily breakfast','Airport transfer help','Free bicycles','Snorkel gear']).map(function(a,i){return '<span><i class="ai">'+ic(AI[i]||'tick',17)+'</i>'+esc(a)+'</span>';}).join(''));
     var gal=GAL.map(function(x,i){var t=(D.gal&&D.gal[i])||[x[1],x[2]];return {src:'img/'+x[0]+'.jpg',sm:'img/sm/'+x[0]+'.jpg',cap:t[0],alt:t[1]};});
-    /* gallery order and size: b = large, w = wide (papaya is shown in the Thoddoo section) */
-    var GO_=[[0,'b'],[2],[5],[7,'w'],[6],[10],[11,'w'],[4],[13],[9],[12],[1],[15],[14],[8]];
-    var gg=set('gallery-grid',GO_.map(function(o){var i=o[0],g=gal[i];return '<button type="button" class="g-'+(o[1]||'s')+'" data-g="'+i+'" aria-label="'+esc(g.cap)+'"><img loading="lazy" src="'+(o[1]?g.src:g.sm)+'" alt="'+esc(g.alt)+'"><span>'+esc(g.cap)+'</span></button>';}).join(''));
+    /* gallery rows: [photo, width / height]; each row fills the page width without cutting the photos */
+    var GR=[[[0,.622],[2,.632],[7,1.871],[5,.632]],[[11,2.195],[6,.632],[10,.622],[4,.632]],[[9,.632],[1,2.195],[13,.631],[12,.632]]];
+    var gg=set('gallery-grid',GR.map(function(row){return '<div class="jrow">'+row.map(function(o){var g=gal[o[0]];return '<button type="button"'+(o[1]>1?' class="wide"':'')+' style="--a:'+o[1]+'" data-g="'+o[0]+'" aria-label="'+esc(g.cap)+'"><img loading="lazy" src="'+(o[1]>1?g.src:g.sm)+'" alt="'+esc(g.alt)+'"><span>'+esc(g.cap)+'</span></button>';}).join('')+'</div>';}).join(''));
     if(gg)gg.onclick=function(e){var b=e.target.closest('[data-g]');if(b)openLB(gal,+b.getAttribute('data-g'));};
     var facts=[['Location','Alif Alif Atoll','About 67 km north-west of Malé'],['Size','About 1.6 × 1.2 km','Easy to explore by bicycle'],['People','Around 1,900','Residents at the 2022 census'],['Known for','Watermelons','The country’s largest watermelon grower'],['From the airport','About 1–1.5 hrs','By speedboat from Velana Airport'],['Best season','November – April','Dry season, sunny and calm · 27–30 °C all year']];
     var FI=['pin','ruler','people','leaf','boat','sun'];set('facts',(D.facts||facts).map(function(f,i){return '<div class="fact"><span class="fi">'+ic(FI[i]||'pin',20)+'</span><small>'+esc(f[0])+'</small><b>'+esc(f[1])+'</b><span>'+esc(f[2])+'</span></div>';}).join(''));
@@ -263,10 +263,16 @@
     var KI=['shirt','wave','foot','sun','glasses','bag','bottle','pill','health'];set('pack',(D.pack||['Light cotton clothes','Swimwear & cover-ups','Sandals','Reef-safe sunscreen','Hat & sunglasses','Dry bag for boat trips','Reusable water bottle','Seasickness tablets','Basic first-aid kit']).map(function(k,i){return '<span>'+ic(KI[i]||'tick',15)+esc(k)+'</span>';}).join(''));
     /* rooms: five rooms, same size and features; only the beds differ. "inside" holds the room photos and captions */
     var inside=[['room-double','Double Room','Double bed decorated with flowers, with a kettle and mini-fridge',1000,750],['room-double-view','Door to the veranda','Double room with ceiling fan, warm wall lamps and sliding doors to the veranda',1600,900],['room-veranda','Room veranda','Covered veranda with a wooden table and two chairs outside the room',720,540],['room-bathroom','Bathroom','Bathroom with a round mirror and basin on a wooden counter',900,1124],['room-shower','Shower','Stone-tiled rain shower in natural light',759,950],['room-mirror','Mirror & mini-fridge','Round mirror, hairdryer, open wardrobe and mini-fridge',1000,750]];
-    var shot=function(i){var x=inside[i],c=D.inside&&D.inside[i];return '<img loading="lazy" src="img/'+x[0]+'.jpg" alt="'+esc(c||x[2])+'" width="'+x[3]+'" height="'+x[4]+'"><span class="cap">'+esc(c||x[1])+'</span>';};
-    var rooms=[['Double Room','One double bed · Private bathroom · A/C · Free Wi-Fi',0],['Twin Room','Two single beds · Private bathroom · A/C · Free Wi-Fi',2],['Triple Room','Sleeps three · Private bathroom · A/C · Free Wi-Fi',5]];
-    set('room-list',rooms.map(function(r,i){var t=(D.rooms&&D.rooms[i])||r;return '<article class="room rv"><div class="ph">'+shot(r[2])+'</div><div class="in"><h3>'+esc(t[0])+'</h3><p class="meta">'+esc(t[1])+'</p><div class="foot"><a class="btn btn-green" href="#contact" data-room="'+esc(r[0])+'">'+T('room_book')+'</a></div></div></article>';}).join(''));
-    set('room-photos',[1,3,4].map(function(i){return '<figure>'+shot(i)+'</figure>';}).join(''));
+    var RP=inside.map(function(x,i){var c=D.inside&&D.inside[i];return {src:'img/'+x[0]+'.jpg',cap:c||x[1],alt:c||x[2],a:(x[3]/x[4]).toFixed(3)};});
+    var rshot=function(i){var x=RP[i];return '<button type="button" data-rp="'+i+'" style="--a:'+x.a+'" aria-label="'+esc(x.cap)+'"><img loading="lazy" src="'+x.src+'" alt="'+esc(x.alt)+'"><span class="cap">'+esc(x.cap)+'</span></button>';};
+    var rp=set('room-photos','<div class="jrow">'+[1,0].map(rshot).join('')+'</div><div class="jrow">'+[2,5,3,4].map(rshot).join('')+'</div>');
+    if(rp)rp.onclick=function(e){var b=e.target.closest('[data-rp]');if(b)openLB(RP,+b.getAttribute('data-rp'));};
+    /* room types: information only (add photos of the twin and triple beds here when available) */
+    var rooms=[['Double Room','One double bed · Private bathroom · A/C · Free Wi-Fi'],['Twin Room','Two single beds · Private bathroom · A/C · Free Wi-Fi'],['Triple Room','Sleeps three · Private bathroom · A/C · Free Wi-Fi']];
+    var BI=['<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 11h18M6 7.5h4.5M13.500 7.5H18"/>','<rect x="2.500" y="4" width="8" height="16" rx="1.800"/><rect x="13.500" y="4" width="8" height="16" rx="1.800"/><path d="M2.500 11h8M13.500 11h8M5 7.500h3M16 7.500h3"/>','<circle cx="12" cy="7.500" r="2.800"/><path d="M7 19a5 5 0 0 1 10 0"/><circle cx="4.800" cy="9.500" r="2"/><path d="M1.500 18a3.500 3.500 0 0 1 4.200-3.400"/><circle cx="19.200" cy="9.500" r="2"/><path d="M22.500 18a3.500 3.500 0 0 0-4.200-3.400"/>'];
+    set('room-list',rooms.map(function(r,i){var t=(D.rooms&&D.rooms[i])||r,m=t[1].split(' · ');return '<article class="rtype rv"><div class="rt-top"><span class="rt-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+BI[i]+'</svg></span><div><h3>'+esc(t[0])+'</h3><span class="bed">'+esc(m[0])+'</span></div></div><ul>'+m.slice(1).map(function(x){return '<li>'+tick+esc(x)+'</li>';}).join('')+'</ul><a class="btn btn-green" href="#contact" data-room="'+esc(r[0])+'">'+T('room_book')+'</a></article>';}).join(''));
+    /* room choice buttons */
+    $$('[data-seg]').forEach(function(g){var q=document.getElementById(g.getAttribute('data-seg')),sh=D.room_short||['Double','Twin','Triple'];g.setAttribute('aria-label',T('f_room'));g.innerHTML=rooms.map(function(r,i){var t=(D.rooms&&D.rooms[i])||r;return '<button type="button" value="'+esc(r[0])+'" title="'+esc(t[0])+'" aria-pressed="'+(q.value===r[0])+'">'+esc(sh[i])+'</button>';}).join('');});
     /* experiences */
     var all=XP.map(function(x,i){return [x,i];});
     carousel('xp-home',all.slice(0,8),xpCard,T('nav_exp'));
@@ -291,6 +297,9 @@
 
   $$('[data-jump]').forEach(function(a){a.addEventListener('click',function(){var b=$('.chips-f button[data-cat="'+a.getAttribute('data-jump')+'"]');if(b)b.click();});});
   /* ===== up/down guest counters ===== */
+  /* room choice buttons keep the (hidden) room field in step */
+  var segSync=function(){$$('[data-seg]').forEach(function(g){var v=document.getElementById(g.getAttribute('data-seg')).value;$$('button',g).forEach(function(b){b.setAttribute('aria-pressed',String(b.value===v));});});};
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-seg] button');if(!b)return;document.getElementById(b.closest('[data-seg]').getAttribute('data-seg')).value=b.value;segSync();});
   var stSync=function(inp){var v=+inp.value,mn=+inp.min,mx=+inp.max,w=inp.closest('.stepper');if(!w)return;
     $('[data-step="-1"]',w).disabled=v<=mn;$('[data-step="1"]',w).disabled=v>=mx;};
   $$('.stepper input').forEach(stSync);
@@ -331,9 +340,9 @@
     if(bb){var bi=$('[name=bin]',bb),bo=$('[name=bout]',bb);bi.min=today;bo.min=today;
       bi.addEventListener('change',function(){bo.min=bi.value||today;if(bo.value&&bo.value<=bi.value)bo.value='';});
       bb.addEventListener('submit',function(e){e.preventDefault();fin.value=bi.value;fout.value=bo.value;fout.min=fin.value||today;
-        document.getElementById('adults').value=$('[name=badults]',bb).value;stSync(document.getElementById('adults'));kids.value=$('[name=bkids]',bb).value;stSync(kids);agesWrap.hidden=kids.value==='0';document.getElementById('room').value=$('[name=broom]',bb).value;
+        document.getElementById('adults').value=$('[name=badults]',bb).value;stSync(document.getElementById('adults'));kids.value=$('[name=bkids]',bb).value;stSync(kids);agesWrap.hidden=kids.value==='0';document.getElementById('room').value=$('[name=broom]',bb).value;segSync();
         document.getElementById('contact').scrollIntoView({behavior:reduce?'auto':'smooth'});setTimeout(function(){document.getElementById('who').focus({preventScroll:true});},reduce?0:700);});}
-    document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-room]');if(a){var r=document.getElementById('room');[].forEach.call(r.options,function(o){if(o.value===a.getAttribute('data-room'))r.value=o.value;});}});
+    document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-room]');if(a){var r=document.getElementById('room');[].forEach.call(r.options,function(o){if(o.value===a.getAttribute('data-room'))r.value=o.value;});segSync();}});
     f.addEventListener('submit',function(e){
       e.preventDefault();
       var out=document.getElementById('sent'), btn=document.getElementById('sendBtn');
@@ -353,7 +362,7 @@
         .then(function(r){return r.json();})
         .then(function(j){ if(String(j.success)!=='true') throw 0;
           out.innerHTML=T('f_thanks').replace('{name}',esc(f.who.value));
-          out.hidden=false; f.reset(); agesWrap.hidden=true; $$('.stepper input',f).forEach(stSync); btn.disabled=false; btn.textContent=T('f_send'); })
+          out.hidden=false; f.reset(); segSync(); agesWrap.hidden=true; $$('.stepper input',f).forEach(stSync); btn.disabled=false; btn.textContent=T('f_send'); })
         .catch(fallback);
     });
   })();
