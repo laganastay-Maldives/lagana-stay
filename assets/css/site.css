@@ -1421,3 +1421,6 @@ form.bform{border-radius:var(--r)}
 .bar{--gut:max(32px,env(safe-area-inset-left,0px))}
 .hero-in .reels{display:none}
 @media (max-width:980px){.place h3{font-size:14.5px;line-height:1.2;overflow-wrap:normal}.place p{display:none}}
+/* logo in its original green and gold */
+.brand-name b em{color:#8A6A2E}
+.hdr.over:not(.open) .brand-name b em,.ftr .brand-name b em{color:#D8B26A}
