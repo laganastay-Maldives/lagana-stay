@@ -566,7 +566,8 @@
       document.body.appendChild(ck);requestAnimationFrame(function(){ck.classList.add('in');});
       $$('[data-ck]',ck).forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-ck');store.set('lagana-consent',v);if(v==='all')store.set('lagana-lang',LANG);ck.classList.remove('in');setTimeout(function(){ck.remove();ck=null;if(pending)maybeOffer('after-consent');},350);});});
     }
-    /* direct-booking offer: once per visit, after 15 seconds or halfway down the page */
+    /* direct-booking offer, once per visit: after 8 seconds on computers and tablets, even while the privacy notice is open; after 15 on phones */
+    var desk=function(){return window.matchMedia('(min-width:761px)').matches;};
     var pending=false, shown=store.get('lagana-offer',true);
     var busy=function(){return modal.open||lb.open||(document.getElementById('cbPanel')&&!document.getElementById('cbPanel').hidden)||document.querySelector('.hdr.open')||document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);};
     var dp=document.createElement('dialog');dp.className='offer';dp.setAttribute('aria-labelledby','dpTitle');document.body.appendChild(dp);
@@ -574,7 +575,7 @@
     var tk='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
     var tkFine='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
     var fill=function(){dp.innerHTML='<button class="m-x offer-x" type="button" aria-label="'+esc(T('close'))+'">'+ic('x',16)+'</button>'
-      +'<div class="offer-ph"><img src="img/room-double.jpg" alt="" width="1000" height="750"><span class="offer-badge">'+T('dp_eyebrow')+'</span></div>'
+      +'<div class="offer-ph"><img src="img/room-double.jpg" alt="" width="1000" height="750"><span class="offer-badge">'+T(desk()?'dp_g':'dp_eyebrow')+'</span></div>'
       +'<div class="offer-in"><span class="offer-kicker">Lagana Stay · Thoddoo</span><h2 id="dpTitle">'+T('dp_h')+'</h2><span class="offer-rule" aria-hidden="true"></span><p>'+T('dp_p')+'</p>'
       +'<ul>'+['dp_1','dp_2','dp_3','dp_4'].map(function(k){return '<li><i>'+tkFine+'</i><span>'+T(k)+'</span></li>';}).join('')+'</ul>'
       +'<div class="offer-cta"><a class="btn btn-rust" href="'+book+'" data-go>'+T('dp_btn')+'</a><a class="btn btn-wa-line" href="'+waText('Hello Lagana Stay! I would like to book directly. My dates are: ')+'" target="_blank" rel="noopener noreferrer">'+ic('wa',17)+'WhatsApp</a></div>'
@@ -582,9 +583,9 @@
       $('.m-x',dp).addEventListener('click',function(){dp.close();});$('.offer-later',dp).addEventListener('click',function(){dp.close();});$('[data-go]',dp).addEventListener('click',function(){dp.close();});};
     dp.addEventListener('click',function(e){if(e.target===dp)dp.close();});
     dp.addEventListener('close',function(){document.documentElement.style.overflow='';});
-    var maybeOffer=function(){if(shown)return;if(ck||busy()){pending=true;setTimeout(function(){if(!shown&&!ck&&!busy())maybeOffer();},6000);return;}
+    var maybeOffer=function(){if(shown)return;if((ck&&!desk())||busy()){pending=true;setTimeout(function(){if(!shown&&(!ck||desk())&&!busy())maybeOffer();},desk()?3000:6000);return;}
       shown='1';store.set('lagana-offer','1',true);fill();document.documentElement.style.overflow='hidden';dp.setAttribute('tabindex','-1');dp.showModal();dp.focus({preventScroll:true});dp.scrollTop=0;};
-    setTimeout(function(){maybeOffer('timer');},15000);
+    setTimeout(function(){maybeOffer('timer');},desk()?8000:15000);
     sc();
   })();
 })();
