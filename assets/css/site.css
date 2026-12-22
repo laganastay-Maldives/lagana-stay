@@ -1918,3 +1918,30 @@ h1,h2,h3,.h2{word-spacing:.07em}
 :root{--line-2:#D6DED6}
 .dark .c-range{background-image:linear-gradient(90deg,#fff var(--p,0%),rgba(255,255,255,.25) var(--p,0%))}.dark .c-range::-webkit-slider-thumb{border-color:#fff}
 @media (max-width:760px){.hero .row,.cta > .row{display:flex;flex-wrap:wrap}.hero .row .btn,.cta > .row .btn{flex:1 1 auto;min-width:0;max-width:100%;padding-inline:14px}.phero .btn-ghost{padding:0}.jump{max-width:100%}}
+
+/* ===== line icons: green with a touch of the logo's gold ===== */
+:root{--ico:#1B4A31;--ico-2:#B98B3E}
+.dark,.gbox.dark,.contact,.how{--ico:#fff;--ico-2:#DDB868}
+.usp .ic,.amen .ai,.fact .fi,.hl-item .hi,.rtype .rt-ic,.gbox li .ti,.plan-list .pi,.how .hw,.steps .n,.contact-list .ic{display:flex!important;align-items:center;justify-content:flex-start;flex:none;width:auto!important;height:auto!important;padding:0;border:0!important;border-radius:0;background:none!important;box-shadow:none!important;color:var(--ico)!important}
+.usp svg .g,.direct li svg .g,.how svg .g,.steps svg .g,.si svg .g,.amen svg > :last-child:not(:first-child),.fact .fi svg > :last-child:not(:first-child),.hl-item .hi svg > :last-child:not(:first-child),.gbox .ti svg > :last-child:not(:first-child),.plan-list .pi svg > :last-child:not(:first-child),.gbox .chips svg > :last-child:not(:first-child),.contact-list .ic svg > :last-child:not(:first-child),.rtype svg > :last-child:not(:first-child),.m-facts svg > :last-child:not(:first-child){stroke:var(--ico-2)}
+.gbox.green li .ti,.gbox.green li .ti svg{color:var(--ico)!important}
+.usp{display:flex;flex-direction:column;align-items:flex-start;gap:16px}.usp .ic svg{width:36px;height:36px;stroke-width:1.4}
+.amen span{display:flex;align-items:center;gap:14px}.amen .ai svg{width:24px;height:24px}
+.direct li{display:flex;align-items:center;gap:18px}.direct li svg{display:block;flex:none;color:var(--ico)!important;stroke:currentColor}
+.rtype .rt-top{display:flex;align-items:center;gap:16px;text-align:start}.rtype .rt-ic svg{width:34px;height:34px;stroke-width:1.4}
+.rtype li{display:flex;align-items:center;gap:8px}.rtype li svg{display:block;flex:none;color:var(--ico);width:18px;height:18px}.rtype ul{flex-direction:row!important;flex-wrap:wrap;gap:8px 18px}.rtype li::after{display:none!important}
+.way .st .si{display:inline-flex;align-items:center;gap:7px}.si svg{flex:none;color:var(--ico)}
+.fact .fi{margin-bottom:14px}.fact .fi svg{width:30px;height:30px}
+.hl-item{display:flex;gap:18px}.hl-item .hi{margin-top:2px}
+.gbox li{display:flex;gap:14px;align-items:flex-start}.gbox li .ti,.plan-list .pi{margin-top:1px}
+.gbox .chips span{display:flex;align-items:center;gap:10px}.gbox .chips svg{display:block;flex:none;color:var(--ico)}
+.how .hw{margin-bottom:16px}.how .hw svg{width:36px;height:36px;stroke-width:1.4}
+.steps li{display:flex;gap:18px;align-items:flex-start}.steps .n svg{width:32px;height:32px}
+.contact-list li{display:flex;align-items:center;gap:16px}.contact-list .ic svg{width:24px;height:24px;stroke-width:1.5}
+.card .meta span{display:inline-flex;align-items:center;gap:7px}.card .meta svg,.dark .card:not(.over) .meta svg{display:block!important;width:16px;height:16px;color:var(--ico-2)}
+.m-facts > div{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}.m-facts svg{grid-row:1/3;color:var(--ico);width:24px;height:24px}
+@media (max-width:760px){.usp{gap:12px}.usp .ic svg{width:34px;height:34px}.usp b{line-height:1.3}.hl-item{gap:16px}}
+.rtype .rt-top{flex-direction:row!important;align-items:center!important;justify-content:flex-start}.rtype .rt-ic{margin:0!important}.rtype .rt-top h3{margin-bottom:2px}
+.gbox .chips span{align-items:flex-start;line-height:1.4}.gbox .chips svg{margin-top:1px}
+@media (max-width:760px){.rtype ul{gap:8px 14px}.rtype li{font-size:14.5px;gap:6px}}
+@media (min-width:761px) and (max-width:1000px){.rtype .rt-top{flex-direction:column!important;align-items:flex-start!important;gap:12px}.rtype{padding-inline:20px!important}.rtype .rt-top h3{font-size:22px}}
