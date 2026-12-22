@@ -14,12 +14,13 @@ Excursion and transport photos in `img/exp/` are from [Pexels](https://www.pexel
 | island-hopping.jpg | https://www.pexels.com/photo/28843918/ |
 | scuba.jpg | https://www.pexels.com/photo/28584677/ |
 | fishing.jpg | https://www.pexels.com/photo/39486270/ |
-| beach-dinner.jpg | https://www.pexels.com/photo/5864611/ |
 | speedboat.jpg | https://www.pexels.com/photo/40408061/ |
 | private-boat.jpg | https://www.pexels.com/photo/40408065/ |
 | seaplane.jpg | https://www.pexels.com/photo/28408495/ |
 
 Speedboat photos `img/exp/nasru-fleet.jpg` and `img/exp/nasru-speed-8.jpg` are courtesy of Nasru Speed Service (Thoddoo), used with their permission.
+
+Beach dinner and ceremony photos `dinner-couple.jpg`, `beach-ceremony.jpg` and `beach-family.jpg` in `img/exp/`: supplied by Lagana Stay.
 
 Home page front photo `img/front-garden.jpg`: the guesthouse garden, supplied by Lagana Stay.
 
