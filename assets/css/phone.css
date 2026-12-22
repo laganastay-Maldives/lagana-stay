@@ -1063,3 +1063,4 @@ form.bform .bf-room{display:flex;flex-direction:column;gap:6px;font-weight:600;f
 .duo{border-radius:28px;overflow:hidden;aspect-ratio:16/11;box-shadow:var(--shadow-lg)}
 .duo img{display:none}.duo video{display:block;width:100%;height:100%;object-fit:cover}
 .direct{display:none}
+.hero-photo{display:none}
