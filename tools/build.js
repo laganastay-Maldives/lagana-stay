@@ -10,10 +10,17 @@ const file=(f,l)=>l==='en'?f:f==='index.html'?l+'.html':l+'-'+f;
 const url=(f,l)=>SITE+(l==='en'&&f==='index.html'?'':file(f,l));
 const esc=s=>s.replace(/&(?!\w+;)/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const plain=s=>s.replace(/<\/p>\s*<p>/g,' ').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ').trim();
+const SRC=fs.readFileSync('assets/js/site.js','utf8'),list=n=>eval(SRC.match(new RegExp('var '+n+'=(\\[[\\s\\S]*?\\n  \\]);'))[1]),XP=list('XP'),ATTR=list('ATTR');
+const say=(x,k,l)=>Object.assign({},x,(I[l][k]||{})[x.id]);
+const items=(page,l)=>({'@context':'https://schema.org','@type':'ItemList',name:plain((I[l][page==='experiences'?'xp_h1':'attr_h2'])||I.en[page==='experiences'?'xp_h1':'attr_h2']),numberOfItems:(page==='experiences'?XP:ATTR).length,inLanguage:undefined,
+  itemListElement:(page==='experiences'?XP:ATTR).map((x,i)=>{const t=say(x,page==='experiences'?'xp':'attr',l);return {'@type':'ListItem',position:i+1,item:Object.assign({'@type':page==='experiences'?'TouristTrip':'TouristAttraction',name:t.title,description:t.desc,image:SITE+x.img},page==='experiences'?{provider:{'@id':SITE+'#hotel'}}:{address:{'@type':'PostalAddress',addressLocality:'Thoddoo',addressCountry:'MV'}})};})});
+const TAG='<!-- list -->';
 const alts=f=>LANGS.map(l=>`<link rel="alternate" hreflang="${l}" href="${url(f,l)}">`).join('')+`<link rel="alternate" hreflang="x-default" href="${url(f,'en')}">`;
 for(const [page,f] of Object.entries(PAGES)){
   let en=fs.readFileSync(f,'utf8').replace(/\n<!-- languages -->.*(?=\n)/,'');
   en=en.replace(/(<link rel="canonical"[^>]*>)/,(m)=>m+'\n<!-- languages -->'+alts(f));
+  en=en.replace(/\n<!-- list -->.*(?=\n)/,'').replace(/<script type="application\/ld\+json">\{"@context": "https:\/\/schema.org", "@type": "ItemList"[\s\S]*?<\/script>/,'');
+  if(page!=='home')en=en.replace('</head>',()=>TAG+'<script type="application/ld+json">'+JSON.stringify(items(page,'en'))+'</script>\n</head>');
   fs.writeFileSync(f,en);
   for(const l of LANGS){if(l==='en')continue;
     const D=I[l],T=k=>D[k]!=null&&D[k]!==''?D[k]:I.en[k],[title,desc]=D.seo[page];
@@ -31,13 +38,14 @@ for(const [page,f] of Object.entries(PAGES)){
       if(d['@type']==='FAQPage')d.mainEntity=d.mainEntity.map((q,i)=>({'@type':'Question',name:plain(T(`faq${i+1}_q`)),acceptedAnswer:{'@type':'Answer',text:plain(T(`faq${i+1}_a`))}}));
       else if(d['@type']==='BreadcrumbList'){d.itemListElement[0].name='Lagana Stay';d.itemListElement[0].item=url('index.html',l);d.itemListElement[1].name=plain(T(page==='thoddoo'?'nav_thoddoo':'nav_exp'));d.itemListElement[1].item=url(f,l);}
       else if(d['@type']==='Hotel')d.description=desc;
+      else if(d['@type']==='ItemList')Object.assign(d,items(page,l));
       else return '';
       if(d['@type']==='FAQPage')d.inLanguage=l;
       return `\n<script type="application/ld+json">${JSON.stringify(d)}</script>`;});
     fs.writeFileSync(file(f,l),h);
   }
 }
-const IMG={home:['room-double','room-double-view','room-veranda','stay-garden-path','stay-breakfast'],experiences:['exp/manta','exp/turtle','exp/whale-shark','exp/sandbank'],thoddoo:['sunset','papaya','harbour','banyan','palm-avenue']};
+const IMG={home:['front-garden','room-double','room-double-view','room-veranda','room-bathroom','stay-garden-path','stay-breakfast'],experiences:XP.map(x=>x.img.replace(/^img\/|\.jpg$/g,'')).concat('exp/beach-ceremony','exp/beach-family'),thoddoo:['sunset','papaya','harbour','banyan','palm-avenue','frangipani','mosque','golden-clouds','street','coconuts']};
 const today=new Date().toISOString().slice(0,10);let x='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
 for(const [page,f] of Object.entries(PAGES))for(const l of LANGS)x+=`  <url><loc>${url(f,l)}</loc><lastmod>${today}</lastmod>${alts(f).replace(/<link /g,'<xhtml:link ').replace(/">/g,'"/>')}${IMG[page].map(i=>`<image:image><image:loc>${SITE}img/${i}.jpg</image:loc></image:image>`).join('')}</url>\n`;
 fs.writeFileSync('sitemap.xml',x+'</urlset>\n');

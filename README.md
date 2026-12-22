@@ -12,9 +12,9 @@ Website for Lagana Stay Thoddoo, a family-run guesthouse on Thoddoo, Maldives.
 
 ## Where to edit
 - **Phone, WhatsApp, email, Instagram, Facebook, designer email:** the `CONTACT` block at the top of `assets/js/site.js`
-- **Experiences and attractions text, prices and photos:** the `XP` and `ATTR` lists in `assets/js/site.js`
+- **Experiences and attractions text and photos (no prices on the website):** the `XP` and `ATTR` lists in `assets/js/site.js`
 - **Translations (7 languages):** `assets/js/i18n.js`
-- **Styles:** `assets/css/site.css` (computers and tablets), `assets/css/phone.css` (phones)
+- **Styles:** `assets/css/site.css` (all screens; phone rules are at the end)
 - **Guest reviews:** replace the `[Paste a real guest review]` placeholders in `index.html` (the section stays hidden until real reviews are added)
 
 ## After any change to a page or translation
