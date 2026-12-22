@@ -228,9 +228,14 @@
   var SHAPE={sunset:2.195,papaya:2.195,farmer:2.195,harbour:1.871,dolphins:1.152,fishing:.666,'palm-avenue':.622,'golden-clouds':.622,banyan:.632,frangipani:.632,mosque:.632,kayak:.632,street:.632,'house-reef':.558,'thoddoo-aerial':.558};
   var PR=function(src){return SHAPE[String(src).split('/').pop().replace(/\.\w+$/,'')]||1.5;};
   var xpCard=function(x0,i){var x=loc(x0);
-    return '<button class="card" type="button" data-xp="'+i+'"><div class="ph"><img loading="lazy" src="'+x.sm+'" alt="'+esc(x.title)+'" width="720" height="540"></div><div class="in"><h3>'+esc(x.title)+'</h3><p>'+esc(x.short)+'</p><div class="meta"><span>'+ic('clock',15)+esc(x.dur)+'</span><span>'+ic('tag',15)+esc(x.price)+'</span></div><span class="more">'+T('btn_details')+ic('arrow',15)+'</span></div></button>';
+    return '<button class="card" type="button" data-xp="'+i+'"><div class="ph"><img loading="lazy" src="'+x.sm+'" alt="'+esc(x.title)+'" width="720" height="540"><span class="tagc">'+esc(T(CATS[x.cat]))+'</span></div><div class="in"><h3>'+esc(x.title)+'</h3><p>'+esc(x.short)+'</p><div class="meta"><span>'+ic('clock',15)+esc(x.dur)+'</span><span>'+ic('tag',15)+esc(x.price)+'</span></div><span class="more">'+T('btn_details')+ic('arrow',15)+'</span></div></button>';
   };
+  /* phones keep their own original layout (assets/css/phone.css) */
+  var phoneMq=window.matchMedia('(max-width:760.98px)'),isPhone=function(){return phoneMq.matches;};
+  var placeReels=function(){var r=$('.reels'),h=$('.hero-in'),b=document.getElementById('thoddoo');if(!r||!h||!b)return;(isPhone()?h:$$('.wrap',b).pop()).appendChild(r);};
+  placeReels();
   var attrCard=function(a0,i){var a=loc(a0,'attr');
+    if(isPhone())return '<button class="card over" type="button" data-attr="'+i+'"><div class="ph"><img loading="lazy" src="'+a.img+'" alt="'+esc(a.title)+'"></div><div class="in"><h3>'+esc(a.title)+'</h3><p>'+esc(a.short)+'</p><span class="more">'+T('btn_view')+ic('arrow',15)+'</span></div></button>';
     return '<button class="place'+(PR(a.img)>1?' wide':'')+'" type="button" style="--a:'+PR(a.img)+'" data-attr="'+i+'"><div class="ph"><img loading="lazy" src="'+(PR(a.img)>1?a.img:a.sm)+'" alt="'+esc(a.title)+'"></div><div class="in"><h3>'+esc(a.title)+'</h3><p>'+esc(a.short)+'</p><span class="more">'+T('btn_view')+ic('arrow',15)+'</span></div></button>';
   };
   document.addEventListener('click',function(e){
@@ -253,7 +258,7 @@
     var gal=GAL.map(function(x,i){var t=(D.gal&&D.gal[i])||[x[1],x[2]];return {src:'img/'+x[0]+'.jpg',sm:'img/sm/'+x[0]+'.jpg',cap:t[0],alt:t[1]};});
     /* gallery rows: [photo, width / height]; each row fills the page width without cutting the photos */
     var GR=[[[0,.622],[2,.632],[7,1.871],[5,.632]],[[11,2.195],[6,.632],[10,.622],[4,.632]],[[9,.632],[1,2.195],[13,.631],[12,.632]]];
-    var gg=set('gallery-grid',GR.map(function(row){return '<div class="jrow">'+row.map(function(o){var g=gal[o[0]];return '<button type="button"'+(o[1]>1?' class="wide"':'')+' style="--a:'+o[1]+'" data-g="'+o[0]+'" aria-label="'+esc(g.cap)+'"><img loading="lazy" src="'+(o[1]>1?g.src:g.sm)+'" alt="'+esc(g.alt)+'"><span>'+esc(g.cap)+'</span></button>';}).join('')+'</div>';}).join(''));
+    var gg=set('gallery-grid',isPhone()?gal.map(function(g,i){return '<button type="button" data-g="'+i+'" aria-label="'+esc(g.cap)+'"><img loading="lazy" src="'+g.sm+'" alt="'+esc(g.alt)+'"><span>'+esc(g.cap)+'</span></button>';}).join(''):GR.map(function(row){return '<div class="jrow">'+row.map(function(o){var g=gal[o[0]];return '<button type="button"'+(o[1]>1?' class="wide"':'')+' style="--a:'+o[1]+'" data-g="'+o[0]+'" aria-label="'+esc(g.cap)+'"><img loading="lazy" src="'+(o[1]>1?g.src:g.sm)+'" alt="'+esc(g.alt)+'"><span>'+esc(g.cap)+'</span></button>';}).join('')+'</div>';}).join(''));
     if(gg)gg.onclick=function(e){var b=e.target.closest('[data-g]');if(b)openLB(gal,+b.getAttribute('data-g'));};
     var facts=[['Location','Alif Alif Atoll','About 67 km north-west of Malé'],['Size','About 1.6 × 1.2 km','Easy to explore by bicycle'],['People','Around 1,900','Residents at the 2022 census'],['Known for','Watermelons','The country’s largest watermelon grower'],['From the airport','About 1–1.5 hrs','By speedboat from Velana Airport'],['Best season','November – April','Dry season, sunny and calm · 27–30 °C all year']];
     var FI=['pin','ruler','people','leaf','boat','sun'];set('facts',(D.facts||facts).map(function(f,i){return '<div class="fact"><span class="fi">'+ic(FI[i]||'pin',20)+'</span><small>'+esc(f[0])+'</small><b>'+esc(f[1])+'</b><span>'+esc(f[2])+'</span></div>';}).join(''));
@@ -290,7 +295,7 @@
       dayGo(+day.getAttribute('data-t')||0);
       day.onclick=function(e){var b=e.target.closest('[data-day]');if(b)dayGo(+b.getAttribute('data-day'));day.setAttribute('data-stop','1');};
       /* plays through the day once when it comes into view; stops as soon as the guest touches it */
-      if(!day._io&&!reduce&&'IntersectionObserver' in window){var seen=false,left=4;
+      if(!day._io&&!isPhone()&&!reduce&&'IntersectionObserver' in window){var seen=false,left=4;
         day.addEventListener('pointerenter',function(){day.setAttribute('data-stop','1');});day.addEventListener('focusin',function(){day.setAttribute('data-stop','1');});
         day._io=new IntersectionObserver(function(es){seen=es[es.length-1].isIntersecting;},{threshold:.5});day._io.observe(day);
         var tm=setInterval(function(){if(day.hasAttribute('data-stop')||left<1){clearInterval(tm);return;}if(seen){left--;day._go(+day.getAttribute('data-t')+1);}},4200);}
@@ -303,7 +308,10 @@
     var cnt=function(c){return c==='all'?XP.length:XP.filter(function(x){return x.cat===c;}).length;};
     $$('.chips-f button').forEach(function(b){var s=$('small',b);if(s)s.textContent=cnt(b.getAttribute('data-cat'));});
     /* attractions */
-    set('attr',[[0,1,2],[4,3,5],[6,7,8,9]].map(function(r){return '<div class="prow'+(r.length>3?' four':'')+'">'+r.map(function(i){return attrCard(ATTR[i],i);}).join('')+'</div>';}).join(''));
+    var at=document.getElementById('attr');
+    if(at){at.className=isPhone()?'carousel c3':'places';at.innerHTML='';
+      if(isPhone())carousel('attr',ATTR.map(function(a,i){return [a,i];}),attrCard,T('attr_eyebrow'));
+      else set('attr',[[0,1,2],[4,3,5],[6,7,8,9]].map(function(r){return '<div class="prow'+(r.length>3?' four':'')+'">'+r.map(function(i){return attrCard(ATTR[i],i);}).join('')+'</div>';}).join(''));}
     /* season bar with localised month names */
     var sb=document.getElementById('season');
     if(sb){var kind=['dry','dry','dry','dry','mid','wet','wet','wet','wet','wet','mid','dry'],fmt;try{fmt=new Intl.DateTimeFormat(LANG,{month:'short'});}catch(e){fmt=null;}
@@ -431,6 +439,7 @@
     if(!pick){try{var sv=localStorage.getItem('lagana-lang');if(sv&&I18N[sv])pick=sv;}catch(e){}}
     if(!pick){var nl=(navigator.languages||[navigator.language||'en']);for(var i=0;i<nl.length&&!pick;i++){var c=String(nl[i]).slice(0,2).toLowerCase();if(I18N[c])pick=c;}}
     apply(pick||'en',false);
+    var onPhone=function(){placeReels();apply(LANG,false);};if(phoneMq.addEventListener)phoneMq.addEventListener('change',onPhone);
   })();
 
   var PAGES={rooms:'index.html#rooms',contact:'index.html#contact',gallery:'index.html#gallery',faq:'index.html#faq',experiences:'experiences.html',thoddoo:'thoddoo.html','getting-here':'thoddoo.html#getting-here'};
