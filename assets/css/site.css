@@ -1500,3 +1500,9 @@ h1,h2,h3,h4,.h2,.dark .h2,.cta h2,.hero h1,.phero h1,.rtype h3,.day-tx h3,.xp-gr
 .wed-ph img:last-child{margin-top:48px}
 @media (max-width:900px){.wed .wrap{grid-template-columns:1fr;gap:28px}.wed-ph img:last-child{margin-top:0}}
 .day-ph img[src*="dinner-couple"]{object-position:50% 82%}
+
+/* welcome section: one large entrance photo on computers and tablets */
+.collage{grid-template-columns:1fr}
+.collage .c3{display:none}
+.collage .c2{aspect-ratio:4/5;object-position:50% 60%}
+@media (max-width:900px){.collage .c2{aspect-ratio:1/1}}
