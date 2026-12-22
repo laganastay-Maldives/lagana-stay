@@ -1079,3 +1079,4 @@ form.bform .bf-room{display:flex;flex-direction:column;gap:6px;font-weight:600;f
 html:not([lang=en]) .hdr .btn-sm{padding-inline:12px;font-size:13px;white-space:nowrap}
 .hdr .menu-btn{flex-shrink:0}
 @media (max-width:400px){.hdr .brand-name small{letter-spacing:.06em}.hdr .brand{gap:7px}.hdr .bar{gap:8px}}
+.desk-only{display:none!important}
