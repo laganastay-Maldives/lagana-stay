@@ -579,9 +579,9 @@
     var tk='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
     var tkFine='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
     var fill=function(){dp.innerHTML='<button class="m-x offer-x" type="button" aria-label="'+esc(T('close'))+'">'+ic('x',16)+'</button>'
-      +'<div class="offer-ph"><img src="img/offer.jpg" alt="" width="1000" height="600"></div>'
+      +'<div class="offer-ph"><img src="img/offer-garden.jpg" alt="" width="900" height="675"></div>'
       +'<div class="offer-in"><h2 id="dpTitle">'+T('dp_h')+'</h2><p>'+T('dp_p')+'</p>'
-      +'<div class="offer-cta"><a class="btn btn-rust" href="'+book+'" data-go>'+T('dp_btn')+'</a></div>'
+      +'<div class="offer-cta"><a class="btn btn-rust" href="'+book+'" data-go>'+T('nav_book')+'</a></div>'
       +'<button type="button" class="offer-later">'+T('dp_later')+'</button></div>';
       $('.m-x',dp).addEventListener('click',function(){dp.close();});$('.offer-later',dp).addEventListener('click',function(){dp.close();});$('[data-go]',dp).addEventListener('click',function(){dp.close();});};
     dp.addEventListener('click',function(e){if(e.target===dp)dp.close();});
