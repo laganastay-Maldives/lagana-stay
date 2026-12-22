@@ -1506,3 +1506,12 @@ h1,h2,h3,h4,.h2,.dark .h2,.cta h2,.hero h1,.phero h1,.rtype h3,.day-tx h3,.xp-gr
 .collage .c3{display:none}
 .collage .c2{aspect-ratio:4/5;object-position:50% 60%}
 @media (max-width:900px){.collage .c2{aspect-ratio:1/1}}
+
+/* a day with us: opens on hover, and the photo fits on the screen below the times */
+.day-steps button::after{content:"";position:absolute;inset:-26px 0 -22px}
+.day-steps i::before{transition:opacity .3s,transform .3s}
+.day-steps button:hover i::before{transform:scale(1.5)}
+.day-ph img{transition-duration:.45s}
+.day-sun{transition-duration:.6s}
+.day-tx .in{animation-duration:.4s}
+@media (min-width:981px){.day-body{grid-template-columns:min(62%,max(480px,calc((100vh - 300px)*1.5))) 1fr;margin-top:12px}}
