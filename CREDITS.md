@@ -31,4 +31,4 @@ Earlier phone front video, no longer shown, `video/hero-lagoon-mobile.mp4` (and 
 - `video/turtle.mp4`: snorkeller with a hawksbill turtle, supplied by Lagana Stay.
 
 ## Fonts
-Wix Madefor Display, Wix Madefor Text, Inter, Playfair Display, Tajawal and Amiri, hosted in `assets/fonts/`, are free under the SIL Open Font License 1.1.
+Noto Serif Display, Commissioner, Playfair Display, Tajawal and Amiri, hosted in `assets/fonts/`, are free under the SIL Open Font License 1.1.
