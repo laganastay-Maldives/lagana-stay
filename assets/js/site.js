@@ -109,8 +109,9 @@
   ['touchstart','pointerdown','scroll','keydown'].forEach(function(t){window.addEventListener(t,LSkick,{passive:true});});
   document.addEventListener('visibilitychange',function(){if(!document.hidden)[].forEach.call(document.querySelectorAll('video[autoplay]'),function(v){var r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight&&v.paused)LSplay(v);});});
   (function(){var v=document.querySelector('video.hero-video');if(!v)return;
-    var small=!(window.matchMedia&&window.matchMedia('(min-width:1025px) and (hover:hover) and (pointer:fine)').matches);
+    var small=!(window.matchMedia&&window.matchMedia('(min-width:761px)').matches);
     v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');
+    if(!small){v.poster=v.getAttribute('data-poster');return;}
     if(!v.getAttribute('src')){v.poster=v.getAttribute(small?'data-poster-sm':'data-poster');v.src=v.getAttribute(small?'data-src-sm':'data-src');}
     LSplay(v);v.addEventListener('canplay',function(){LSplay(v);},{once:true});
   })();
@@ -127,24 +128,6 @@
     } else vids.forEach(tryPlay);
   })();
 
-  /* ===== desktop: featured reel with thumbnails ===== */
-  (function(){
-    var box=$('.reels'); if(!box)return;
-    var mq=window.matchMedia('(min-width:981px)'), figs=$$('.reel',box), cur=-1, timer=null, T=8000;
-    var dots=document.createElement('div');dots.className='reel-dots';dots.setAttribute('aria-hidden','true');
-    figs.forEach(function(){dots.appendChild(document.createElement('i'));});box.appendChild(dots);
-    box.style.setProperty('--reel-t',T/1000+'s');
-    var show=function(i){if(i===cur)return;cur=i;figs.forEach(function(f,k){f.classList.toggle('is-main',k===i);f.setAttribute('aria-current',k===i?'true':'false');});
-      [].forEach.call(dots.children,function(d,k){d.classList.remove('on');if(k===i){void d.offsetWidth;d.classList.add('on');}});
-      var v=$('video',figs[i]);if(v){try{v.currentTime=0;}catch(e){}LSplay(v);}};
-    var next=function(){show((cur+1)%figs.length);};
-    var run=function(){clearInterval(timer);timer=setInterval(function(){if(!box.classList.contains('hold'))next();},T);};
-    figs.forEach(function(f,k){f.addEventListener('click',function(e){if(!mq.matches||f.classList.contains('is-main'))return;if(e.target.closest('.reel-play'))return;show(k);run();});});
-    box.addEventListener('mouseenter',function(){box.classList.add('hold');});
-    box.addEventListener('mouseleave',function(){box.classList.remove('hold');if(mq.matches&&!reduce){var c=cur;cur=-1;show(c);run();}});
-    var apply=function(){if(mq.matches){cur=-1;show(1);if(!reduce)run();}else{clearInterval(timer);cur=-1;figs.forEach(function(f){f.classList.remove('is-main');});}};
-    if(mq.addEventListener)mq.addEventListener('change',apply);apply();
-  })();
 
   /* ===== carousels with slider bar ===== */
   var initCarousel=function(c){
@@ -265,7 +248,9 @@
   var render=function(){
     var AI=['snow','wifi','cup','boat','bike','mask'];set('amen',(D.amen||['Air-conditioned rooms','Free Wi-Fi','Daily breakfast','Airport transfer help','Free bicycles','Snorkel gear']).map(function(a,i){return '<span><i class="ai">'+ic(AI[i]||'tick',17)+'</i>'+esc(a)+'</span>';}).join(''));
     var gal=GAL.map(function(x,i){var t=(D.gal&&D.gal[i])||[x[1],x[2]];return {src:'img/'+x[0]+'.jpg',sm:'img/sm/'+x[0]+'.jpg',cap:t[0],alt:t[1]};});
-    var gg=set('gallery-grid',gal.map(function(g,i){return '<button type="button" data-g="'+i+'" aria-label="'+esc(g.cap)+'"><img loading="lazy" src="'+g.sm+'" alt="'+esc(g.alt)+'"><span>'+esc(g.cap)+'</span></button>';}).join(''));
+    /* gallery order and size: b = large, w = wide (papaya is shown in the Thoddoo section) */
+    var GO_=[[0,'b'],[2],[5],[7,'w'],[6],[10],[11,'w'],[4],[13],[9],[12],[1],[15],[14],[8]];
+    var gg=set('gallery-grid',GO_.map(function(o){var i=o[0],g=gal[i];return '<button type="button" class="g-'+(o[1]||'s')+'" data-g="'+i+'" aria-label="'+esc(g.cap)+'"><img loading="lazy" src="'+(o[1]?g.src:g.sm)+'" alt="'+esc(g.alt)+'"><span>'+esc(g.cap)+'</span></button>';}).join(''));
     if(gg)gg.onclick=function(e){var b=e.target.closest('[data-g]');if(b)openLB(gal,+b.getAttribute('data-g'));};
     var facts=[['Location','Alif Alif Atoll','About 67 km north-west of Malé'],['Size','About 1.6 × 1.2 km','Easy to explore by bicycle'],['People','Around 1,900','Residents at the 2022 census'],['Known for','Watermelons','The country’s largest watermelon grower'],['From the airport','About 1–1.5 hrs','By speedboat from Velana Airport'],['Best season','November – April','Dry season, sunny and calm · 27–30 °C all year']];
     var FI=['pin','ruler','people','leaf','boat','sun'];set('facts',(D.facts||facts).map(function(f,i){return '<div class="fact"><span class="fi">'+ic(FI[i]||'pin',20)+'</span><small>'+esc(f[0])+'</small><b>'+esc(f[1])+'</b><span>'+esc(f[2])+'</span></div>';}).join(''));
@@ -346,7 +331,7 @@
     if(bb){var bi=$('[name=bin]',bb),bo=$('[name=bout]',bb);bi.min=today;bo.min=today;
       bi.addEventListener('change',function(){bo.min=bi.value||today;if(bo.value&&bo.value<=bi.value)bo.value='';});
       bb.addEventListener('submit',function(e){e.preventDefault();fin.value=bi.value;fout.value=bo.value;fout.min=fin.value||today;
-        document.getElementById('adults').value=$('[name=badults]',bb).value;stSync(document.getElementById('adults'));document.getElementById('room').value=$('[name=broom]',bb).value;
+        document.getElementById('adults').value=$('[name=badults]',bb).value;stSync(document.getElementById('adults'));kids.value=$('[name=bkids]',bb).value;stSync(kids);agesWrap.hidden=kids.value==='0';document.getElementById('room').value=$('[name=broom]',bb).value;
         document.getElementById('contact').scrollIntoView({behavior:reduce?'auto':'smooth'});setTimeout(function(){document.getElementById('who').focus({preventScroll:true});},reduce?0:700);});}
     document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-room]');if(a){var r=document.getElementById('room');[].forEach.call(r.options,function(o){if(o.value===a.getAttribute('data-room'))r.value=o.value;});}});
     f.addEventListener('submit',function(e){
