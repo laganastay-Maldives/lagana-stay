@@ -1611,3 +1611,15 @@ html:not([lang=en]) .hero h1{max-width:17ch}
 /* a day with us, evening: deep green with a soft candle glow, instead of blue */
 .day-sky i:nth-child(5){background:radial-gradient(60% 75% at 28% 72%,rgba(207,170,91,.20),transparent 70%),linear-gradient(180deg,#0E2419,#1D4231)}
 .day[data-t="4"] .day-tx p{color:rgba(255,255,255,.88);opacity:1}
+
+/* island facts: six equal, centred cards, same style as the room cards */
+.facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:0}
+.fact{display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 24px 36px;background:var(--sand);border:1px solid var(--rule);border-radius:2px;transition:border-color .3s,box-shadow .3s}
+.fact:hover{border-color:var(--gold);box-shadow:0 18px 44px rgba(16,41,29,.09)}
+.fact .fi{display:flex;align-items:center;justify-content:center;width:68px;height:68px;margin:0 0 20px;border:1px solid var(--gold);border-radius:50%;color:var(--gold-ink)}
+.fact .fi svg{width:28px;height:28px;stroke-width:1.2}
+.fact small{font-size:14px;font-weight:600;color:var(--gold-ink)}
+.fact b{font-size:30px!important;line-height:1.15;margin:8px 0 0}
+.fact b::after{content:"";display:block;width:44px;height:1px;margin:18px auto 16px;background:var(--gold)}
+.fact > span:last-child{font-size:15.5px;line-height:1.6;color:var(--muted);text-wrap:balance}
+@media (max-width:1100px){.facts{gap:14px}.fact{padding:32px 14px 28px}.fact b{font-size:25px!important}}
