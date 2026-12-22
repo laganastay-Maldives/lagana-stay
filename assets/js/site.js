@@ -298,6 +298,9 @@
         $('#day-tx').innerHTML='<div class="in"><span class="eyebrow">'+esc(T('day_'+(n+1)))+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.short)+'</p>'+'<button class="btn btn-rust" type="button" data-xp="'+id+'">'+T('btn_details')+'</button>'+'</div>';};
       dayGo(+day.getAttribute('data-t')||0);
       day.onclick=function(e){var b=e.target.closest('[data-day]');if(b)dayGo(+b.getAttribute('data-day'));day.setAttribute('data-stop','1');};
+      /* with a mouse, resting the cursor on a time of day opens it; no click needed */
+      day.onpointerover=function(e){if(e.pointerType!=='mouse')return;clearTimeout(day._hv);var b=e.target.closest('[data-day]');if(!b||b.getAttribute('aria-pressed')==='true')return;day._hv=setTimeout(function(){dayGo(+b.getAttribute('data-day'));},90);};
+      day.onpointerleave=function(){clearTimeout(day._hv);};
       /* plays through the day once when it comes into view; stops as soon as the guest touches it */
       if(!day._io&&!isPhone()&&!reduce&&'IntersectionObserver' in window){var seen=false,left=4;
         day.addEventListener('pointerenter',function(){day.setAttribute('data-stop','1');});day.addEventListener('focusin',function(){day.setAttribute('data-stop','1');});
