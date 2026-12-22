@@ -1489,3 +1489,14 @@ h1,h2,h3,h4,.h2,.dark .h2,.cta h2,.hero h1,.phero h1,.rtype h3,.day-tx h3,.xp-gr
 [lang=ar] .hero h1 em,[lang=ar] .phero h1 em{font-style:normal!important;font-weight:500}
 [lang=ar] .brand-name b,[lang=ar] .brand-name b em{font-family:'Playfair Display',Georgia,serif}
 @media (max-width:980px){.place h3{font-size:16px;overflow-wrap:anywhere;hyphens:auto}.place .in{padding:12px}}
+/* room photos on computers and tablets: no labels on the pictures */
+.room-gallery .cap{display:none}
+
+/* beach ceremonies: two tall photos, shown whole */
+.wed .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(36px,6vw,96px);align-items:center}
+.wed-tx .h2{margin:14px 0 20px}.wed-tx .btn{margin-top:28px}
+.wed-ph{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.wed-ph img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r)}
+.wed-ph img:last-child{margin-top:48px}
+@media (max-width:900px){.wed .wrap{grid-template-columns:1fr;gap:28px}.wed-ph img:last-child{margin-top:0}}
+.day-ph img[src*="dinner-couple"]{object-position:50% 82%}
