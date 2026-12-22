@@ -169,7 +169,7 @@
     var note=kind==='xp'?'<p class="m-note">'+T('price_note')+(it.note?' '+esc(it.note):'')+'</p>':'';
     var msg=(kind==='xp'?'Hello Lagana Stay! I would like to ask about: ':'Hello Lagana Stay! A question about ')+(it.waTitle||it.title);
     var cta='<div class="m-cta"><a class="btn btn-rust" href="'+waText(msg)+'" target="_blank" rel="noopener">'+ic('wa',18)+T(kind==='xp'?'btn_arrange':'btn_ask')+'</a><a class="btn btn-line" href="'+(PAGE==='home'?'#contact':'index.html#contact')+'" data-close>'+T('btn_stay')+'</a></div>';
-    modal.innerHTML='<button class="m-x" type="button" aria-label="'+esc(T('close'))+'">'+ic('x',20)+'</button><div class="m-grid"><div class="m-ph">'+media+'</div><div class="m-body"><span class="m-tag">'+esc(it.catName||T('attr_eyebrow'))+'</span><h2 id="mTitle">'+esc(it.title)+'</h2><p>'+esc(it.desc)+'</p>'+facts+list+tip+cta+note+'</div></div>';
+    modal.innerHTML='<button class="m-x" type="button" aria-label="'+esc(T('close'))+'">'+ic('x',20)+'</button><div class="m-grid'+(it.video||PR(it.img)<1?'':' wide')+'" style="--a:'+(it.video?.5625:PR(it.img))+'"><div class="m-ph">'+media+'</div><div class="m-body"><span class="m-tag">'+esc(it.catName||T('attr_eyebrow'))+'</span><h2 id="mTitle">'+esc(it.title)+'</h2><p>'+esc(it.desc)+'</p>'+facts+list+tip+cta+note+'</div></div>';
     $('.m-x',modal).addEventListener('click',closeModal);
     $$('[data-close]',modal).forEach(function(a){a.addEventListener('click',closeModal);});
     document.documentElement.style.overflow='hidden';
@@ -224,11 +224,14 @@
 
   /* translated experience text, falling back to English */
   var loc=function(x,key){var t=D[key||'xp']&&D[key||'xp'][x.id];if(!t)return x;var o={};for(var k in x)o[k]=x[k];for(var j in t)o[j]=t[j];return o;};
+  /* photo shapes (width / height), so each photo gets a frame that fits it */
+  var SHAPE={sunset:2.195,papaya:2.195,farmer:2.195,harbour:1.871,dolphins:1.152,fishing:.666,'palm-avenue':.622,'golden-clouds':.622,banyan:.632,frangipani:.632,mosque:.632,kayak:.632,street:.632,'house-reef':.558,'thoddoo-aerial':.558};
+  var PR=function(src){return SHAPE[String(src).split('/').pop().replace(/\.\w+$/,'')]||1.5;};
   var xpCard=function(x0,i){var x=loc(x0);
-    return '<button class="card" type="button" data-xp="'+i+'"><div class="ph"><img loading="lazy" src="'+x.sm+'" alt="'+esc(x.title)+'" width="720" height="540"><span class="tagc">'+esc(T(CATS[x.cat]))+'</span></div><div class="in"><h3>'+esc(x.title)+'</h3><p>'+esc(x.short)+'</p><div class="meta"><span>'+ic('clock',15)+esc(x.dur)+'</span><span>'+ic('tag',15)+esc(x.price)+'</span></div><span class="more">'+T('btn_details')+ic('arrow',15)+'</span></div></button>';
+    return '<button class="card" type="button" data-xp="'+i+'"><div class="ph"><img loading="lazy" src="'+x.sm+'" alt="'+esc(x.title)+'" width="720" height="540"></div><div class="in"><h3>'+esc(x.title)+'</h3><p>'+esc(x.short)+'</p><div class="meta"><span>'+ic('clock',15)+esc(x.dur)+'</span><span>'+ic('tag',15)+esc(x.price)+'</span></div><span class="more">'+T('btn_details')+ic('arrow',15)+'</span></div></button>';
   };
   var attrCard=function(a0,i){var a=loc(a0,'attr');
-    return '<button class="card over" type="button" data-attr="'+i+'"><div class="ph"><img loading="lazy" src="'+a.sm+'" alt="'+esc(a.title)+'"></div><div class="in"><h3>'+esc(a.title)+'</h3><p>'+esc(a.short)+'</p><span class="more">'+T('btn_view')+ic('arrow',15)+'</span></div></button>';
+    return '<button class="place'+(PR(a.img)>1?' wide':'')+'" type="button" style="--a:'+PR(a.img)+'" data-attr="'+i+'"><div class="ph"><img loading="lazy" src="'+(PR(a.img)>1?a.img:a.sm)+'" alt="'+esc(a.title)+'"></div><div class="in"><h3>'+esc(a.title)+'</h3><p>'+esc(a.short)+'</p><span class="more">'+T('btn_view')+ic('arrow',15)+'</span></div></button>';
   };
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('[data-xp],[data-attr]');if(!b)return;
@@ -273,6 +276,26 @@
     set('room-list',rooms.map(function(r,i){var t=(D.rooms&&D.rooms[i])||r,m=t[1].split(' · ');return '<article class="rtype rv"><div class="rt-top"><span class="rt-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+BI[i]+'</svg></span><div><h3>'+esc(t[0])+'</h3><span class="bed">'+esc(m[0])+'</span></div></div><ul>'+m.slice(1).map(function(x){return '<li>'+tick+esc(x)+'</li>';}).join('')+'</ul><a class="btn btn-green" href="#contact" data-room="'+esc(r[0])+'">'+T('room_book')+'</a></article>';}).join(''));
     /* room choice buttons */
     $$('[data-seg]').forEach(function(g){var q=document.getElementById(g.getAttribute('data-seg')),sh=D.room_short||['Double','Twin','Triple'];g.setAttribute('aria-label',T('f_room'));g.innerHTML=rooms.map(function(r,i){var t=(D.rooms&&D.rooms[i])||r;return '<button type="button" value="'+esc(r[0])+'" title="'+esc(t[0])+'" aria-pressed="'+(q.value===r[0])+'">'+esc(sh[i])+'</button>';}).join('');});
+    /* a day on Thoddoo */
+    var day=document.getElementById('day');
+    if(day){
+      var DX=function(id){return loc(XP.filter(function(x){return x.id===id;})[0]);},DS=[DX('hopping'),DX('turtles'),DX('farms'),DX('sunset'),DX('dinner')];
+      $('#day-steps').innerHTML=DS.map(function(x,i){return '<button type="button" data-day="'+i+'"><i></i><span>'+esc(T('day_'+(i+1)))+'</span></button>';}).join('');
+      $('#day-ph').innerHTML=DS.map(function(x){return '<img loading="lazy" src="'+x.img+'" alt="'+esc(x.title)+'">';}).join('');
+      var dayGo=function(n){day.setAttribute('data-t',n);
+        $$('[data-day]',day).forEach(function(b,i){b.setAttribute('aria-pressed',String(i===n));});
+        $$('#day-ph img').forEach(function(m,i){m.classList.toggle('on',i===n);m.setAttribute('aria-hidden',String(i!==n));});
+        var x=DS[n],id=XP.map(function(y){return y.id;}).indexOf(x.id);
+        $('#day-tx').innerHTML='<div class="in"><span class="eyebrow">'+esc(T('day_'+(n+1)))+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.short)+'</p>'+'<button class="btn btn-rust" type="button" data-xp="'+id+'">'+T('btn_details')+'</button>'+'</div>';};
+      dayGo(+day.getAttribute('data-t')||0);
+      day.onclick=function(e){var b=e.target.closest('[data-day]');if(b)dayGo(+b.getAttribute('data-day'));day.setAttribute('data-stop','1');};
+      /* plays through the day once when it comes into view; stops as soon as the guest touches it */
+      if(!day._io&&!reduce&&'IntersectionObserver' in window){var seen=false,left=4;
+        day.addEventListener('pointerenter',function(){day.setAttribute('data-stop','1');});day.addEventListener('focusin',function(){day.setAttribute('data-stop','1');});
+        day._io=new IntersectionObserver(function(es){seen=es[es.length-1].isIntersecting;},{threshold:.5});day._io.observe(day);
+        var tm=setInterval(function(){if(day.hasAttribute('data-stop')||left<1){clearInterval(tm);return;}if(seen){left--;day._go(+day.getAttribute('data-t')+1);}},4200);}
+      day._go=dayGo;
+    }
     /* experiences */
     var all=XP.map(function(x,i){return [x,i];});
     carousel('xp-home',all.slice(0,8),xpCard,T('nav_exp'));
@@ -280,7 +303,7 @@
     var cnt=function(c){return c==='all'?XP.length:XP.filter(function(x){return x.cat===c;}).length;};
     $$('.chips-f button').forEach(function(b){var s=$('small',b);if(s)s.textContent=cnt(b.getAttribute('data-cat'));});
     /* attractions */
-    carousel('attr',ATTR.map(function(a,i){return [a,i];}),attrCard,T('attr_eyebrow'));
+    set('attr',[[0,1,2],[4,3,5],[6,7,8,9]].map(function(r){return '<div class="prow'+(r.length>3?' four':'')+'">'+r.map(function(i){return attrCard(ATTR[i],i);}).join('')+'</div>';}).join(''));
     /* season bar with localised month names */
     var sb=document.getElementById('season');
     if(sb){var kind=['dry','dry','dry','dry','mid','wet','wet','wet','wet','wet','mid','dry'],fmt;try{fmt=new Intl.DateTimeFormat(LANG,{month:'short'});}catch(e){fmt=null;}
