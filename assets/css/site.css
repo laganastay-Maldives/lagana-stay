@@ -1623,3 +1623,7 @@ html:not([lang=en]) .hero h1{max-width:17ch}
 .fact b::after{content:"";display:block;width:44px;height:1px;margin:18px auto 16px;background:var(--gold)}
 .fact > span:last-child{font-size:15.5px;line-height:1.6;color:var(--muted);text-wrap:balance}
 @media (max-width:1100px){.facts{gap:14px}.fact{padding:32px 14px 28px}.fact b{font-size:25px!important}}
+
+/* places to see: only the name on each photo; the explanation opens on click */
+.place p,.place.wide p{display:none}
+.place .ph::after,.place.wide .ph::after{background:linear-gradient(180deg,rgba(14,35,24,0) 62%,rgba(14,35,24,.72))}
