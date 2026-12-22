@@ -1445,3 +1445,12 @@ video.hero-bg{animation:none!important}
 
 /* room photos on computers and tablets: no labels on the pictures */
 .room-gallery .cap{display:none}
+
+/* beach ceremonies: two tall photos, shown whole */
+.wed .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(36px,6vw,96px);align-items:center}
+.wed-tx .h2{margin:14px 0 20px}.wed-tx .btn{margin-top:28px}
+.wed-ph{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.wed-ph img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r)}
+.wed-ph img:last-child{margin-top:48px}
+@media (max-width:900px){.wed .wrap{grid-template-columns:1fr;gap:28px}.wed-ph img:last-child{margin-top:0}}
+.day-ph img[src*="dinner-couple"]{object-position:50% 82%}
