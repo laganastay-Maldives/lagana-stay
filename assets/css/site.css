@@ -1426,3 +1426,19 @@ form.bform{border-radius:var(--r)}
 .hdr.over:not(.open) .brand-name b em,.ftr .brand-name b em{color:#D8B26A}
 video.hero-bg{animation:none!important}
 @media (min-width:761px) and (max-width:980px){.hero::before{background:linear-gradient(90deg,rgba(5,34,52,.8),rgba(5,34,52,.62) 60%,rgba(5,34,52,.3)),linear-gradient(180deg,rgba(5,34,52,.42),rgba(5,34,52,0) 30%)}}
+
+/* home page front photo: the garden at night, shown whole beside the words */
+.hero{background:#07122B}
+.hero video.hero-bg{display:none}
+.hero::before{background:linear-gradient(180deg,rgba(7,18,43,.62),rgba(7,18,43,0) 22%)!important}
+.hero-photo{position:absolute;inset-block:0;inset-inline-end:0;width:54%;z-index:-2;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}
+[dir=rtl] .hero-photo{-webkit-mask-image:linear-gradient(270deg,transparent,#000 24%);mask-image:linear-gradient(270deg,transparent,#000 24%)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 34%;display:block}
+@media (max-width:980px){.hero-photo{width:62%;opacity:.9}.hero .hero-copy{max-width:66%}.hero::before{background:linear-gradient(90deg,rgba(7,18,43,.75) 35%,rgba(7,18,43,.15) 75%),linear-gradient(180deg,rgba(7,18,43,.6),rgba(7,18,43,0) 24%)!important}
+[dir=rtl] .hero::before{background:linear-gradient(270deg,rgba(7,18,43,.75) 35%,rgba(7,18,43,.15) 75%),linear-gradient(180deg,rgba(7,18,43,.6),rgba(7,18,43,0) 24%)!important}}
+/* about: the two photos not used above */
+.collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:20px;align-items:start}
+.collage .c1{display:none}
+.collage .c2,.collage .c3{grid-column:auto;grid-row:auto;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r)}
+.collage .c3{margin-top:64px}
+@media (min-width:981px) and (max-width:1300px){.hero-photo{width:50%}.hero .hero-trust{max-width:48vw}}
