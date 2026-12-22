@@ -1515,3 +1515,76 @@ h1,h2,h3,h4,.h2,.dark .h2,.cta h2,.hero h1,.phero h1,.rtype h3,.day-tx h3,.xp-gr
 .day-sun{transition-duration:.6s}
 .day-tx .in{animation-duration:.4s}
 @media (min-width:981px){.day-body{grid-template-columns:min(62%,max(480px,calc((100vh - 300px)*1.5))) 1fr;margin-top:12px}}
+
+/* =====================================================================
+   Hotel standard: Cormorant Garamond and Mulish, one ground, one button,
+   square corners, hairlines and even spacing
+   ===================================================================== */
+@font-face{font-family:'Mulish Fallback';src:local('Arial');size-adjust:103%}
+:root{--display:'Cormorant Garamond',Georgia,'Times New Roman',serif;--body:'Mulish','Mulish Fallback',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --deep:#10291D;--ink:#22302A;--muted:#56625B;--green:#1E4A33;--green-2:#163926;--gold-ink:#7D5C1F;--gold:#D9BC83;--cta:#1E4A33;--cta-2:#163926;
+  --sand:#F6F3EC;--mint:#F6F3EC;--rule:#DED9CD;--line:#DED9CD;--r:2px;--r-sm:2px}
+body{font-size:16.5px;line-height:1.75;color:var(--ink)}
+.wrap{max-width:1296px}
+.band{padding-block:clamp(84px,8vw,124px)}
+
+h1,h2,h3,h4,.h2,.dark .h2,.cta h2,.hero h1,.phero h1,.rtype h3,.day-tx h3,.xp-group .gh,.m-body h2,.offer-in h2,.card h3,.way h3,.gbox h3,.place h3,.stat b,.fact b,.way .price strong,.tt .lbl b,.how div::before,.reel figcaption b,.collage .badge-yr b{font-family:var(--display);font-weight:500!important;letter-spacing:0!important}
+.h2,.dark .h2,.cta h2{font-size:clamp(38px,3.5vw,50px);line-height:1.14}
+.head{gap:12px;margin-bottom:clamp(36px,3.6vw,52px)}
+.lead,.dining-copy p,.day-tx p{font-size:17px;line-height:1.75;color:var(--muted)}
+.dark .lead,.contact .lead{color:rgba(255,255,255,.8)}
+.eyebrow,.dark .eyebrow,.contact .eyebrow,.direct .eyebrow,.phero .eyebrow,.cta .eyebrow{font-size:14px;font-weight:600;letter-spacing:.01em}
+.card h3,.way h3,.place h3{font-size:25px;line-height:1.2}.rtype h3{font-size:30px}.day-tx h3{font-size:clamp(34px,3vw,44px);line-height:1.12}
+.usp b,.faq summary,.direct li{font-weight:600}
+.stat b{font-size:clamp(40px,3.4vw,50px)}
+
+/* one main button: green on light, gold on dark */
+.btn,.bookbar .btn,.offer-cta .btn,.m-cta .btn{border-radius:2px;font-weight:600;font-size:15px;letter-spacing:.01em}
+.btn-rust,.btn-rust:visited,.btn-green,.direct .btn-rust,.ftr ul a.btn-rust{background:var(--cta);color:#fff;font-weight:600}
+.btn-rust:hover,.btn-green:hover,.direct .btn-rust:hover{background:var(--cta-2);color:#fff}
+.hero .btn-rust,.phero .btn-rust,.cta .btn-rust,.ck .btn-green,.ftr .btn-rust,.dark .card .btn-rust,.hdr.over:not(.open) .btn-rust,.day[data-t="4"] .btn-rust{background:var(--gold);color:#10291D}
+.hero .btn-rust:hover,.phero .btn-rust:hover,.cta .btn-rust:hover,.ck .btn-green:hover,.ftr .btn-rust:hover,.day[data-t="4"] .btn-rust:hover{background:#E6CD9B;color:#10291D}
+.seg,.seg button,.bookbar,.stepper,.st-btn,input,select,textarea,form.bform,.way,.card,.gbox,.place,.badge,.collage .badge-yr,.m-facts > *,dialog.modal,.m-grid,dialog.offer,.offer-ph,.offer-badge,.reel,.pano,.split-media,.day-ph,.cta,.xp-group .card .ph,.room-gallery button,.gallery button,.wed-ph img{border-radius:2px!important}
+
+/* front page: a calm green panel beside the garden photo */
+.hero{background:var(--deep)}
+.hero::before,[dir=rtl] .hero::before{background:linear-gradient(180deg,rgba(9,24,17,.62),rgba(9,24,17,0) 20%)!important}
+.hero-photo,[dir=rtl] .hero-photo{-webkit-mask-image:none;mask-image:none}
+.hero-photo{width:50%}
+.hero h1{line-height:1.02;max-width:10.5ch}
+.hero h1 em,.phero h1 em{font-weight:500;color:#E6CD9B!important}
+.hero .lead{color:rgba(255,255,255,.82);max-width:42ch}
+.hero-trust{font-size:14.5px;color:rgba(255,255,255,.82)}
+@media (min-width:981px){.hero .hero-copy{max-width:min(46%,600px)}.hero h1{font-size:clamp(54px,min(5.6vw,10.4vh),88px)}}
+@media (max-width:980px){.hero-photo{width:46%;opacity:1}.hero .hero-copy{max-width:52%}.hero h1{font-size:54px}}
+.bookbar{box-shadow:0 18px 50px rgba(16,41,29,.16);padding:20px}
+
+/* section order and grounds */
+main:has(> .hero){display:flex;flex-direction:column}main:has(> .hero) > .wrap{width:100%}
+.bookbar-wrap,.usps{order:0}
+.hero ~ #about{order:1}.hero ~ #rooms{order:2}.hero ~ #dining{order:3}.hero ~ #day{order:4}.hero ~ #experiences{order:5}.hero ~ #thoddoo{order:6}.hero ~ #getting-here{order:7}.hero ~ #gallery{order:8}.hero ~ #direct{order:9}.hero ~ #faq{order:10}.hero ~ #reviews{order:11}.hero ~ #contact{order:12}
+.usps{padding-block:56px 72px!important}
+#dining,#direct{background:var(--sand)}
+.dark{background:var(--deep)}
+
+/* book direct: light and quiet */
+.direct .h2{color:var(--deep)}.direct .eyebrow{color:var(--gold-ink)}.direct .lead{color:var(--muted)}
+.direct li{color:var(--ink);border-color:var(--rule)!important;font-size:17px}.direct li svg{color:var(--gold-ink);stroke:var(--gold-ink)}
+/* share: one compact row */
+#reviews{padding-block:clamp(56px,5vw,76px)}
+#reviews .share-exp .h2{font-size:36px}
+.hero h1{max-width:14ch}
+.ftr .btn-rust,.ftr ul a.btn-rust,.ftr .btn-rust:visited{background:var(--gold)!important;color:#10291D!important}
+.hdr > .bar,.hdr .bar{max-width:1296px}
+@media (min-width:901px){.dining .split{padding-inline-start:max(32px,calc((100vw - 1296px)/2 + 32px))}}
+.xp-group .card p,.card .in p,.card p{-webkit-line-clamp:4}
+.share-exp .h2{margin-top:10px}
+.way .st span{border-radius:2px}
+.hero h1 em{white-space:nowrap}
+html:not([lang=en]) .hero h1{max-width:17ch}
+.hero-trust > span:nth-child(n+3){display:none}
+.lang-btn,.lang-menu,.chips-f button,.phero .chips a,.phero .chips button,.pack span,.skip{border-radius:2px!important}
+@media (min-width:981px) and (max-height:800px){.hero h1{font-size:clamp(50px,min(5vw,9.4vh),72px)}}
+.offer-badge{background:var(--gold);color:#10291D}
+.ck-tx p{font-size:14px}
+@media (max-width:1100px){.place h3{font-size:19px;overflow-wrap:anywhere;hyphens:auto}.reel figcaption b{font-size:19px;line-height:1.15}}
