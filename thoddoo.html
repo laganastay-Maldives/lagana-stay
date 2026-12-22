@@ -28,9 +28,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
-<link rel="stylesheet" href="assets/css/site.css?v=43">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="assets/css/site.css?v=46">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Hotel", "name": "Lagana Stay Thoddoo", "alternateName": "Lagana Stay", "description": "A family-run guesthouse on Thoddoo island, Alif Alif Atoll, Maldives, a short walk from the bikini beaches and the house reef. Breakfast included, free bicycles and snorkel gear, speedboat transfers arranged.", "image": ["https://www.laganamaldives.com/img/room-double.jpg", "https://www.laganamaldives.com/img/room-double-view.jpg", "https://www.laganamaldives.com/img/room-veranda.jpg", "https://www.laganamaldives.com/img/palm-avenue.jpg"], "url": "https://www.laganamaldives.com/", "logo": "https://www.laganamaldives.com/img/icons/icon-512.png", "address": {"@type": "PostalAddress", "streetAddress": "Lagana Stay", "addressLocality": "Thoddoo", "addressRegion": "Alif Alif Atoll", "addressCountry": "MV"}, "geo": {"@type": "GeoCoordinates", "latitude": 4.43694, "longitude": 72.95944}, "telephone": "+960 911 8533", "email": "info@laganamaldives.com", "currenciesAccepted": "USD, MVR", "availableLanguage": ["English", "Dhivehi"], "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Air conditioning", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Free Wi-Fi", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Breakfast included", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Free bicycles", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Snorkel gear", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Airport transfer assistance", "value": true}], "makesOffer": [{"@type": "Offer", "name": "Double Room", "itemOffered": {"@type": "HotelRoom", "name": "Double Room"}}, {"@type": "Offer", "name": "Twin Room", "itemOffered": {"@type": "HotelRoom", "name": "Twin Room"}}, {"@type": "Offer", "name": "Triple Room", "itemOffered": {"@type": "HotelRoom", "name": "Triple Room"}}], "containedInPlace": {"@type": "Place", "name": "Thoddoo, Maldives"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TouristDestination", "name": "Thoddoo", "description": "A local farming island in Alif Alif Atoll, Maldives, known for watermelons, fruit farms, white-sand bikini beaches and a house reef.", "geo": {"@type": "GeoCoordinates", "latitude": 4.43694, "longitude": 72.95944}, "containedInPlace": {"@type": "Country", "name": "Maldives"}, "includesAttraction": [{"@type": "TouristAttraction", "name": "Sunset Beach"}, {"@type": "TouristAttraction", "name": "Sunrise Beach"}, {"@type": "TouristAttraction", "name": "Thoddoo house reef"}, {"@type": "TouristAttraction", "name": "Fruit farms"}, {"@type": "TouristAttraction", "name": "Palm avenue"}, {"@type": "TouristAttraction", "name": "Banyan tunnel"}, {"@type": "TouristAttraction", "name": "Thoddoo harbour"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.laganamaldives.com/"}, {"@type": "ListItem", "position": 2, "name": "Thoddoo", "item": "https://www.laganamaldives.com/thoddoo.html"}]}</script>
 </head>
@@ -52,7 +52,7 @@
 </header>
 <main id="main">
 <section class="phero">
-  <img src="img/harbour.jpg" alt="Thoddoo harbour lit up at night" fetchpriority="high" style="object-position:50% 70%;transform:scale(1.32);transform-origin:0 85%">
+  <img src="img/harbour.jpg" alt="Thoddoo harbour lit up at night" fetchpriority="high" class="ph-harbour">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-i18n="crumb_home">Home</a><span aria-hidden="true">/</span><span data-i18n="nav_thoddoo">Thoddoo</span></nav>
     <h1 data-i18n="tp_h1">Discover <em>Thoddoo</em></h1>
@@ -68,13 +68,13 @@
 <section class="band dark" id="attractions">
   <div class="wrap">
     <div class="head"><span class="eyebrow" data-i18n="attr_eyebrow">Attractions</span><h2 class="h2" data-i18n="attr_h2">Places to see on Thoddoo</h2><p class="lead" data-i18n="attr_lead">Thoddoo is small enough to explore by bicycle in an afternoon, yet full of places worth slowing down for. Tap any place to learn more.</p></div>
-    <div class="carousel c3" id="attr"></div>
+    <div class="places" id="attr"></div>
   </div>
 </section>
 
 <section class="band" id="story">
   <div class="wrap split">
-    <div class="split-media rv"><video src="video/thoddoo-aerial.mp4" poster="video/thoddoo-aerial.jpg" muted loop playsinline autoplay preload="none" aria-label="Aerial view of Thoddoo"></video></div>
+    <div class="duo rv"><img src="img/palm-avenue.jpg" alt="Palm avenue on Thoddoo" loading="lazy"><video src="video/thoddoo-aerial.mp4" poster="video/thoddoo-aerial.jpg" muted loop playsinline autoplay preload="none" aria-label="Aerial view of Thoddoo"></video></div>
     <div class="rv">
       <span class="eyebrow" data-i18n="story_eyebrow">The island</span>
       <h2 class="h2" style="margin:14px 0 18px" data-i18n="th_h2">The farming island of the Maldives</h2>
@@ -115,7 +115,7 @@
       <div class="gbox rv"><h3><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span data-i18n="pack_h3">What to pack</span></h3><div class="chips" id="pack"></div>
         <h3 style="margin-top:28px"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span data-i18n="season_h3">Best time to visit</span></h3>
         <div class="season" id="season" aria-hidden="true"></div>
-        <div class="legend"><span><i style="background:var(--gold)"></i><span data-i18n="season_dry">Dry season: sunny, calm seas</span></span><span><i style="background:#9FD3B4"></i><span data-i18n="season_mid">In between: great value</span></span><span><i style="background:#7FB8C7"></i><span data-i18n="season_wet">Green season: some showers, quieter</span></span></div>
+        <div class="legend"><span><i style="background:#F2B04B"></i><span data-i18n="season_dry">Dry season: sunny, calm seas</span></span><span><i style="background:#9FD3B4"></i><span data-i18n="season_mid">In between: great value</span></span><span><i style="background:#7FB8C7"></i><span data-i18n="season_wet">Green season: some showers, quieter</span></span></div>
       </div>
     </div>
   </div>
@@ -157,7 +157,7 @@
   <form class="cb-form" id="cbForm" autocomplete="off"><input id="cbIn" type="text" placeholder="Ask about weather, transfers, visa…" data-i18n-ph="cb_ph" aria-label="Type your question" maxlength="200"><button type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
   <a class="cb-human" data-link="whatsapp" href="#" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.5c0 3.2 3.3 6.5 6.5 6.5l1-1.6-2-1-1 .9c-1-.4-2.4-1.8-2.8-2.8l.9-1-1-2z"/></svg> <span data-i18n="cb_human">Prefer a person? Chat with our family on WhatsApp</span></a>
 </section>
-<script src="assets/js/i18n.js?v=43" defer></script>
-<script src="assets/js/site.js?v=43" defer></script>
+<script src="assets/js/i18n.js?v=46" defer></script>
+<script src="assets/js/site.js?v=46" defer></script>
 </body>
 </html>
