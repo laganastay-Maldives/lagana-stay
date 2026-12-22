@@ -1,6 +1,8 @@
 /* Lagana Stay Thoddoo: shared site script (header, language, carousels, pop-ups, booking, chat) */
 (function(){
   'use strict';
+  /* always use the secure address on the real website */
+  if(location.protocol==='http:'&&/(^|\.)laganamaldives\.com$/.test(location.hostname)){location.replace('https:'+location.href.slice(5));return;}
   /* ===== EDIT YOUR CONTACT DETAILS HERE ===== */
   var CONTACT={
     whatsapp:'9609118533',          // e.g. 9607771234 (country code, no + or spaces)
@@ -17,11 +19,17 @@
 
   var I18N=window.LS_I18N||{en:{}}, LANGS=window.LS_LANGS||[['en','English']];
   var EN=I18N.en, D={}, LANG='en';
+  /* language pages: ru.html, ru-experiences.html ... (made by tools/build.js) */
+  var LCODES=LANGS.map(function(l){return l[0];}), known=function(c){return LCODES.indexOf(c)>-1;};
+  var baseFile=function(f){var m=/^([a-z]{2})(?:-(experiences|thoddoo))?\.html$/.exec(f);return m&&known(m[1])?(m[2]||'index')+'.html':f;};
+  var langFile=function(f,c){f=baseFile(f);return c==='en'||!/^(index|experiences|thoddoo)\.html$/.test(f)?f:f==='index.html'?c+'.html':c+'-'+f;};
   var T=function(k){return D[k]!=null&&D[k]!==''?D[k]:(EN[k]!=null?EN[k]:k);};
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
   var $=function(s,r){return (r||document).querySelector(s);}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
   var PAGE=document.body.getAttribute('data-page')||'home';
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var fixLink=function(a){var m=/^(\/?)([\w-]+\.html)(#.*)?$/.exec(a.getAttribute('href')||'');if(m){var n=m[1]+langFile(m[2],LANG)+(m[3]||'');if(n!==a.getAttribute('href'))a.setAttribute('href',n);}};
 
   /* ===== small inline icons ===== */
   var P={
@@ -73,7 +81,7 @@
   wireLinks();
   /* hide contact links that still have placeholder details */
   var KEYS={whatsapp:1,viber:1,email:1,designer:1};
-  [].forEach.call(document.querySelectorAll('[data-link=instagram],[data-link=facebook]'),function(a){if(!real(CONTACT[a.getAttribute('data-link')])){a.removeAttribute('target');a.href='#contact';a.addEventListener('click',function(e){e.preventDefault();});}});
+  [].forEach.call(document.querySelectorAll('[data-link=instagram],[data-link=facebook]'),function(a){if(!real(CONTACT[a.getAttribute('data-link')])){a.hidden=true;a.style.display='none';}});
   /* hide the address until a real one is added (translations keep the [Address] placeholder) */
   [].forEach.call(document.querySelectorAll('[data-i18n=ct_addr]'),function(el){var li=el.closest('li');if(li)li.setAttribute('data-addr','');});
   [].forEach.call(document.querySelectorAll('[data-link]'),function(a){var k=a.getAttribute('data-link');if(KEYS[k]&&!real(CONTACT[k])){var li=a.closest('li');(li&&!li.closest('.social')?li:a).hidden=true;}});
@@ -119,12 +127,15 @@
   (function(){
     var box=$('.reels'); if(!box)return;
     var vids=$$('video',box), started=false;
-    var tryPlay=function(v){LSplay(v,function(){if(!started)box.classList.add('tap');});};
+    /* each clip downloads only when it comes on screen */
+    var load=function(v){var s=v.getAttribute('data-src');if(s){v.removeAttribute('data-src');v.src=s;}};
+    var tryPlay=function(v){load(v);LSplay(v,function(){if(!started)box.classList.add('tap');});};
     vids.forEach(function(v){v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('muted','');v.addEventListener('playing',function(){box.classList.remove('tap');});});
-    $$('.reel-play',box).forEach(function(b){b.addEventListener('click',function(){started=true;box.classList.remove('tap');vids.forEach(function(v){var p=v.play();if(p&&p.catch)p.catch(function(){});});});});
+    $$('.reel-play',box).forEach(function(b){b.addEventListener('click',function(){started=true;box.classList.remove('tap');vids.forEach(function(v){load(v);var p=v.play();if(p&&p.catch)p.catch(function(){});});});});
     if('IntersectionObserver' in window){
       var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){tryPlay(e.target);}else e.target.pause();});},{threshold:0.15});
-      vids.forEach(function(v){io.observe(v);});
+      var watch=function(){vids.forEach(function(v){io.observe(v);});};
+      if(document.readyState==='complete')watch();else window.addEventListener('load',watch);
     } else vids.forEach(tryPlay);
   })();
 
@@ -168,7 +179,7 @@
     var tip=it.tip?'<p class="m-note"><b>'+T('lbl_tip')+'</b> '+esc(it.tip)+'</p>':'';
     var note=kind==='xp'?'<p class="m-note">'+T('price_note')+(it.note?' '+esc(it.note):'')+'</p>':'';
     var msg=(kind==='xp'?'Hello Lagana Stay! I would like to ask about: ':'Hello Lagana Stay! A question about ')+(it.waTitle||it.title);
-    var cta='<div class="m-cta"><a class="btn btn-rust" href="'+waText(msg)+'" target="_blank" rel="noopener">'+ic('wa',18)+T(kind==='xp'?'btn_arrange':'btn_ask')+'</a><a class="btn btn-line" href="'+(PAGE==='home'?'#contact':'index.html#contact')+'" data-close>'+T('btn_stay')+'</a></div>';
+    var cta='<div class="m-cta"><a class="btn btn-rust" href="'+waText(msg)+'" target="_blank" rel="noopener noreferrer">'+ic('wa',18)+T(kind==='xp'?'btn_arrange':'btn_ask')+'</a><a class="btn btn-line" href="'+(PAGE==='home'?'#contact':'index.html#contact')+'" data-close>'+T('btn_stay')+'</a></div>';
     modal.innerHTML='<button class="m-x" type="button" aria-label="'+esc(T('close'))+'">'+ic('x',20)+'</button><div class="m-grid'+(it.video||PR(it.img)<1?'':' wide')+'" style="--a:'+(it.video?.5625:PR(it.img))+'"><div class="m-ph">'+media+'</div><div class="m-body"><span class="m-tag">'+esc(it.catName||T('attr_eyebrow'))+'</span><h2 id="mTitle">'+esc(it.title)+'</h2><p>'+esc(it.desc)+'</p>'+facts+list+tip+cta+note+'</div></div>';
     $('.m-x',modal).addEventListener('click',closeModal);
     $$('[data-close]',modal).forEach(function(a){a.addEventListener('click',closeModal);});
@@ -365,17 +376,19 @@
     kids.addEventListener('change',function(){agesWrap.hidden=kids.value==='0';});
     var today=new Date().toISOString().slice(0,10), fin=document.getElementById('in'), fout=document.getElementById('out');
     fin.min=today; fout.min=today;
-    fin.addEventListener('change',function(){fout.min=fin.value||today; if(fout.value&&fout.value<=fin.value) fout.value='';});
+    var nextDay=function(v){if(!v)return today;var d=new Date(v+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+1);return d.toISOString().slice(0,10);};
+    fin.addEventListener('change',function(){fout.min=nextDay(fin.value); if(fout.value&&fout.value<=fin.value) fout.value='';});
     /* booking bar in the hero copies its values into the form */
     var bb=document.getElementById('bookbar');
     if(bb){var bi=$('[name=bin]',bb),bo=$('[name=bout]',bb);bi.min=today;bo.min=today;
-      bi.addEventListener('change',function(){bo.min=bi.value||today;if(bo.value&&bo.value<=bi.value)bo.value='';});
-      bb.addEventListener('submit',function(e){e.preventDefault();fin.value=bi.value;fout.value=bo.value;fout.min=fin.value||today;
+      bi.addEventListener('change',function(){bo.min=nextDay(bi.value);if(bo.value&&bo.value<=bi.value)bo.value='';});
+      bb.addEventListener('submit',function(e){e.preventDefault();fin.value=bi.value;fout.value=bo.value;fout.min=nextDay(fin.value);
         document.getElementById('adults').value=$('[name=badults]',bb).value;stSync(document.getElementById('adults'));kids.value=$('[name=bkids]',bb).value;stSync(kids);agesWrap.hidden=kids.value==='0';document.getElementById('room').value=$('[name=broom]',bb).value;segSync();
         document.getElementById('contact').scrollIntoView({behavior:reduce?'auto':'smooth'});setTimeout(function(){document.getElementById('who').focus({preventScroll:true});},reduce?0:700);});}
     document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-room]');if(a){var r=document.getElementById('room');[].forEach.call(r.options,function(o){if(o.value===a.getAttribute('data-room'))r.value=o.value;});segSync();}});
     f.addEventListener('submit',function(e){
       e.preventDefault();
+      if(f._honey&&f._honey.value)return; /* filled only by spam robots */
       var out=document.getElementById('sent'), btn=document.getElementById('sendBtn');
       var party=f.adults.value+' adult(s)'+(f.kids.value!=='0'?', '+f.kids.value+' child(ren)'+(f.ages.value?' aged '+f.ages.value:''):'');
       var data={Room:f.room.value,Guests:party,'Check-in':f['in'].value,'Check-out':f.out.value,Name:f.who.value,Country:f.country.value,Email:f.email.value,Phone:(/^\s*(\+|00)/.test(f.phone.value)?f.phone.value:(f.dial?f.dial.value+' ':'')+(f.dial&&f.dial.value==='+39'?f.phone.value.trim():f.phone.value.replace(/^\s*0+/,''))).trim()};
@@ -383,7 +396,7 @@
       var lines=Object.keys(data).map(function(k){return k+': '+data[k];}).join('\n');
       var msg='Hello Lagana Stay Thoddoo! I would like to book:\n'+lines;
       var mail='mailto:'+CONTACT.email+'?subject='+encodeURIComponent('Booking request: '+f.room.value+', '+f['in'].value)+'&body='+encodeURIComponent(msg);
-      var choices='<div class="row"><a class="btn btn-rust btn-sm" href="'+mail+'">'+T('f_by_email')+'</a><a class="btn btn-wa btn-sm" href="'+waText(msg)+'" target="_blank" rel="noopener">'+T('f_by_wa')+'</a></div>';
+      var choices='<div class="row"><a class="btn btn-rust btn-sm" href="'+mail+'">'+T('f_by_email')+'</a><a class="btn btn-wa btn-sm" href="'+waText(msg)+'" target="_blank" rel="noopener noreferrer">'+T('f_by_wa')+'</a></div>';
       var fallback=function(){out.innerHTML=T('f_ready')+choices; out.hidden=false; btn.disabled=false; btn.textContent=T('f_send');};
       if(!real(CONTACT.email)||!window.fetch){fallback();return;}
       btn.disabled=true; btn.textContent=T('f_sending');
@@ -408,7 +421,7 @@
 
   /* ===== language switcher ===== */
   (function(){
-    var FONTS={ar:'family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700'};
+    var FONTS={ar:'arabic-phone.css'};
     var loaded={};
     var btn=$('.lang-btn'), menu=$('.lang-menu'), row=$('.lang-row'), cur=$('.lang-cur');
     menu.innerHTML=LANGS.map(function(l){return '<button type="button" role="menuitemradio" data-lang="'+l[0]+'" lang="'+l[0]+'"><span>'+l[1]+'</span><small>'+l[0].toUpperCase()+'</small></button>';}).join('');
@@ -417,10 +430,12 @@
     btn.addEventListener('click',function(e){e.stopPropagation();openMenu(menu.hidden);});
     document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.lang'))openMenu(false);});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')openMenu(false);});
+    var relink=function(){$$('a[href]').forEach(fixLink);};
+    document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a)fixLink(a);},true);
     var apply=function(code,save){
-      if(!I18N[code])code='en'; LANG=code; D=code==='en'?{}:I18N[code];
+      if(!known(code)||!I18N[code])code='en'; LANG=code; D=code==='en'?{}:I18N[code];
       var h=document.documentElement; h.lang=code; h.dir=code==='ar'?'rtl':'ltr';
-      if(FONTS[code]&&!loaded[code]){loaded[code]=1;var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+FONTS[code]+'&display=swap';document.head.appendChild(l);}
+      if(FONTS[code]&&!loaded[code]){loaded[code]=1;var l=document.createElement('link');l.rel='stylesheet';l.href=(PAGE==='404'?'/':'')+'assets/fonts/'+FONTS[code];document.head.appendChild(l);}
       $$('[data-i18n]').forEach(function(el){el.innerHTML=T(el.getAttribute('data-i18n'));});
       $$('[data-i18n-ph]').forEach(function(el){el.placeholder=T(el.getAttribute('data-i18n-ph'));});
       $$('[data-i18n-alt]').forEach(function(el){el.alt=T(el.getAttribute('data-i18n-alt'));});
@@ -431,24 +446,30 @@
       if(mb) mb.setAttribute('aria-label',hdr.classList.contains('open')?T('menu_close'):T('menu_open'));
       cur.textContent=code.toUpperCase();
       $$('[data-lang]').forEach(function(b){var on=b.getAttribute('data-lang')===code;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});
+      var seo=(I18N[code]||{}).seo;seo=seo&&seo[PAGE];if(seo){document.title=seo[0];var md=$('meta[name=description]');if(md)md.content=seo[1];}
+      relink();
+      if(save){try{sessionStorage.setItem('lagana-lang',code);}catch(e){}
+        if(/^http/.test(location.protocol)&&seo){try{var nf=langFile(PAGE==='home'?'index.html':PAGE+'.html',code);history.replaceState(null,'',(nf==='index.html'?'./':nf)+location.hash);}catch(e){}}}
       if(save){try{if(localStorage.getItem('lagana-consent')==='all')localStorage.setItem('lagana-lang',code);}catch(e){}}
     };
     $$('[data-lang]').forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-lang'),true);openMenu(false);});});
     var pick=null;
-    try{var q=new URLSearchParams(location.search).get('lang');if(q&&I18N[q])pick=q;}catch(e){}
-    if(!pick){try{var sv=localStorage.getItem('lagana-lang');if(sv&&I18N[sv])pick=sv;}catch(e){}}
-    if(!pick){var nl=(navigator.languages||[navigator.language||'en']);for(var i=0;i<nl.length&&!pick;i++){var c=String(nl[i]).slice(0,2).toLowerCase();if(I18N[c])pick=c;}}
+    try{var q=new URLSearchParams(location.search).get('lang');if(q&&known(q))pick=q;}catch(e){}
+    if(!pick){var pl=document.documentElement.getAttribute('data-page-lang');if(known(pl))pick=pl;}
+    if(!pick){try{var ss=sessionStorage.getItem('lagana-lang');if(known(ss))pick=ss;}catch(e){}}
+    if(!pick){try{var sv=localStorage.getItem('lagana-lang');if(known(sv))pick=sv;}catch(e){}}
+    if(!pick){var nl=(navigator.languages||[navigator.language||'en']);for(var i=0;i<nl.length&&!pick;i++){var c=String(nl[i]).slice(0,2).toLowerCase();if(known(c))pick=c;}}
     apply(pick||'en',false);
     var onPhone=function(){placeReels();apply(LANG,false);};if(phoneMq.addEventListener)phoneMq.addEventListener('change',onPhone);
   })();
 
   var PAGES={rooms:'index.html#rooms',contact:'index.html#contact',gallery:'index.html#gallery',faq:'index.html#faq',experiences:'experiences.html',thoddoo:'thoddoo.html','getting-here':'thoddoo.html#getting-here'};
-  var here=function(id){var p=PAGES[id]||('#'+id);var file=p.split('#')[0];var cur=(location.pathname.split('/').pop()||'index.html');if(file===cur&&p.indexOf('#')>-1)return '#'+p.split('#')[1];return p;};
+  var here=function(id){var p=PAGES[id]||('#'+id);var file=p.split('#')[0];var cur=baseFile(location.pathname.split('/').pop()||'index.html');if(file===cur&&p.indexOf('#')>-1)return '#'+p.split('#')[1];return p;};
 
   /* ===== Chat assistant: edit answers in the FAQ list below ===== */
   (function(){
     var launch=document.querySelector('.cb-launch'), panel=document.getElementById('cbPanel'), log=document.getElementById('cbLog'), form=document.getElementById('cbForm'), inp=document.getElementById('cbIn');
-    var WA=function(t){return '<a href="'+LINKS.whatsapp+'" target="_blank" rel="noopener">'+(t||'message us on WhatsApp')+'</a>';};
+    var WA=function(t){return '<a href="'+LINKS.whatsapp+'" target="_blank" rel="noopener noreferrer">'+(t||'message us on WhatsApp')+'</a>';};
     var GO=function(id,t){if(id==='activities')id='experiences';return '<a href="'+here(id)+'" data-close>'+t+'</a>';};
     var FAQ=[
       {id:'season',label:'Best time to visit',k:['best time','when','season','month','weather','rain','rainy','monsoon','temperature','hot','climate','sunny','december','january','february','march','april','may','june','july','august','september','october','november','visit'],
@@ -563,7 +584,7 @@
       +'<div class="offer-ph"><img src="img/room-double.jpg" alt="" width="1000" height="750"><span class="offer-badge">'+T('dp_eyebrow')+'</span></div>'
       +'<div class="offer-in"><span class="offer-kicker">Lagana Stay · Thoddoo</span><h2 id="dpTitle">'+T('dp_h')+'</h2><span class="offer-rule" aria-hidden="true"></span><p>'+T('dp_p')+'</p>'
       +'<ul>'+['dp_1','dp_2','dp_3','dp_4'].map(function(k){return '<li><i>'+tkFine+'</i><span>'+T(k)+'</span></li>';}).join('')+'</ul>'
-      +'<div class="offer-cta"><a class="btn btn-rust" href="'+book+'" data-go>'+T('dp_btn')+'</a><a class="btn btn-wa-line" href="'+waText('Hello Lagana Stay! I would like to book directly. My dates are: ')+'" target="_blank" rel="noopener">'+ic('wa',17)+'WhatsApp</a></div>'
+      +'<div class="offer-cta"><a class="btn btn-rust" href="'+book+'" data-go>'+T('dp_btn')+'</a><a class="btn btn-wa-line" href="'+waText('Hello Lagana Stay! I would like to book directly. My dates are: ')+'" target="_blank" rel="noopener noreferrer">'+ic('wa',17)+'WhatsApp</a></div>'
       +'<button type="button" class="offer-later">'+T('dp_later')+'</button></div>';
       $('.m-x',dp).addEventListener('click',function(){dp.close();});$('.offer-later',dp).addEventListener('click',function(){dp.close();});$('[data-go]',dp).addEventListener('click',function(){dp.close();});};
     dp.addEventListener('click',function(e){if(e.target===dp)dp.close();});
