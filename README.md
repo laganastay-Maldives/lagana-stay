@@ -21,5 +21,5 @@ Website for Lagana Stay Thoddoo, a family-run guesthouse on Thoddoo, Maldives.
 Run `node tools/build.js`. It rebuilds the language pages (`ru.html`, `ru-experiences.html` and so on) and `sitemap.xml`. Do not edit those files by hand.
 
 ## Security
-- Every page carries a Content-Security-Policy: only this site's own scripts and fonts may run, and the booking form may only send to formsubmit.co. If the small inline script in `index.html` changes, update its `sha256-` value in the policy.
+- Every page carries a Content-Security-Policy: only this site's own scripts and fonts may run, and the booking form may only send to formsubmit.co.
 - In GitHub: Settings > Pages > keep "Enforce HTTPS" on.

@@ -21,11 +21,11 @@ Excursion and transport photos in `img/exp/` are from [Pexels](https://www.pexel
 
 Speedboat photos `img/exp/nasru-fleet.jpg` and `img/exp/nasru-speed-8.jpg` are courtesy of Nasru Speed Service (Thoddoo), used with their permission.
 
-Home page front photo on computers and tablets `img/front-garden.jpg`: the guesthouse garden, supplied by Lagana Stay.
+Home page front photo `img/front-garden.jpg`: the guesthouse garden, supplied by Lagana Stay.
 
 Earlier home page background video, no longer shown, `video/hero-maldives.mp4` (poster `.jpg`): Pexels video https://www.pexels.com/video/aerial-view-of-maldives-islands-from-above-32192414/ (free to use), trimmed to 10 seconds. `img/hero-lagoon.jpg` (booking banner): enlarged from `img/exp/sandbank.jpg` (Pexels, see above).
 
-Phone hero video `video/hero-lagoon-mobile.mp4` (and poster `.jpg`): drone clip of nurse sharks in a Vaavu Atoll lagoon, supplied by the owner (original Instagram reel by joana_alina / traveltheworld). Trimmed to 12 seconds, sound removed.
+Earlier phone front video, no longer shown, `video/hero-lagoon-mobile.mp4` (and poster `.jpg`): drone clip of nurse sharks in a Vaavu Atoll lagoon, supplied by the owner (original Instagram reel by joana_alina / traveltheworld). Trimmed to 12 seconds, sound removed.
 
 - `video/turtle.mp4`: snorkeller with a hawksbill turtle, supplied by Lagana Stay.
 

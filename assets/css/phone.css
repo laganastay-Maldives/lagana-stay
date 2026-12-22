@@ -1063,4 +1063,19 @@ form.bform .bf-room{display:flex;flex-direction:column;gap:6px;font-weight:600;f
 .duo{border-radius:28px;overflow:hidden;aspect-ratio:16/11;box-shadow:var(--shadow-lg)}
 .duo img{display:none}.duo video{display:block;width:100%;height:100%;object-fit:cover}
 .direct{display:none}
-.hero-photo{display:none}
+/* front photo: the garden at night */
+.hero{background:#07122B}
+.hero-photo{position:absolute;inset:0 0 auto 0;height:min(100svh,920px);z-index:-2;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.hero::before{background:linear-gradient(180deg,rgba(7,18,43,.66) 0%,rgba(7,18,43,.5) 45%,rgba(7,18,43,.34) 66%,rgba(7,18,43,.7) 100%)!important}
+/* about: the two photos not used above */
+.collage{grid-template-columns:1fr 1fr;align-items:start}
+.collage .c1{display:none}
+.collage .c2,.collage .c3{aspect-ratio:3/4;height:auto;grid-column:auto;grid-row:auto}
+.hero::before{background:linear-gradient(180deg,rgba(7,18,43,.5) 0%,rgba(7,18,43,.42) 48%,rgba(7,18,43,.16) 66%,rgba(7,18,43,.6) 100%)!important}
+.hero-copy .lead,.hero h1,.hero-trust{text-shadow:0 1px 10px rgba(4,12,30,.75)}
+.collage .badge-yr{top:auto;bottom:12px;left:12px;max-width:150px;padding:10px 12px;font-size:12.5px}
+/* longer "Book now" labels must not push the menu button off the screen */
+html:not([lang=en]) .hdr .btn-sm{padding-inline:12px;font-size:13px;white-space:nowrap}
+.hdr .menu-btn{flex-shrink:0}
+@media (max-width:400px){.hdr .brand-name small{letter-spacing:.06em}.hdr .brand{gap:7px}.hdr .bar{gap:8px}}
