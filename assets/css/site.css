@@ -2038,3 +2038,69 @@ svg.br-wa{color:#25D366!important}svg.br-vb{color:#7360F2!important}svg.br-fb{co
 /* reminder: guesthouse garden, words centred */
 .offer-ph{aspect-ratio:4/3}.offer-ph img{width:100%;height:100%;object-fit:cover}
 .offer-in,.offer-in h2,.offer-in p{text-align:center!important;text-wrap:balance}.offer-later{display:block;margin-inline:auto}
+
+/* =====================================================================
+   Everything in the middle, deep sea blue for booking, real app logos
+   ===================================================================== */
+:root{--cta:#17506F;--cta-2:#103C55;--ico:#17506F;--ico-2:#17506F}
+svg.app,svg.app *{color:initial}svg.app{display:block;flex:none;width:28px;height:28px;border-radius:7px;stroke:none!important}
+svg.app rect{stroke:none!important}
+.btn svg.app{width:24px!important;height:24px!important}
+.contact-list .ic svg.app{width:36px!important;height:36px!important}.contact-list .ic{gap:8px}
+.ftr .social a{width:auto!important;height:auto!important;min-width:44px;min-height:44px;background:none!important;border:0!important;border-radius:9px!important;display:inline-flex;align-items:center;justify-content:center;padding:0!important}
+.ftr .social a svg.app{width:40px!important;height:40px!important}.ftr .social{gap:10px;justify-content:center}
+#cbPanel svg.app{width:22px;height:22px}
+
+main,.ftr,dialog.modal .m-body,.ck-tx{text-align:center}
+main p,main h1,main h2,main h3,.lead,.head,.head.center{text-align:center!important;text-wrap:balance}
+.head,.head.center{align-items:center!important;margin-inline:auto!important}
+.head .h2,.head.center .h2,.h2,.hero h1,.phero h1,.lead,.head .lead,.head.center .lead,.phero .lead,.hero .lead,.about-copy p,.dining-copy p,.day-tx p,.book-copy p,.wed-tx p,.xp-group .sub{margin-inline:auto!important}
+.head-row{flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:18px}
+.row,.hero .row,.cta > .row,.cta .row,.jump,.chips-f,.crumbs,.legend{justify-content:center!important}
+.crumbs,.jump,.chips-f{display:flex;flex-wrap:wrap}
+.usp{align-items:center!important;text-align:center!important}
+.link-arrow,.more{margin-inline:auto}
+.btn{justify-content:center;text-align:center}
+/* rooms */
+.rtype,.rtype:first-child,.rtype:last-child{align-items:center!important;text-align:center!important}
+.rtype .rt-top{flex-direction:column!important;align-items:center!important;text-align:center!important;gap:10px}
+.rtype ul{justify-content:center!important}.rtype .btn{margin-inline:auto}
+/* amenities and booking points */
+.amen span{justify-content:center}.direct li{justify-content:center}
+.direct .btn{margin-inline:auto}
+/* cards */
+.card .in,.way .in,.place .in,.card h3,.way h3,.place h3{text-align:center!important}
+.card .in{display:flex;flex-direction:column;align-items:center}
+.card .meta,.way .st{justify-content:center!important}
+/* facts, highlights, steps, tips */
+.fact,.fact:hover{align-items:center!important;text-align:center!important}
+.hl-item,.steps li,.contact-list li,.gbox li,.plan-list > div,.how div{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important}
+.hl-item,.steps li,.contact-list li{gap:12px!important}.gbox li,.plan-list > div{gap:8px!important}
+.gbox li::before,.steps li::before{display:none!important}
+.gbox .chips span{flex-direction:column;align-items:center!important;text-align:center}
+.gbox h3{justify-content:center!important;text-align:center!important}
+.tt{text-align:center;justify-items:center}.tt .times{justify-content:center}.tt .lbl{align-items:center;text-align:center}
+.note,.note + *{text-align:center}.note{justify-content:center}
+.how + p{text-align:center!important}
+.share-exp{justify-items:center!important;text-align:center!important;margin-inline:auto!important}
+/* questions */
+.faq summary{position:relative;justify-content:center!important;text-align:center!important;padding-inline:40px!important}
+.faq summary::after{position:absolute;inset-inline-end:8px;top:50%;margin:0!important;translate:0 -50%}
+.faq details > div,.faq details p{text-align:center!important;margin-inline:auto}
+/* form: title and notes in the middle, field names stay above their boxes */
+form.bform label,form.bform .bf-room{text-align:start}form.bform h3,.secure{text-align:center!important;justify-content:center}
+.bookbar label,.bookbar .bb-room{text-align:center}
+/* details window */
+.m-body{align-items:center}.m-body .m-list li{justify-content:center;text-align:center}.m-body h2,.m-body p,.m-body .m-tag{text-align:center!important;margin-inline:auto}
+/* footer */
+.ftr .brand,.ftr p,.ftr ul,.ftr li,.ftr .fh{text-align:center!important;margin-inline:auto}.ftr ul{padding:0;justify-items:center;align-items:center}
+.ftr-bottom{justify-content:center!important;text-align:center;flex-wrap:wrap;gap:8px 28px}
+@media (max-width:760px){.ftr > .wrap > div:first-child > *{text-align:center}}
+svg.app path{fill:#fff!important;stroke:none!important}svg.app-ml path{fill:none!important;stroke:#fff!important;stroke-width:2.6!important}
+.ftr .brand{display:flex!important;justify-content:center!important;width:fit-content;margin-inline:auto!important}
+.ftr-bottom{display:flex!important;flex-direction:row;align-items:center}
+.secure{display:block!important}.secure svg{display:inline-block!important;vertical-align:-2px;margin-inline-end:6px}
+.gbox .chips{row-gap:18px!important}.gbox li{margin-bottom:8px}
+.tt > div{display:flex;flex-direction:column;align-items:center!important;text-align:center!important}
+@media (max-width:760px){.ftr-bottom{flex-direction:column!important;gap:8px}.ftr-bottom > *{margin-inline:auto!important;text-align:center!important}}
+.m-body .btn-ghost{border-color:var(--rule)!important}.m-body .btn-ghost:hover{border-color:var(--ink)!important}
