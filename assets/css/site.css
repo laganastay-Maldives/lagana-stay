@@ -1627,3 +1627,41 @@ html:not([lang=en]) .hero h1{max-width:17ch}
 /* places to see: only the name on each photo; the explanation opens on click */
 .place p,.place.wide p{display:none}
 .place .ph::after,.place.wide .ph::after{background:linear-gradient(180deg,rgba(14,35,24,0) 62%,rgba(14,35,24,.72))}
+
+/* ===== finishing touches ===== */
+/* one corner style everywhere */
+.jump a,.steps li,.note,.tt,.tt .times span,form.bform .dial-show,.season i,.legend i,.gbox h3 .ic,.gbox li .ti,.plan-list .pi,.pack span,.chips span,.faq details{border-radius:2px}
+/* a day with us: warm ivory tones through the day */
+.day-sky i:nth-child(1){background:linear-gradient(180deg,#FBF1E1,#FAF7F0)}
+.day-sky i:nth-child(2){background:linear-gradient(180deg,#F6F3EC,#FBFAF6)}
+.day-sky i:nth-child(3){background:linear-gradient(180deg,#FAF0D6,#FAF7EF)}
+.day-sky i:nth-child(4){background:linear-gradient(180deg,#F4D9BF,#FAEFE3)}
+/* paragraphs never end on one lonely word */
+.lead,p{text-wrap:pretty}.head.center .lead,.share-exp p{text-wrap:balance}
+/* contact labels easier to read */
+.contact-list small{color:#C9D1CB;opacity:1;font-size:14px}
+/* arrival steps, timetable and tip */
+.steps li{box-shadow:none;border:1px solid var(--rule);padding:22px;align-items:center}
+.steps .n{background:none;border:1px solid var(--gold);color:var(--gold-ink);font-family:var(--display);font-size:20px;font-weight:500}
+.tt{align-items:start;padding:30px 34px}
+.tt .lbl b{line-height:1.2;margin-bottom:4px}
+.tt .times span{background:none;border-color:rgba(207,170,91,.55);font-weight:600}
+.note{background:#fff;border-color:var(--rule);color:var(--muted);align-items:center}
+.note strong{color:var(--ink)}.note svg{margin:0;color:var(--gold-ink)}
+/* travel guide: even spacing in the three boxes */
+.guide .gbox.green ul,.guide .gbox .plan-list{flex:0 1 auto;align-content:start}
+.guide .gbox{padding:32px 28px}
+.guide .gbox h3{margin-bottom:22px}
+.gbox.green ul{gap:22px}.gbox .plan-list{gap:16px}
+.plan-list > div,.plan-list > div:last-child{padding-bottom:16px}
+.gbox h3 .ic,.gbox li .ti,.plan-list .pi{background:none!important;color:var(--gold-ink)!important;border:1px solid var(--gold)!important;border-radius:50%!important}
+.gbox.green h3 .ic,.gbox.green li .ti,.gbox.green li .ti svg{color:var(--gold)!important}
+.season .dry i{background:#CFAA5B}.season .mid i{background:#8FB39B}.season .wet i{background:#DAD4C5}
+.legend span:nth-child(1) > i{background:#CFAA5B!important}.legend span:nth-child(2) > i{background:#8FB39B!important}.legend span:nth-child(3) > i{background:#DAD4C5!important}
+/* trip cards: a clean line on every side */
+.band:not(.dark) .card:not(.over){box-shadow:none!important;border:1px solid var(--rule)}
+.band:not(.dark) .card:not(.over):hover{border-color:var(--gold)}
+.band:not(.dark) .way:not(.pop){box-shadow:none;border:1px solid var(--rule)}
+.steps .n{font-variant-numeric:lining-nums}
+@media (min-width:1101px){.carousel .track{grid-auto-columns:calc((100% - 72px)/4)!important;gap:24px!important}.band:not(.dark) .card:not(.over) .in{padding-inline:16px}.band:not(.dark) .card:not(.over) h3{font-size:23px}}
+@media (min-width:761px) and (max-width:1000px){.ways{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px}.ways > *{width:auto!important;grid-column:auto!important;justify-self:stretch!important}.way > .in{padding-inline:14px}.guide > :last-child:nth-child(odd){width:100%}}
