@@ -1442,3 +1442,6 @@ video.hero-bg{animation:none!important}
 .collage .c2,.collage .c3{grid-column:auto;grid-row:auto;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r)}
 .collage .c3{margin-top:64px}
 @media (min-width:981px) and (max-width:1300px){.hero-photo{width:50%}.hero .hero-trust{max-width:48vw}}
+
+/* room photos on computers and tablets: no labels on the pictures */
+.room-gallery .cap{display:none}
