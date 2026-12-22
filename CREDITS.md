@@ -28,3 +28,6 @@ Earlier home page background video, no longer shown, `video/hero-maldives.mp4` (
 Phone hero video `video/hero-lagoon-mobile.mp4` (and poster `.jpg`): drone clip of nurse sharks in a Vaavu Atoll lagoon, supplied by the owner (original Instagram reel by joana_alina / traveltheworld). Trimmed to 12 seconds, sound removed.
 
 - `video/turtle.mp4`: snorkeller with a hawksbill turtle, supplied by Lagana Stay.
+
+## Fonts
+Geist, Inter, Playfair Display, Tajawal and Amiri, hosted in `assets/fonts/`, are free under the SIL Open Font License 1.1.
