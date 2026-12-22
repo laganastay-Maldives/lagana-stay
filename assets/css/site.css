@@ -2009,3 +2009,8 @@ h1,h2,.h2,.cta h2,.hero h1,.phero h1,.rtype h3,.day-tx h3,.xp-group .gh,.m-body 
 .day-sky i:nth-child(4){background:linear-gradient(180deg,#F3C9AE,#FCEBE0)}
 .day-sky i:nth-child(5){background:linear-gradient(180deg,#0D2C31,#174A52)}
 @media (max-width:760px){.bookbar-wrap{width:auto!important;max-width:calc(100% - 40px)!important;box-sizing:border-box}.fact b{font-size:20px!important;letter-spacing:-.015em!important}}
+
+/* welcome photo: the whole upright picture, never cropped */
+.collage .c2,.collage img.c2{aspect-ratio:9/16!important;height:auto;object-fit:cover;object-position:50% 50%}
+@media (min-width:901px){.about{grid-template-columns:minmax(0,460px) minmax(0,1fr)}.collage{max-width:460px}}
+@media (max-width:900px){.collage{max-width:460px;margin-inline:auto}}
