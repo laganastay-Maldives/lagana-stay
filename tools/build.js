@@ -36,7 +36,7 @@ for(const [page,f] of Object.entries(PAGES)){
     h=h.replace(/href="(index|experiences|thoddoo)\.html/g,(m,p)=>`href="${file(p+'.html',l)}`);
     h=h.replace(/\n?<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(m,j)=>{const d=JSON.parse(j);
       if(d['@type']==='FAQPage')d.mainEntity=d.mainEntity.map((q,i)=>({'@type':'Question',name:plain(T(`faq${i+1}_q`)),acceptedAnswer:{'@type':'Answer',text:plain(T(`faq${i+1}_a`))}}));
-      else if(d['@type']==='BreadcrumbList'){d.itemListElement[0].name='Lagana Maldives';d.itemListElement[0].item=url('index.html',l);d.itemListElement[1].name=plain(T(page==='thoddoo'?'nav_thoddoo':'nav_exp'));d.itemListElement[1].item=url(f,l);}
+      else if(d['@type']==='BreadcrumbList'){d.itemListElement[0].name='Lagana Stay';d.itemListElement[0].item=url('index.html',l);d.itemListElement[1].name=plain(T(page==='thoddoo'?'nav_thoddoo':'nav_exp'));d.itemListElement[1].item=url(f,l);}
       else if(d['@type']==='Hotel')d.description=desc;
       else if(d['@type']==='ItemList')Object.assign(d,items(page,l));
       else return '';
@@ -45,7 +45,7 @@ for(const [page,f] of Object.entries(PAGES)){
     fs.writeFileSync(file(f,l),h);
   }
 }
-const IMG={home:['front-garden','room-double','room-double-view','room-double-wide','room-mirror','room-veranda','room-bathroom','room-shower','room-toilet','stay-garden-path','stay-breakfast','pink-blossom','heron-moon','harbour-walk','sunset-boat','harbour-rocks','palm-road','beach-clouds','beach-branches','driftwood','sunset-branches','palm-swing','beach-palm','flame-tree','passion-flower','banana-farm','island-fruit','banana-blossom','garden-lizard','screwpine-cluster'],experiences:XP.map(x=>x.img.replace(/^img\/|\.jpg$/g,'')).concat('exp/beach-ceremony','exp/beach-family'),thoddoo:['sunset','papaya','harbour','banyan','palm-avenue','frangipani','mosque','golden-clouds','street','coconuts']};
+const IMG={home:['front-garden','room-double','room-double-view','room-double-wide','room-mirror','room-veranda','room-bathroom','room-shower','room-toilet','stay-garden-path','stay-breakfast','stay-coconuts','pink-blossom','heron-moon','harbour-walk','sunset-boat','harbour-rocks','palm-road','beach-clouds','beach-branches','driftwood','sunset-branches','palm-swing','beach-palm','flame-tree','passion-flower','banana-farm','island-fruit','banana-blossom','garden-lizard','screwpine-cluster'],experiences:XP.map(x=>x.img.replace(/^img\/|\.jpg$/g,'')).concat('exp/beach-ceremony','exp/beach-family'),thoddoo:['thoddoo-beach-aerial','sunset','papaya','harbour','banyan','palm-avenue','frangipani','mosque','golden-clouds','street','coconuts']};
 const today=new Date().toISOString().slice(0,10);let x='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
 for(const [page,f] of Object.entries(PAGES))for(const l of LANGS)x+=`  <url><loc>${url(f,l)}</loc><lastmod>${today}</lastmod>${alts(f).replace(/<link /g,'<xhtml:link ').replace(/">/g,'"/>')}${IMG[page].map(i=>`<image:image><image:loc>${SITE}img/${i}.jpg</image:loc></image:image>`).join('')}</url>\n`;
 fs.writeFileSync('sitemap.xml',x+'</urlset>\n');

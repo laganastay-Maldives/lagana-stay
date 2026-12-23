@@ -1,4 +1,4 @@
-/* Lagana Maldives Thoddoo: shared styles for every page
+/* Lagana Stay Thoddoo: shared styles for every page
    Palette: white, sea blue and teal, with coral for booking buttons */
 :root{
   --cream:#FFFFFF; --sand:#F9F8F4; --sand-2:#F1EDE4; --mint:#F6F4EE; --line:#ECE8DC; --line-2:#DBD4C2;
@@ -2242,7 +2242,7 @@ a,a:hover,a:focus,.offer-later,.offer-later:hover,button{text-decoration:none!im
 .jump a:hover,.link-arrow:hover,.crumbs a:hover,.main > a:hover,.offer-later:hover{color:#0E3A52!important}
 .phero .lead,.lead,.phero h1,.phero p{text-shadow:none!important}
 .jump{align-items:center!important}.jump a,.jump button{border-bottom:0!important;padding-block:6px!important;margin-block:0!important;line-height:1.4!important}
-/* longer name: Lagana Maldives, with Thoddoo below on every size */
+/* longer name: Lagana Stay, with Thoddoo below on every size */
 .brand-name small{letter-spacing:.2em}[lang=ar] .brand-name small{letter-spacing:0}
 @media (max-width:480px){
 html[lang] .hdr .wrap{padding-inline:14px!important;gap:8px!important}
@@ -2417,3 +2417,15 @@ dialog.offer[open]{display:flex!important;flex-direction:column;max-height:calc(
 .ftr ul li > span{display:inline-block!important;max-width:235px;text-align:center}
 @media (min-width:901px){.ftr-bottom{display:grid!important;grid-template-columns:1fr auto 1fr}.ftr-bottom > :first-child{text-align:start}.ftr-bottom > :last-child{justify-self:end}}
 @media (max-width:760px){#contact .ct-line span{max-width:250px}}
+
+/* Thoddoo page: beach from the air; guests beside "Share your experience" */
+.phero img.ph-aerial{object-position:0 42%}
+@media (max-width:760px){.phero img.ph-aerial{object-position:14% 50%}}
+.share-split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.share-split .split-media{width:100%;aspect-ratio:3/2;min-height:0;margin:0}
+.share-split .share-exp{max-width:none;margin:0;width:100%}
+@media (max-width:900px){.share-split{grid-template-columns:minmax(0,1fr);gap:28px}}
+.phero img.ph-aerial{object-position:0 26%}
+@media (max-width:760px){#contact .ct-line span{max-width:205px}#contact a.ct-line span{max-width:none}}
+@media (min-width:366px) and (max-width:480px){html[lang]:not(:lang(ru)) .hdr .brand-name b{font-size:21px!important}}
+@media (max-width:365px){html[lang] .hdr .brand-name small{letter-spacing:.08em}.hdr .brand-name small span{margin-inline-end:-.08em}html:lang(de) .hdr .brand-name small{letter-spacing:.03em;font-size:7px!important}}
