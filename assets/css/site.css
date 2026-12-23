@@ -2164,3 +2164,22 @@ form.bform .name-row select{padding-inline:10px 6px;text-overflow:ellipsis}
 @media (max-width:760px){.cb-launch.in-contact,.to-top.in-contact{visibility:hidden;opacity:0;pointer-events:none}#contact .contact-list,#contact .ct-btns{max-width:none}}
 @media (max-width:1000px){.cb-launch.in-contact,.to-top.in-contact{visibility:hidden;opacity:0;pointer-events:none}}
 [dir=rtl] [data-text=phone],[dir=rtl] [data-text=email],[dir=rtl] a[href^="tel:"]{direction:ltr;unicode-bidi:isolate}
+/* direct booking, questions, contact: centred, even, no empty side */
+.direct .wrap{grid-template-columns:minmax(0,1fr)!important;gap:36px!important;text-align:center}
+.direct .wrap > *{max-width:1040px;width:100%;margin-inline:auto}
+.direct ul{border:0!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:0}
+.direct li{flex-direction:column;gap:12px!important;justify-content:flex-start!important;text-align:center;padding:26px 18px!important;background:#fff;border:1px solid #E6DED2!important;border-radius:4px;line-height:1.4;text-wrap:balance}
+#faq{background:#F6F1EA}
+#faq .faq-wrap{grid-template-columns:minmax(0,1fr)!important;gap:34px;max-width:900px}
+#faq .faq-wrap > div:first-child{position:static!important;text-align:center;max-width:none;margin:0 auto}
+#faq .head .h2{max-width:none}
+#faq .faq{border:0;gap:10px;width:100%}
+#faq .faq details{background:#fff;border:1px solid #E6DED2;border-radius:4px}
+#faq .faq details[open]{border-color:#B9C9D1}
+#faq .faq summary{padding:19px 52px!important;font-size:18px;line-height:1.4;text-wrap:balance}
+#faq .faq summary::after{inset-inline-end:16px;color:#17506F}
+#faq .faq details > div,[dir=rtl] #faq .faq details > div{padding:0 52px 24px!important;font-size:16.5px}
+#faq .faq details p{max-width:640px;text-wrap:pretty}
+@media (max-width:760px){.direct ul{grid-template-columns:minmax(0,1fr);gap:10px}.direct li{padding:18px 16px!important}#faq .faq summary{padding:17px 44px!important;font-size:16.5px}#faq .faq summary::after{inset-inline-end:10px}#faq .faq details > div,[dir=rtl] #faq .faq details > div{padding:0 18px 20px!important;font-size:16px}}
+@media (max-width:1100px){#contact .book{grid-template-columns:minmax(0,1fr)!important}#contact .book > *{width:100%;max-width:760px;margin-inline:auto}}
+@media (min-width:1101px){#contact .book{align-items:center!important}}
