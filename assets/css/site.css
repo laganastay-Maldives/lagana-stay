@@ -2209,3 +2209,24 @@ form.bform .name-row select{padding-inline:10px 6px;text-overflow:ellipsis}
 .usp span:not(.ic),.how span:not(.hw),.hl-item div > span{display:block}
 @media (max-width:760px){.hl .hl-item{grid-column:auto!important}.fact b{font-size:18px!important}}
 @media (min-width:761px){.guide{grid-template-columns:1fr 1fr!important}.guide > :last-child{grid-column:1/-1!important}.guide .gbox .chips{grid-template-columns:repeat(3,minmax(0,1fr))!important}.guide .gbox .chips > span:last-child:nth-child(odd){grid-column:auto!important}.guide .season{grid-template-columns:repeat(12,minmax(0,1fr))!important}.guide .legend{display:flex!important;flex-direction:row!important;flex-wrap:wrap;justify-content:center;gap:8px 22px}}
+/* phones: questions and longer lists read from the side, titles stay centred */
+@media (max-width:760px){
+#faq .faq{gap:0!important;border-top:1px solid #DDD2C3!important}
+#faq .faq details,#faq .faq details[open]{background:none!important;border:0!important;border-bottom:1px solid #DDD2C3!important;border-radius:0!important}
+#faq .faq summary{justify-content:flex-start!important;text-align:start!important;padding:18px 0!important;padding-inline-end:40px!important;font-size:17px;text-wrap:pretty}
+#faq .faq summary::after{inset-inline-end:0!important}
+#faq .faq details > div,[dir=rtl] #faq .faq details > div{padding:0 0 20px!important;padding-inline-end:28px!important}
+#faq .faq details > div,#faq .faq details p{text-align:start!important;margin-inline:0!important;max-width:none}
+.hl-item,.gbox li,.plan-list > div,.how > div,.steps li{flex-direction:row!important;align-items:flex-start!important;text-align:start!important;gap:16px!important}
+.hl-item > div,.gbox li > span:last-child,.plan-list > div > p{flex:1;min-width:0;text-align:start!important;margin:0!important}
+.hl-item span,.gbox li > span:last-child,.plan-list span,.how span,.steps span{text-wrap:pretty!important;text-align:start!important}
+.hl-item,.how > div,.steps li{padding:18px 16px!important}
+.how > div{display:grid!important;grid-template-columns:32px 1fr;column-gap:16px!important;row-gap:4px!important}
+.how > div .hw{grid-row:1/span 2}
+}
+@media (max-width:760px){
+.plan-list p,.plan-list p > span,.gbox li > span:last-child{text-wrap:pretty!important}
+.gbox li{margin-bottom:16px!important}.gbox li + li{padding-top:0}
+.gbox .chips{gap:16px 14px!important}
+.gbox .chips span,.gbox .chips > span:last-child:nth-child(odd){flex-direction:row!important;align-items:flex-start!important;justify-content:flex-start!important;text-align:start!important;gap:10px!important;grid-column:auto!important}
+}
