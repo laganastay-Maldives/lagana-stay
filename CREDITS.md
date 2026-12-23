@@ -26,6 +26,8 @@ Home page front photo `img/front-garden.jpg`: the guesthouse garden, supplied by
 
 Aerial beach photo `img/thoddoo-beach-aerial.jpg` (Thoddoo page): Sunset beach, Thoddoo, by Adam Juman on Unsplash, https://unsplash.com/photos/UDRQZZvcmYQ ([Unsplash License](https://unsplash.com/license), free for commercial use).
 
+Dolphin trip photo `img/exp/dolphins.jpg`, `img/sm/dolphins.jpg`: by Markus Kammermann on Unsplash, https://unsplash.com/photos/8Pz9dqJ4OPs ([Unsplash License](https://unsplash.com/license), free for commercial use).
+
 Earlier home page background video, no longer shown, `video/hero-maldives.mp4` (poster `.jpg`): Pexels video https://www.pexels.com/video/aerial-view-of-maldives-islands-from-above-32192414/ (free to use), trimmed to 10 seconds. `img/hero-lagoon.jpg` (booking banner): enlarged from `img/exp/sandbank.jpg` (Pexels, see above).
 
 Earlier phone front video, no longer shown, `video/hero-lagoon-mobile.mp4` (and poster `.jpg`): drone clip of nurse sharks in a Vaavu Atoll lagoon, supplied by the owner (original Instagram reel by joana_alina / traveltheworld). Trimmed to 12 seconds, sound removed.

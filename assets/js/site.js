@@ -230,7 +230,7 @@
   /* translated experience text, falling back to English */
   var loc=function(x,key){var t=D[key||'xp']&&D[key||'xp'][x.id];if(!t)return x;var o={};for(var k in x)o[k]=x[k];for(var j in t)o[j]=t[j];return o;};
   /* photo shapes (width / height), so each photo gets a frame that fits it */
-  var SHAPE={'dinner-couple':.75,sunset:2.195,papaya:2.195,farmer:2.195,harbour:1.871,dolphins:1.152,fishing:.666,'palm-avenue':.622,'golden-clouds':.622,banyan:.632,frangipani:.632,mosque:.632,kayak:.632,street:.632,'house-reef':.558,'thoddoo-aerial':.558};
+  var SHAPE={'dinner-couple':.75,sunset:2.195,papaya:2.195,farmer:2.195,harbour:1.871,dolphins:1.333,fishing:.666,'palm-avenue':.622,'golden-clouds':.622,banyan:.632,frangipani:.632,mosque:.632,kayak:.632,street:.632,'house-reef':.558,'thoddoo-aerial':.558};
   var PR=function(src){return SHAPE[String(src).split('/').pop().replace(/\.\w+$/,'')]||1.5;};
   var xpCard=function(x0,i){var x=loc(x0);
     return '<button class="card" type="button" data-xp="'+i+'"><div class="ph"><img loading="lazy" src="'+x.sm+'" alt="'+esc(x.title)+'" width="720" height="540"><span class="tagc">'+esc(T(CATS[x.cat]))+'</span></div><div class="in"><h3>'+esc(x.title)+'</h3><p>'+esc(x.short)+'</p><div class="meta"><span>'+ic('clock',15)+esc(x.dur)+'</span></div><span class="more">'+T('btn_details')+ic('arrow',15)+'</span></div></button>';
