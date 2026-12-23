@@ -2095,7 +2095,7 @@ form.bform label,form.bform .bf-room{text-align:start}form.bform h3,.secure{text
 .ftr .brand,.ftr p,.ftr ul,.ftr li,.ftr .fh{text-align:center!important;margin-inline:auto}.ftr ul{padding:0;justify-items:center;align-items:center}
 .ftr-bottom{justify-content:center!important;text-align:center;flex-wrap:wrap;gap:8px 28px}
 @media (max-width:760px){.ftr > .wrap > div:first-child > *{text-align:center}}
-svg.app path{fill:#fff!important;stroke:none!important}svg.app-ml path{fill:none!important;stroke:#fff!important;stroke-width:2.6!important}
+svg.app:not(.app-gm) path{fill:#fff!important;stroke:none!important}svg.app-ml path{fill:none!important;stroke:#fff!important;stroke-width:2.6!important}
 .ftr .brand{display:flex!important;justify-content:center!important;width:fit-content;margin-inline:auto!important}
 .ftr-bottom{display:flex!important;flex-direction:row;align-items:center}
 .secure{display:block!important}.secure svg{display:inline-block!important;vertical-align:-2px;margin-inline-end:6px}
@@ -2447,3 +2447,4 @@ dialog.offer[open]{display:flex!important;flex-direction:column;max-height:calc(
 @media (prefers-reduced-motion:reduce){#contact .ct-app{transition:none}}
 @media (max-width:760px){#contact .ct-panel{min-height:640px!important}#contact .ct-bg{object-position:46% 50%!important;height:calc(100% - 40px)!important;top:-41px!important;height:calc(100% + 2px)!important}#contact .ct-app,#contact .ct-app svg{width:54px!important;height:54px!important}}
 #contact .ct-panel{background:#000}
+.card img[src*="dolphins"]{object-position:50% 50%!important}
