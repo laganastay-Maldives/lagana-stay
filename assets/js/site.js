@@ -239,9 +239,8 @@
   var phoneMq=window.matchMedia('(max-width:760.98px)'),isPhone=function(){return false;};
   var placeReels=function(){var r=$('.reels'),h=$('.hero-in'),b=document.getElementById('thoddoo');if(!r||!h||!b)return;if(phoneMq.matches){var k=$('.bookbar-wrap');k.parentNode.insertBefore(r,k.nextSibling);}else $$('.wrap',b).pop().appendChild(r);};
   placeReels();
-  var attrCard=function(a0,i){var a=loc(a0,'attr');
-    if(isPhone())return '<button class="card over" type="button" data-attr="'+i+'"><div class="ph"><img loading="lazy" src="'+a.img+'" alt="'+esc(a.title)+'"></div><div class="in"><h3>'+esc(a.title)+'</h3><p>'+esc(a.short)+'</p><span class="more">'+T('btn_view')+ic('arrow',15)+'</span></div></button>';
-    return '<button class="place'+(PR(a.img)>1?' wide':'')+'" type="button" style="--a:'+PR(a.img)+'" data-attr="'+i+'"><div class="ph"><img loading="lazy" src="'+(PR(a.img)>1?a.img:a.sm)+'" alt="'+esc(a.title)+'"></div><div class="in"><h3>'+esc(a.title)+'</h3><p>'+esc(a.short)+'</p><span class="more">'+T('btn_view')+ic('arrow',15)+'</span></div></button>';
+  var attrCard=function(a0,i){var a=loc(a0,'attr'),w=PR(a.img)>1,ph=isPhone(); /* photo only; the name is read out for screen readers and shown after a tap */
+    return '<button class="'+(ph?'card over':'place'+(w?' wide':''))+' only" type="button" style="--a:'+PR(a.img)+'" data-attr="'+i+'" aria-label="'+esc(a.title)+'"><div class="ph"><img loading="lazy" src="'+(w||ph?a.img:a.sm)+'" alt="'+esc(a.title)+'"></div></button>';
   };
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('[data-xp],[data-attr]');if(!b)return;
