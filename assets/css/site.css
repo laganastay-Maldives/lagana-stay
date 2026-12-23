@@ -2429,3 +2429,6 @@ dialog.offer[open]{display:flex!important;flex-direction:column;max-height:calc(
 @media (max-width:760px){#contact .ct-line span{max-width:205px}#contact a.ct-line span{max-width:none}}
 @media (min-width:366px) and (max-width:480px){html[lang]:not(:lang(ru)) .hdr .brand-name b{font-size:21px!important}}
 @media (max-width:365px){html[lang] .hdr .brand-name small{letter-spacing:.08em}.hdr .brand-name small span{margin-inline-end:-.08em}html:lang(de) .hdr .brand-name small{letter-spacing:.03em;font-size:7px!important}}
+#contact .book{box-shadow:none!important}
+#contact .ct-panel{box-shadow:0 22px 50px -18px rgba(47,42,36,.3)}
+#contact form.bform{box-shadow:inset 0 0 0 1px #E9E1D5,0 22px 50px -18px rgba(47,42,36,.22)!important}
