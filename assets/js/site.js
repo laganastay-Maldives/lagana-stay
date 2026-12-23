@@ -629,7 +629,7 @@
       im.addEventListener('load',go,{once:true});im.addEventListener('error',go,{once:true});setTimeout(go,900);};
     addEventListener('beforeprint',function(){$$('.mo-f,.mo-h').forEach(function(el){el.classList.add('mo-in');});});
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var id=sec(e.target);if(id)setTimeout(function(){seen[id]=1;},400);
-      e.target.style.setProperty('--d',Math.max(0,Math.min(.42,e.boundingClientRect.left/innerWidth*.5)).toFixed(2)+'s');show(e.target);});},{rootMargin:'0px 0px -7% 0px',threshold:.05});
+      e.target.style.setProperty('--d',Math.max(0,Math.min(.26,e.boundingClientRect.left/innerWidth*.3)).toFixed(2)+'s');show(e.target);});},{rootMargin:'0px 0px 2% 0px'});
     var hio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){hio.unobserve(e.target);e.target.classList.add('mo-in');}});},{rootMargin:'0px 0px -6% 0px'});
     var seen={},sec=function(el){var x=el.closest('section');return x&&x.id;};
     var scan=function(){$$(FR).forEach(function(el){if(!el._ms){el._ms=1;if(seen[sec(el)]){el.classList.add('mo-in','mo-still');return;}el.classList.add('mo-f');io.observe(el);}});
