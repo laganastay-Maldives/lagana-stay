@@ -2378,3 +2378,42 @@ html:not(.mo) .rt-sea{display:none}
 @media (min-width:1101px){.bookbar .stepper{min-height:38px}}
 @media (max-width:400px){.bform .dt-show{font-size:14px;gap:6px;padding:0 8px}}
 @media (max-width:350px){.bform .dt-show{font-size:12.5px;gap:4px;padding:0 5px}}
+
+/* ===== reminder box: photo to the edges, everything fits any screen height ===== */
+dialog.offer[open]{display:flex!important;flex-direction:column;max-height:calc(100dvh - 32px);overflow:hidden auto}
+.offer-ph{flex:0 1 auto;width:100%;min-height:120px;aspect-ratio:4/3;overflow:hidden;border-radius:0!important}
+.offer-ph img{inset:auto!important;top:-1px!important;left:-1px!important;width:calc(100% + 2px)!important;height:calc(100% + 2px)!important;max-width:none!important;object-position:50% 45%}
+.offer-in{flex:none}
+@media (max-height:640px){.offer-in{padding-top:18px;padding-bottom:12px}.offer-in p{margin-bottom:14px}.offer-later{margin-top:4px}}
+@media (max-height:480px) and (min-width:600px){dialog.offer{width:min(620px,calc(100vw - 32px))}dialog.offer[open]{flex-direction:row}.offer-ph{flex:0 0 44%;width:auto;aspect-ratio:auto;min-height:0}.offer-in{flex:1;justify-content:center}}
+/* ===== contact: own sunset photo beside the form ===== */
+#contact{background:#fff!important}
+#contact .book{gap:0!important;align-items:stretch!important;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);box-shadow:0 22px 60px rgba(47,42,36,.13);border-radius:4px}
+#contact form.bform{border:0!important;box-shadow:0 0 0 1px #E9E1D5!important;border-radius:0 4px 4px 0!important}
+[dir=rtl] #contact form.bform{border-radius:4px 0 0 4px!important}
+#contact .ct-panel{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:52px 40px 40px;border-radius:4px 0 0 4px;background:#2B2016;text-align:center}
+[dir=rtl] #contact .ct-panel{border-radius:0 4px 4px 0}
+#contact .ct-bg{position:absolute;z-index:-2;top:-1px;left:-1px;width:calc(100% + 2px);height:calc(100% + 2px);max-width:none;object-fit:cover;object-position:46% 50%}
+#contact .ct-panel::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,rgba(30,20,10,.74) 0,rgba(30,20,10,.5) 28%,rgba(30,20,10,0) 47%,rgba(20,14,8,0) 58%,rgba(20,14,8,.8) 80%,rgba(20,14,8,.92) 100%)}
+#contact .ct-panel .h2{color:#fff!important;margin:0 0 14px!important;font-size:clamp(34px,3.3vw,46px)}
+#contact .ct-head p{color:#fff!important;font-size:17px;line-height:1.6;max-width:360px;margin:0 auto!important;text-wrap:balance}
+#contact .ct-foot{display:grid;gap:14px;justify-items:center}
+#contact .ct-foot .ct-btns{width:100%;max-width:400px;margin:0 0 8px!important}
+#contact .ct-foot .ct-btns .btn,#contact .ct-foot .ct-btns .btn:hover{background:#fff!important;border-color:#fff!important}
+#contact .ct-line{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:0!important;color:#fff!important;font-size:16px;font-weight:500;line-height:1.5;max-width:100%}
+#contact .ct-line span{min-width:0;overflow-wrap:anywhere;text-wrap:balance}
+#contact .ct-line svg{flex:none;width:20px;height:20px;color:#F0D9A8}
+@media (max-width:1100px){#contact .book > *{max-width:none!important}#contact .ct-panel,[dir=rtl] #contact .ct-panel{min-height:620px;border-radius:4px 4px 0 0}#contact form.bform,[dir=rtl] #contact form.bform{border-radius:0 0 4px 4px!important}#contact .ct-bg{object-position:46% 58%}}
+@media (max-width:760px){#contact .ct-panel{min-height:600px;padding:38px 20px 28px}#contact .ct-panel .h2{font-size:33px}#contact .ct-head p{font-size:16.5px}}
+@media (max-width:350px){#contact .ct-panel{padding-inline:14px}#contact .ct-panel .h2{font-size:29px}#contact .ct-line{font-size:15px}}
+/* ===== bottom part: four even columns, time in the last line ===== */
+.ftr-grid > div > .fh{margin-bottom:16px!important}
+.ftr ul li > span{text-wrap:balance}
+@media (min-width:901px){.ftr-grid{grid-template-columns:1.35fr 1fr 1fr 1.35fr;align-items:start}}
+.ftr-bottom{justify-content:space-between!important}
+.ftr-bottom .tclock{font-size:14px;color:rgba(255,255,255,.82)}
+.cb-launch.in-ftr,.to-top.in-ftr{visibility:hidden;opacity:0;pointer-events:none}
+@media (max-width:900px){.ftr-bottom{justify-content:center!important}}
+.ftr ul li > span{display:inline-block!important;max-width:235px;text-align:center}
+@media (min-width:901px){.ftr-bottom{display:grid!important;grid-template-columns:1fr auto 1fr}.ftr-bottom > :first-child{text-align:start}.ftr-bottom > :last-child{justify-self:end}}
+@media (max-width:760px){#contact .ct-line span{max-width:250px}}
