@@ -2147,4 +2147,4 @@ form.bform .name-row select{padding-inline:10px 6px;text-overflow:ellipsis}
   .hero h1,html:not([lang=en]) .hero h1{font-size:clamp(25px,7.5vw,34px)!important;line-height:1.16!important}
 }
 @media (max-width:760px){.cb-launch.at-top{visibility:hidden;opacity:0}}
-@media (max-width:760px){.gallery .jrow button:not(.wide){aspect-ratio:5/8!important}}
+@media (max-width:700px){#gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#gallery-grid .jrow{display:contents}#gallery-grid .jrow button{aspect-ratio:5/8!important}#gallery-grid .jrow .wide{grid-column:1/-1;order:-1;aspect-ratio:1.87!important}}
