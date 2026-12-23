@@ -2233,3 +2233,4 @@ form.bform .name-row select{padding-inline:10px 6px;text-overflow:ellipsis}
 /* front photo: always starts from the very top (roof and sky), never cut there on phones and tablets */
 @media (max-width:760px){.hero-photo{height:auto!important;min-height:0!important;aspect-ratio:901/1250;max-height:74svh}.hero-photo img{object-position:50% 0!important}}
 @media (min-width:761px) and (max-width:1100px){.hero-photo img{object-position:50% 0!important}}
+.room-gallery img[src*="room-bathroom"]{object-position:100% 50%!important}
