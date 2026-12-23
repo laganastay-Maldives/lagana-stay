@@ -2271,3 +2271,31 @@ html[lang=ar] .brand-name small{letter-spacing:0}
 .only .ph::after,.only .ph::before{content:none!important}
 .places .prow .place.only .ph img{display:block;width:100%;height:100%;object-fit:cover}
 .story-tx{max-width:760px;text-align:center}.story-tx p{margin-inline:auto}
+
+/* contact card: number first, apps under it, then email and address */
+#contact .ct-card{max-width:500px;width:100%;margin:34px auto 0;background:#fff;border-radius:4px;box-shadow:0 0 0 1px #E9E1D5,0 18px 44px rgba(47,42,36,.07);text-align:center}
+#contact .ct-top{padding:36px 32px 32px}
+#contact .ct-card small{display:block;font-size:14px;font-weight:500;line-height:1.4;color:var(--muted)}
+#contact .ct-num{display:block;margin:6px 0 24px;font-family:var(--display);font-weight:500;font-size:36px;line-height:1.2;letter-spacing:.01em;color:#17506F;white-space:nowrap;font-variant-numeric:lining-nums;direction:ltr}
+#contact .ct-btns{display:grid!important;grid-template-columns:1fr 1fr;gap:12px;max-width:none;margin:0!important}
+#contact .ct-btns .btn{width:100%;min-width:0;min-height:54px;margin:0;padding-inline:10px;justify-content:center;background:#FBF8F3!important;border-color:#E6DED2!important}
+#contact .ct-btns .btn:hover{background:#F6F1EA!important;border-color:#C9BBA6!important}
+#contact .ct-rows{list-style:none;margin:0;padding:0;border-top:1px solid #ECE5DA;display:grid;grid-template-columns:1fr 1fr}
+#contact .ct-rows li{display:flex;flex-direction:column;align-items:center;gap:12px;padding:26px 18px 30px;min-width:0}
+#contact .ct-rows li + li{border-inline-start:1px solid #ECE5DA}
+#contact .ct-rows .ct-ic{width:46px;height:46px;border-radius:50%;background:#F6F1EA;display:flex;align-items:center;justify-content:center;flex:none;color:#17506F}
+#contact .ct-rows .ct-ic svg{width:22px!important;height:22px!important;color:#17506F}
+#contact .ct-rows a,#contact .ct-rows div > span{display:block;margin-top:3px;font-size:15.5px;font-weight:500;line-height:1.5;color:var(--ink);text-wrap:balance}
+#contact .ct-rows a:hover{color:#17506F}
+@media (max-width:760px){
+#contact .ct-card{max-width:none;margin-top:28px}
+#contact .ct-top{padding:28px 18px 22px}
+#contact .ct-num{font-size:clamp(27px,8.4vw,34px);margin:4px 0 20px}
+#contact .ct-rows{grid-template-columns:minmax(0,1fr);padding:4px 18px 8px}
+#contact .ct-rows li{flex-direction:row;align-items:center;gap:16px;padding:18px 0;text-align:start}
+#contact .ct-rows li + li{border-inline-start:0;border-top:1px solid #ECE5DA}
+#contact .ct-rows a,#contact .ct-rows div > span{font-size:16px;overflow-wrap:anywhere}
+}
+#contact form.bform{box-shadow:0 0 0 1px #E9E1D5,0 18px 44px rgba(47,42,36,.07)!important;border-radius:4px!important}
+@media (max-width:760px){#contact form.bform{padding-top:28px}}
+@media (max-width:350px){#contact .ct-rows{padding-inline:14px}#contact .ct-rows li{gap:12px}#contact .ct-rows .ct-ic{width:40px;height:40px}#contact .ct-rows a,#contact .ct-rows div > span{font-size:14.5px}#contact .ct-top{padding-inline:14px}#contact .ct-btns{gap:8px}#contact .ct-btns .btn{font-size:14px;gap:7px;padding-inline:4px}#contact .ct-btns .btn svg{width:22px;height:22px}}
