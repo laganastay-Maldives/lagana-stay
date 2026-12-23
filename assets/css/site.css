@@ -2131,3 +2131,11 @@ form.bform .name-row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:
 form.bform .name-row select{padding-inline:10px 6px;text-overflow:ellipsis}
 :lang(ru) form.bform .name-row,:lang(es) form.bform .name-row{grid-template-columns:128px minmax(0,1fr)}
 @media (min-width:761px){form.bform label[for=who],form.bform label[for=country]{grid-column:1/-1}}
+
+/* room gallery: seven views of the room */
+@media (max-width:700px){
+  .room-gallery .jrow:nth-child(2) > *{flex:1 0 100%}
+  .room-gallery .jrow:last-child > *{aspect-ratio:4/5}
+  .room-gallery .jrow:last-child > :first-child{grid-column:1/-1;aspect-ratio:4/3}
+  .room-gallery .jrow:last-child > :first-child img{object-position:50% 78%}
+}

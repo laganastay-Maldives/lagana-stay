@@ -45,7 +45,7 @@ for(const [page,f] of Object.entries(PAGES)){
     fs.writeFileSync(file(f,l),h);
   }
 }
-const IMG={home:['front-garden','room-double','room-double-view','room-veranda','room-bathroom','stay-garden-path','stay-breakfast'],experiences:XP.map(x=>x.img.replace(/^img\/|\.jpg$/g,'')).concat('exp/beach-ceremony','exp/beach-family'),thoddoo:['sunset','papaya','harbour','banyan','palm-avenue','frangipani','mosque','golden-clouds','street','coconuts']};
+const IMG={home:['front-garden','room-double','room-double-view','room-double-wide','room-mirror','room-veranda','room-bathroom','room-shower','stay-garden-path','stay-breakfast'],experiences:XP.map(x=>x.img.replace(/^img\/|\.jpg$/g,'')).concat('exp/beach-ceremony','exp/beach-family'),thoddoo:['sunset','papaya','harbour','banyan','palm-avenue','frangipani','mosque','golden-clouds','street','coconuts']};
 const today=new Date().toISOString().slice(0,10);let x='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
 for(const [page,f] of Object.entries(PAGES))for(const l of LANGS)x+=`  <url><loc>${url(f,l)}</loc><lastmod>${today}</lastmod>${alts(f).replace(/<link /g,'<xhtml:link ').replace(/">/g,'"/>')}${IMG[page].map(i=>`<image:image><image:loc>${SITE}img/${i}.jpg</image:loc></image:image>`).join('')}</url>\n`;
 fs.writeFileSync('sitemap.xml',x+'</urlset>\n');
