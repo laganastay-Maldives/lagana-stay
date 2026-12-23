@@ -2132,10 +2132,19 @@ form.bform .name-row select{padding-inline:10px 6px;text-overflow:ellipsis}
 :lang(ru) form.bform .name-row,:lang(es) form.bform .name-row{grid-template-columns:128px minmax(0,1fr)}
 @media (min-width:761px){form.bform label[for=who],form.bform label[for=country]{grid-column:1/-1}}
 
-/* room gallery: seven views of the room */
+/* room gallery: eight views, every row in one straight line */
+.room-gallery .jrow{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
+.room-gallery .jrow > *{aspect-ratio:16/9!important}
+.room-gallery .jrow:last-child{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.room-gallery .jrow:last-child > *{aspect-ratio:3/4!important}
 @media (max-width:700px){
-  .room-gallery .jrow:nth-child(2) > *{flex:1 0 100%}
-  .room-gallery .jrow:last-child > *{aspect-ratio:4/5}
-  .room-gallery .jrow:last-child > :first-child{grid-column:1/-1;aspect-ratio:4/3}
-  .room-gallery .jrow:last-child > :first-child img{object-position:50% 78%}
+  .room-gallery .jrow{grid-template-columns:minmax(0,1fr)}
+  .room-gallery .jrow:last-child{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+.phero img.ph-farmer{object-position:48% 50%}
+/* phone: calmer front title */
+@media (max-width:760px){
+  .hero h1,html:not([lang=en]) .hero h1{font-size:clamp(25px,7.5vw,34px)!important;line-height:1.16!important}
+}
+@media (max-width:760px){.cb-launch.at-top{visibility:hidden;opacity:0}}
+@media (max-width:760px){.gallery .jrow button:not(.wide){aspect-ratio:5/8!important}}
