@@ -395,11 +395,20 @@
     fin.min=today; fout.min=today;
     var nextDay=function(v){if(!v)return today;var d=new Date(v+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+1);return d.toISOString().slice(0,10);};
     fin.addEventListener('change',function(){fout.min=nextDay(fin.value); if(fout.value&&fout.value<=fin.value) fout.value='';});
+    /* date boxes: calendar icon and "Select date", then the chosen day written nicely */
+    var dts=$$('.dt input[type=date]');
+    var dtShow=function(){var dfmt=null;try{dfmt=new Intl.DateTimeFormat(LANG==='en'?'en-GB':LANG==='ar'?'ar-u-nu-latn':LANG,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});}catch(e){}
+      dts.forEach(function(i){var b=i.parentNode,v=i.value;b.classList.toggle('set',!!v);
+      b.querySelector('.dt-v').textContent=v?(dfmt?dfmt.format(new Date(v+'T12:00:00Z')).replace(/\s*г\.$/,''):v):'';});};
+    var dtSoon=function(){setTimeout(dtShow,0);};
+    dts.forEach(function(i){i.addEventListener('input',dtSoon);i.addEventListener('change',dtSoon);
+      i.addEventListener('click',function(){if(i.showPicker&&window.matchMedia('(hover:hover)').matches){try{i.showPicker();}catch(e){}}});});
+    f.addEventListener('reset',dtSoon);window.addEventListener('pageshow',dtSoon);dtShow();
     /* booking bar in the hero copies its values into the form */
     var bb=document.getElementById('bookbar');
     if(bb){var bi=$('[name=bin]',bb),bo=$('[name=bout]',bb);bi.min=today;bo.min=today;
       bi.addEventListener('change',function(){bo.min=nextDay(bi.value);if(bo.value&&bo.value<=bi.value)bo.value='';});
-      bb.addEventListener('submit',function(e){e.preventDefault();fin.value=bi.value;fout.value=bo.value;fout.min=nextDay(fin.value);
+      bb.addEventListener('submit',function(e){e.preventDefault();fin.value=bi.value;fout.value=bo.value;fout.min=nextDay(fin.value);dtShow();
         document.getElementById('adults').value=$('[name=badults]',bb).value;stSync(document.getElementById('adults'));kids.value=$('[name=bkids]',bb).value;stSync(kids);agesWrap.hidden=kids.value==='0';document.getElementById('room').value=$('[name=broom]',bb).value;segSync();
         document.getElementById('contact').scrollIntoView({behavior:reduce?'auto':'smooth'});setTimeout(function(){document.getElementById('who').focus({preventScroll:true});},reduce?0:700);});}
     document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-room]');if(a){var r=document.getElementById('room');[].forEach.call(r.options,function(o){if(o.value===a.getAttribute('data-room'))r.value=o.value;});segSync();}});
