@@ -655,7 +655,7 @@
       boat.setAttribute('transform','translate('+a.x.toFixed(1)+' '+(a.y-7).toFixed(1)+') rotate('+(Math.atan2(b.y-c.y,b.x-c.x)*57.3*.55).toFixed(1)+')');trail.style.strokeDashoffset=len*(1-pos);};
 
     /* wide photos drift a little while the page moves */
-    var wide=$$('.phero picture,.pano,.cta').map(function(f){return {f:f,i:f.querySelector('img')};}).filter(function(o){return o.i;});
+    var wide=$$('.pano,.cta').map(function(f){return {f:f,i:f.querySelector('img')};}).filter(function(o){return o.i;});
     wide.forEach(function(o){o.f.classList.add('mo-w');});
     var busy=0,frame=function(){busy=0;var h=innerHeight,more=0;
       wide.forEach(function(o){var r=o.f.getBoundingClientRect();if(r.bottom<0||r.top>h)return;

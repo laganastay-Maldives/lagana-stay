@@ -2492,3 +2492,28 @@ input[type=radio]:checked + span,.seg input:checked + *,.bb-room input:checked +
 @media (max-width:760px){.bookbar-wrap{margin-top:24px!important}}
 .lang-row button{background:transparent!important;border:1px solid rgba(248,240,227,.4)!important;border-radius:4px!important;color:var(--cream)!important;font-family:var(--body)!important}.lang-row button.on{background:var(--gold-l)!important;border-color:var(--gold-l)!important;color:var(--sea-2)!important}
 .hdr nav.main a,.hdr.open nav.main a{border-bottom-color:transparent!important}
+
+/* ===== page tops: photo from the first moment, words beside it on sunset sand; booking bar in sea blue ===== */
+.hero,.phero{background:linear-gradient(155deg,#F6E8CF 0%,#EED6AC 58%,#E5C48F 100%)!important}
+.hero::after,.phero::after{background-image:url(../../img/weave-sea.svg)!important;opacity:.075!important}
+.hero h1,.phero h1{color:var(--sea)!important}.hero h1 em,.phero h1 em{color:#17506F!important}
+.hero .lead,.phero .lead{color:#33424E!important}
+.crumbs,.crumbs span{color:#4A5661!important}.phero .crumbs a,.phero .jump a,.phero .jump .btn-ghost{color:#123F58!important}.phero .crumbs a:hover,.phero .jump a:hover,.phero .jump .btn-ghost:hover{color:#0B2230!important}
+.hero .btn-rust{background:var(--sea)!important;border-color:var(--sea)!important;color:#fff!important}.hero .btn-rust:hover{background:#1D4A66!important;border-color:#1D4A66!important;color:#fff!important}
+.hero .btn-ghost{color:var(--sea)!important;border-color:var(--sea)!important;background:transparent!important}.hero .btn-ghost:hover{background:rgba(255,255,255,.4)!important}
+.bookbar-wrap{background:var(--sea)!important}
+.bookbar label > span:first-child,.bookbar .bb-room > span:first-child{color:var(--cream)!important}
+.bookbar > *{border-color:rgba(248,240,227,.2)!important}
+.bookbar output,.bookbar .stepper{color:#fff!important}
+.bookbar .btn-rust{background:var(--gold-l)!important;border-color:var(--gold-l)!important;color:var(--sea-2)!important}.bookbar .btn-rust:hover{background:#F2D8AC!important;color:var(--sea-2)!important}
+.phero picture img.ph-boat{object-position:56% 60%}
+@media (min-width:761px){
+.phero{display:grid!important;grid-template-columns:1fr 1fr;gap:0!important;align-items:stretch;padding:var(--hh) 0 0!important;min-height:clamp(500px,calc(100svh - 60px),820px)!important}
+.phero picture{order:2!important;height:auto!important;position:relative;min-height:100%}.phero picture img{position:absolute!important;inset:0;width:100%!important;height:100%!important}
+.phero > .wrap{order:1;align-self:center;padding:36px clamp(24px,4vw,64px)!important;max-width:680px;margin-inline:auto}
+.phero h1{font-size:clamp(40px,min(4.9vw,9vh),78px)!important}
+}
+@media (max-width:760px){.phero{padding:var(--hh) 0 34px!important;gap:28px!important}.phero picture{order:0!important;height:auto!important;aspect-ratio:4/3.4;max-height:52svh}.phero > .wrap{order:1}}
+.hero::after,.phero::after{opacity:.05!important}
+.bookbar .stepper > :not(button),.bookbar .stepper output,.bookbar .stepper b,.bookbar .stepper input{color:#fff!important;-webkit-text-fill-color:#fff}
+.bookbar .stepper .st-btn:disabled{background:rgba(255,255,255,.16)!important;border-color:transparent!important;color:rgba(255,255,255,.55)!important;opacity:1!important}
