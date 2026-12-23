@@ -36,7 +36,7 @@ for(const [page,f] of Object.entries(PAGES)){
     h=h.replace(/href="(index|experiences|thoddoo)\.html/g,(m,p)=>`href="${file(p+'.html',l)}`);
     h=h.replace(/\n?<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(m,j)=>{const d=JSON.parse(j);
       if(d['@type']==='FAQPage')d.mainEntity=d.mainEntity.map((q,i)=>({'@type':'Question',name:plain(T(`faq${i+1}_q`)),acceptedAnswer:{'@type':'Answer',text:plain(T(`faq${i+1}_a`))}}));
-      else if(d['@type']==='BreadcrumbList'){d.itemListElement[0].name='Lagana Stay';d.itemListElement[0].item=url('index.html',l);d.itemListElement[1].name=plain(T(page==='thoddoo'?'nav_thoddoo':'nav_exp'));d.itemListElement[1].item=url(f,l);}
+      else if(d['@type']==='BreadcrumbList'){d.itemListElement[0].name='Lagana Maldives';d.itemListElement[0].item=url('index.html',l);d.itemListElement[1].name=plain(T(page==='thoddoo'?'nav_thoddoo':'nav_exp'));d.itemListElement[1].item=url(f,l);}
       else if(d['@type']==='Hotel')d.description=desc;
       else if(d['@type']==='ItemList')Object.assign(d,items(page,l));
       else return '';

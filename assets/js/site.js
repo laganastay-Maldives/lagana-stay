@@ -1,4 +1,4 @@
-/* Lagana Stay Thoddoo: shared site script (header, language, carousels, pop-ups, booking, chat) */
+/* Lagana Maldives Thoddoo: shared site script (header, language, carousels, pop-ups, booking, chat) */
 (function(){
   'use strict';
   /* always use the secure address on the real website */
@@ -9,12 +9,12 @@
     viber:'9609118533',             // e.g. 9607771234
     phone:'+960 911 8533',        // shown on the page
     email:'info@laganamaldives.com', // booking requests are sent here
-    instagram:'[HANDLE]',         // e.g. laganastay
-    facebook:'[PAGE]',            // e.g. laganastay
+    instagram:'[HANDLE]',         // e.g. laganamaldives
+    facebook:'[PAGE]',            // e.g. laganamaldives
     designer:'rashidmohmednk@gmail.com'   // website designer's email (footer credit link)
   };
   var real=function(v){return String(v).indexOf('[')<0;};
-  var LINKS={whatsapp:'https://wa.me/'+CONTACT.whatsapp,viber:'viber://chat?number=%2B'+CONTACT.viber,instagram:'https://instagram.com/'+CONTACT.instagram,facebook:'https://facebook.com/'+CONTACT.facebook,email:'mailto:'+CONTACT.email,designer:real(CONTACT.designer)?'mailto:'+CONTACT.designer+'?subject='+encodeURIComponent('Website enquiry (via Lagana Stay)'):'#',phone:'tel:'+CONTACT.phone.replace(/[^+\d]/g,'')};
+  var LINKS={whatsapp:'https://wa.me/'+CONTACT.whatsapp,viber:'viber://chat?number=%2B'+CONTACT.viber,instagram:'https://instagram.com/'+CONTACT.instagram,facebook:'https://facebook.com/'+CONTACT.facebook,email:'mailto:'+CONTACT.email,designer:real(CONTACT.designer)?'mailto:'+CONTACT.designer+'?subject='+encodeURIComponent('Website enquiry (via Lagana Maldives)'):'#',phone:'tel:'+CONTACT.phone.replace(/[^+\d]/g,'')};
   var waText=function(t){return LINKS.whatsapp+'?text='+encodeURIComponent(t);};
 
   var I18N=window.LS_I18N||{en:{}}, LANGS=window.LS_LANGS||[['en','English']];
@@ -172,7 +172,7 @@
     var list=(it.incl&&it.incl.length)?'<ul class="m-list">'+it.incl.map(function(x){return '<li>'+ic('tick',16)+'<span>'+esc(x)+'</span></li>';}).join('')+'</ul>':'';
     var tip=it.tip?'<p class="m-note"><b>'+T('lbl_tip')+'</b> '+esc(it.tip)+'</p>':'';
     var note=kind==='xp'?'<p class="m-note">'+T('price_note')+(it.note?' '+esc(it.note):'')+'</p>':'';
-    var msg=(kind==='xp'?'Hello Lagana Stay! I would like to ask about: ':'Hello Lagana Stay! A question about ')+(it.waTitle||it.title);
+    var msg=(kind==='xp'?'Hello Lagana Maldives! I would like to ask about: ':'Hello Lagana Maldives! A question about ')+(it.waTitle||it.title);
     var cta='<div class="m-cta"><a class="btn btn-rust" href="'+waText(msg)+'" target="_blank" rel="noopener noreferrer">'+ic('wa',18)+T(kind==='xp'?'btn_arrange':'btn_ask')+'</a><a class="btn btn-line" href="'+(PAGE==='home'?'#contact':'index.html#contact')+'" data-close>'+T('btn_stay')+'</a></div>';
     modal.innerHTML='<button class="m-x" type="button" aria-label="'+esc(T('close'))+'">'+ic('x',20)+'</button><div class="m-grid'+(it.video||PR(it.img)<1?'':' wide')+'" style="--a:'+(it.video?.5625:PR(it.img))+'"><div class="m-ph">'+media+'</div><div class="m-body"><span class="m-tag">'+esc(it.catName||T('attr_eyebrow'))+'</span><h2 id="mTitle">'+esc(it.title)+'</h2><p>'+esc(it.desc)+'</p>'+facts+list+tip+cta+note+'</div></div>';
     $('.m-x',modal).addEventListener('click',closeModal);
@@ -292,7 +292,7 @@
     var HI=['leaf','sun','wave','moon',null,'home'];set('highlights',(D.hl||hl).map(function(h,i){if(i===4)return '';return '<div class="hl-item"><span class="hi">'+ic(HI[i]||'pin',30)+'</span><div><b>'+esc(h[0])+'</b><span>'+esc(h[1])+'</span></div></div>';}).join(''));
     var tips=[['Dress code.','Swimwear is for the bikini beaches only. Away from the tourist beach, dress modestly and cover shoulders and knees.'],['Alcohol.','Not allowed on local islands, including Thoddoo. It is available on excursion boats or at resorts.'],['Fridays.','Shops and services close around midday for prayers.'],['Money.','There is an ATM. Carry some cash: US dollars and Maldivian rufiyaa are both used.'],['Health.','A health centre and pharmacy handle minor needs. Travel insurance is recommended.'],['Be respectful.','Ask before taking close-up photos of local people.']];
     var TI=['shirt','noalc','cal','wallet','health','camera'];set('tips',(D.tips||tips).map(function(t,i){return '<li><span class="ti">'+ic(TI[i]||'tick',24)+'</span><span><strong>'+esc(String(t[0]).replace(/[.:]$/,''))+'</strong> '+esc(t[1])+'</span></li>';}).join(''));
-    var pr=[['Visa','Free 30-day visa on arrival for most visitors. You need a passport valid 6+ months, a confirmed booking and the online traveller declaration (IMUGA).'],['Currency','Maldivian rufiyaa (MVR). US dollars are widely accepted and many places take cards.'],['Phone & internet','Buy a local SIM at the airport. Guesthouses, including Lagana Stay, offer free Wi-Fi.'],['Power','Type G plugs (UK style). Bring an adapter.'],['Weather','Warm all year, around 27⁠–⁠30 °C. Driest November to April.']];
+    var pr=[['Visa','Free 30-day visa on arrival for most visitors. You need a passport valid 6+ months, a confirmed booking and the online traveller declaration (IMUGA).'],['Currency','Maldivian rufiyaa (MVR). US dollars are widely accepted and many places take cards.'],['Phone & internet','Buy a local SIM at the airport. Guesthouses, including Lagana Maldives, offer free Wi-Fi.'],['Power','Type G plugs (UK style). Bring an adapter.'],['Weather','Warm all year, around 27⁠–⁠30 °C. Driest November to April.']];
     var PI=['passport','coins','mobile','plug','sun'];set('practical',(D.pr||pr).map(function(p,i){return '<div><span class="pi">'+ic(PI[i]||'pin',24)+'</span><p><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></p></div>';}).join(''));
     var KI=['shirt','wave','foot','sun','glasses','bag','bottle','pill','health'];set('pack',(D.pack||['Light cotton clothes','Swimwear & cover-ups','Sandals','Reef-safe sunscreen','Hat & sunglasses','Dry bag for boat trips','Reusable water bottle','Seasickness tablets','Basic first-aid kit']).map(function(k,i){return '<span>'+ic(KI[i]||'tick',20)+esc(k)+'</span>';}).join(''));
     /* rooms: five rooms, same size and features; only the beds differ. "inside" holds the room photos and captions */
@@ -412,7 +412,7 @@
       var data={Room:f.room.value,Guests:party,'Check-in':f['in'].value,'Check-out':f.out.value,Name:((f.ttl&&f.ttl.value?f.ttl.value+' ':'')+f.who.value).trim(),Country:f.country.value,Email:f.email.value,Phone:(/^\s*(\+|00)/.test(f.phone.value)?f.phone.value:(f.dial?f.dial.value+' ':'')+(f.dial&&f.dial.value==='+39'?f.phone.value.trim():f.phone.value.replace(/^\s*0+/,''))).trim()};
       if(f.notes&&f.notes.value)data.Notes=f.notes.value;
       var lines=Object.keys(data).map(function(k){return k+': '+data[k];}).join('\n');
-      var msg='Hello Lagana Stay Thoddoo! I would like to book:\n'+lines;
+      var msg='Hello Lagana Maldives Thoddoo! I would like to book:\n'+lines;
       var mail='mailto:'+CONTACT.email+'?subject='+encodeURIComponent('Booking request: '+f.room.value+', '+f['in'].value)+'&body='+encodeURIComponent(msg);
       var choices='<div class="row"><a class="btn btn-rust btn-sm" href="'+mail+'">'+T('f_by_email')+'</a><a class="btn btn-wa btn-sm" href="'+waText(msg)+'" target="_blank" rel="noopener noreferrer">'+T('f_by_wa')+'</a></div>';
       /* after sending, WhatsApp opens with the booking details already written */
@@ -560,7 +560,7 @@
     };
     var opened=false;
     var open=function(o){panel.hidden=!o;launch.setAttribute('aria-expanded',o);
-      if(o&&!opened){opened=true;add('cb-bot','<p><b>Hello, and welcome to Lagana Stay!</b></p><p>I can answer common questions about your trip to Thoddoo. Choose a topic or type your question.</p>');chips(START);}
+      if(o&&!opened){opened=true;add('cb-bot','<p><b>Hello, and welcome to Lagana Maldives!</b></p><p>I can answer common questions about your trip to Thoddoo. Choose a topic or type your question.</p>');chips(START);}
       if(o&&window.matchMedia('(min-width:601px)').matches)inp.focus(); if(!o)launch.focus();};
     launch.addEventListener('click',function(){open(true);});
     panel.querySelector('.cb-x').addEventListener('click',function(){open(false);});

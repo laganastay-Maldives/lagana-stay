@@ -1,6 +1,6 @@
 # Photo credits
 
-Photos of Lagana Stay, its rooms and Thoddoo island (`img/*.jpg`, `video/`) belong to Lagana Stay Thoddoo.
+Photos of Lagana Maldives, its rooms and Thoddoo island (`img/*.jpg`, `video/`) belong to Lagana Maldives Thoddoo.
 
 Excursion and transport photos in `img/exp/` are from [Pexels](https://www.pexels.com/license/) (free for commercial use, no attribution required):
 
@@ -20,15 +20,15 @@ Excursion and transport photos in `img/exp/` are from [Pexels](https://www.pexel
 
 Speedboat photos `img/exp/nasru-fleet.jpg` and `img/exp/nasru-speed-8.jpg` are courtesy of Nasru Speed Service (Thoddoo), used with their permission.
 
-Beach dinner and ceremony photos `dinner-couple.jpg`, `beach-ceremony.jpg` and `beach-family.jpg` in `img/exp/`: supplied by Lagana Stay.
+Beach dinner and ceremony photos `dinner-couple.jpg`, `beach-ceremony.jpg` and `beach-family.jpg` in `img/exp/`: supplied by Lagana Maldives.
 
-Home page front photo `img/front-garden.jpg`: the guesthouse garden, supplied by Lagana Stay.
+Home page front photo `img/front-garden.jpg`: the guesthouse garden, supplied by Lagana Maldives.
 
 Earlier home page background video, no longer shown, `video/hero-maldives.mp4` (poster `.jpg`): Pexels video https://www.pexels.com/video/aerial-view-of-maldives-islands-from-above-32192414/ (free to use), trimmed to 10 seconds. `img/hero-lagoon.jpg` (booking banner): enlarged from `img/exp/sandbank.jpg` (Pexels, see above).
 
 Earlier phone front video, no longer shown, `video/hero-lagoon-mobile.mp4` (and poster `.jpg`): drone clip of nurse sharks in a Vaavu Atoll lagoon, supplied by the owner (original Instagram reel by joana_alina / traveltheworld). Trimmed to 12 seconds, sound removed.
 
-- `video/turtle.mp4`: snorkeller with a hawksbill turtle, supplied by Lagana Stay.
+- `video/turtle.mp4`: snorkeller with a hawksbill turtle, supplied by Lagana Maldives.
 
 ## Fonts
 Noto Serif Display, Commissioner, Playfair Display, Tajawal and Amiri, hosted in `assets/fonts/`, are free under the SIL Open Font License 1.1.
