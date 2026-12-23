@@ -127,7 +127,7 @@
     vids.forEach(function(v){v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('muted','');v.addEventListener('playing',function(){box.classList.remove('tap');});});
     $$('.reel-play',box).forEach(function(b){b.addEventListener('click',function(){started=true;box.classList.remove('tap');vids.forEach(function(v){load(v);var p=v.play();if(p&&p.catch)p.catch(function(){});});});});
     if('IntersectionObserver' in window){
-      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){tryPlay(e.target);}else e.target.pause();});},{threshold:0.15});
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;clearTimeout(v._t);if(e.isIntersecting)v._t=setTimeout(function(){tryPlay(v);},vids.indexOf(v)*450);else v.pause();});},{threshold:0.15});
       var watch=function(){vids.forEach(function(v){io.observe(v);});};
       if(document.readyState==='complete')watch();else window.addEventListener('load',watch);
     } else vids.forEach(tryPlay);
@@ -652,6 +652,8 @@
       line=sea.querySelector('.rt-dots');trail=sea.querySelector('.rt-done');boat=sea.querySelector('.rt-boat');len=line.getTotalLength();trail.style.strokeDasharray=len;place();};
     var place=function(){if(!boat)return;var a=line.getPointAtLength(len*pos),b=line.getPointAtLength(Math.min(len,len*pos+3)),c=line.getPointAtLength(Math.max(0,len*pos-3));
       boat.setAttribute('transform','translate('+a.x.toFixed(1)+' '+(a.y-7).toFixed(1)+') rotate('+(Math.atan2(b.y-c.y,b.x-c.x)*57.3*.55).toFixed(1)+')');trail.style.strokeDashoffset=len*(1-pos);};
+
+    if(route)new IntersectionObserver(function(es){es.forEach(function(e){route.classList.toggle('rt-on',e.isIntersecting);});}).observe(route);
 
     /* wide photos drift a little while the page moves */
     var wide=$$('.pano,.cta').map(function(f){return {f:f,i:f.querySelector('img')};}).filter(function(o){return o.i;});
