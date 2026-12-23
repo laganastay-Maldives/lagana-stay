@@ -2432,3 +2432,17 @@ dialog.offer[open]{display:flex!important;flex-direction:column;max-height:calc(
 #contact .book{box-shadow:none!important}
 #contact .ct-panel{box-shadow:0 22px 50px -18px rgba(47,42,36,.3)}
 #contact form.bform{box-shadow:inset 0 0 0 1px #E9E1D5,0 22px 50px -18px rgba(47,42,36,.22)!important}
+
+/* WhatsApp and Viber: icons only; bottom part: logo in the middle, links on both sides */
+#contact .ct-foot .ct-btns{display:flex!important;justify-content:center;gap:22px;margin:0 0 10px!important}
+#contact .ct-app{display:block;width:60px;height:60px;border-radius:14px;box-shadow:0 8px 22px rgba(0,0,0,.35);transition:transform .25s ease}
+#contact .ct-app svg{display:block;width:60px!important;height:60px!important}
+#contact .ct-app:hover{transform:translateY(-3px)}
+#contact .ct-app:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ftr .ftr-mid .ftr-line{margin:10px auto 0!important;max-width:none;font-size:16px;color:rgba(255,255,255,.82);text-wrap:balance}
+.ftr .ftr-mid .social{margin-bottom:20px}
+.ftr .ftr-mid .ftr-line a{font-size:16px;color:inherit}
+@media (min-width:761px){.ftr .ftr-grid{grid-template-columns:1fr minmax(320px,1.5fr) 1fr!important;align-items:center!important}.ftr .ftr-mid{order:1;grid-column:auto!important}.ftr .ftr-grid > div:nth-child(2){order:0}.ftr .ftr-grid > div:nth-child(3){order:2;grid-column:auto!important}}
+@media (max-width:760px){.ftr .ftr-grid{grid-template-columns:1fr 1fr!important}.ftr .ftr-grid > .ftr-mid{grid-column:1/-1!important}.ftr .ftr-grid > div:last-child{grid-column:auto!important}}
+@media (prefers-reduced-motion:reduce){#contact .ct-app{transition:none}}
+@media (max-width:760px){#contact .ct-panel{min-height:640px!important}#contact .ct-bg{object-position:46% 50%!important;height:calc(100% - 40px)!important;top:-41px!important;height:calc(100% + 2px)!important}#contact .ct-app,#contact .ct-app svg{width:54px!important;height:54px!important}}
