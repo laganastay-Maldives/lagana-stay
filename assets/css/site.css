@@ -126,7 +126,6 @@ nav.main a.on,nav.main a[aria-current=page]{color:var(--green)}
   .lang-row button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:500 14px system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);cursor:pointer}
   .lang-row button.on{background:var(--green);border-color:var(--green);color:#fff}
 }
-@media (max-width:370px){.tools .btn{display:none}}
 
 /* ===== home hero ===== */
 .hero{position:relative;min-height:min(100svh,940px);display:flex;align-items:center;color:#fff;overflow:hidden;isolation:isolate;padding:calc(var(--hh) + 40px) 0 150px}
@@ -2118,3 +2117,11 @@ h2 .bp{font-family:"Playfair Display",var(--display),serif!important;font-style:
 :lang(ru) .offer-in .bd,:lang(it) .offer-in .bd,:lang(sk) .offer-in .bd{font-size:28px}:lang(ru) .offer-in .bp{font-size:21px}
 :lang(ar) h2 .bd,:lang(ar) h2 .bp{font-family:inherit!important;font-style:normal!important;letter-spacing:0;line-height:1.4}
 :lang(ar) h2 .bd{font-weight:500!important}
+
+.ftr .social{flex-wrap:nowrap}.ftr .social a{min-width:44px;flex:none}.ftr .social a:not([href]){cursor:default}
+@media (min-width:761px) and (max-width:1200px){.ftr .social{gap:3px}.ftr .social a{min-width:40px}.ftr .social a svg.app{width:34px!important;height:34px!important}}
+
+/* very small phones: "Book now" stays in the top bar */
+@media (max-width:379px){.hdr .wrap{padding-inline:12px;gap:8px}.hdr .tools{gap:7px}.hdr .tools .btn{display:inline-flex!important;padding:0 11px!important;min-height:44px;font-size:14px!important;white-space:nowrap}.hdr .brand{gap:7px;min-width:0}.hdr .brand svg{width:34px;height:34px}.hdr .brand-name b{font-size:18px!important}.hdr .brand-name small{font-size:8px!important;letter-spacing:.02em}}
+@media (max-width:345px){.hdr .brand-name small{display:none}.hdr .brand-name b{font-size:16px!important}.hdr .tools .btn{padding:0 8px!important;font-size:13px!important}}
+@media (max-width:345px){:lang(ru) .hdr .wrap{padding-inline:9px;gap:5px}:lang(ru) .hdr .tools{gap:5px}:lang(ru) .hdr .brand{gap:5px}:lang(ru) .hdr .brand svg{width:28px;height:28px}:lang(ru) .hdr .brand-name b{font-size:15px!important}:lang(ru) .hdr .tools .btn{padding:0 6px!important;font-size:12px!important}}

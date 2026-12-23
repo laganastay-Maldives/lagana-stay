@@ -80,9 +80,9 @@
     $$('[data-text]',root).forEach(function(el){el.textContent=CONTACT[el.getAttribute('data-text')];});
   };
   wireLinks();
-  /* hide contact links that still have placeholder details */
+  /* Instagram and Facebook show their icon; it becomes a link once the page name is filled in above */
   var KEYS={whatsapp:1,viber:1,email:1,designer:1};
-  [].forEach.call(document.querySelectorAll('[data-link=instagram],[data-link=facebook]'),function(a){if(!real(CONTACT[a.getAttribute('data-link')])){a.hidden=true;a.style.display='none';}});
+  [].forEach.call(document.querySelectorAll('[data-link=instagram],[data-link=facebook]'),function(a){if(!real(CONTACT[a.getAttribute('data-link')])){a.removeAttribute('href');a.removeAttribute('target');}});
   /* hide the address until a real one is added (translations keep the [Address] placeholder) */
   [].forEach.call(document.querySelectorAll('[data-i18n=ct_addr]'),function(el){var li=el.closest('li');if(li)li.setAttribute('data-addr','');});
   [].forEach.call(document.querySelectorAll('[data-link]'),function(a){var k=a.getAttribute('data-link');if(KEYS[k]&&!real(CONTACT[k])){var li=a.closest('li');(li&&!li.closest('.social')?li:a).hidden=true;}});
@@ -322,7 +322,7 @@
       else set('attr',[[0,1,2],[4,3,5],[6,7,8,9]].map(function(r){return '<div class="prow'+(r.length>3?' four':'')+'">'+r.map(function(i){return attrCard(ATTR[i],i);}).join('')+'</div>';}).join(''));}
     /* season bar with localised month names */
     var sb=document.getElementById('season');
-    if(sb){var kind=['dry','dry','dry','dry','mid','wet','wet','wet','wet','wet','mid','dry'],fmt;try{fmt=new Intl.DateTimeFormat(LANG,{month:'short'});}catch(e){fmt=null;}
+    if(sb){var kind=['dry','dry','dry','dry','mid','wet','wet','wet','wet','wet','dry','dry'],fmt;try{fmt=new Intl.DateTimeFormat(LANG,{month:'short'});}catch(e){fmt=null;}
       sb.innerHTML=kind.map(function(k,m){var n=fmt?fmt.format(new Date(2026,m,15)):['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m];return '<div class="'+k+'"><i></i>'+esc(n)+'</div>';}).join('');}
     reveal();
   };
@@ -470,7 +470,7 @@
     var GO=function(id,t){if(id==='activities')id='experiences';return '<a href="'+here(id)+'" data-close>'+t+'</a>';};
     var FAQ=[
       {id:'season',label:'Best time to visit',k:['best time','when','season','month','weather','rain','rainy','monsoon','temperature','hot','climate','sunny','december','january','february','march','april','may','june','july','august','september','october','november','visit'],
-       a:'<p>Thoddoo is warm all year, around <b>27⁠–⁠30 °C</b>.</p><ul><li><b>December – April:</b> dry season, sunny with calm seas and the clearest water. Peak time, so book early.</li><li><b>Late April, May and late November:</b> great value, still lots of sunshine.</li><li><b>May – November:</b> green season with some showers and windier days, but quieter and lower prices.</li></ul><p>Manta rays are seen most from November to March.</p>',rel:['transfer','activities','pack']},
+       a:'<p>Thoddoo is warm all year, around <b>27⁠–⁠30 °C</b>.</p><ul><li><b>November – April:</b> dry season, sunny with calm seas and the clearest water. Peak time, so book early.</li><li><b>Late April and early May:</b> great value, still lots of sunshine.</li><li><b>May – October:</b> green season with some showers and windier days, but quieter and lower prices.</li></ul><p>Manta rays are seen most from November to March.</p>',rel:['transfer','activities','pack']},
       {id:'transfer',label:'Getting to Thoddoo',k:['seaplane','sea plane','get','getting','reach','arrive','arrival','transfer','speedboat','speed boat','boat','ferry','airport','male','malé','velana','how far','distance','journey','travel to','pickup','pick up','jetty','speedboat','ferry','transfer','transfers','the speedboat','speedboat cost','speedboat price','boat cost','boat price','transfer cost','transfer price','cost of transfer'],
        a:'<p>Thoddoo is about <b>1 hour 15 minutes by speedboat</b> from Velana International Airport (Malé). We book your transfer and meet you at the Thoddoo jetty.</p><ul><li><b>Shared speedboat:</b> every day, about 1 hour 15 minutes.</li><li><b>Private speedboat:</b> about 1 hour, any time.</li><li><b>Seaplane:</b> about 30 minutes of scenic flying, daylight only, then a short boat ride.</li></ul><p>See the full '+GO('getting-here','transfer guide')+'.</p>',rel:['timetable','late','price']},
       {id:'timetable',label:'Speedboat timetable',k:['timetable','schedule','time','times','depart','departure','leave','leaving','return','back to airport','what time','last boat','first boat'],
@@ -502,7 +502,7 @@
       {id:'power',label:'Plugs & power',k:['plug','plugs','socket','power','adapter','adaptor','voltage','electric','charger','charging'],
        a:'<p>The Maldives uses <b>Type G plugs</b> (UK style, three square pins), 230 V. Please bring an adapter if your devices use a different plug.</p>',rel:['pack','wifi']},
       {id:'pack',label:'What to pack',k:['pack','packing','bring','luggage','suitcase','sunscreen','what should i bring','essentials'],
-       a:'<p>Pack light: cotton clothes, swimwear and a cover-up, sandals, <b>reef-safe sunscreen</b>, hat and sunglasses, a dry bag for boat trips, a reusable water bottle, seasickness tablets and a small first-aid kit. We provide snorkel gear and bicycles.</p>',rel:['dress','power','season']},
+       a:'<p>Pack light: cotton clothes, swimwear and a cover-up, sandals, <b>reef-safe sunscreen</b>, hat and sunglasses, a dry bag for boat trips, a reusable water bottle, seasickness tablets and a small first-aid kit.</p>',rel:['dress','power','season']},
       {id:'friday',label:'Fridays',k:['friday','fridays','prayer','prayers','closed','open','shops','shop','opening hours','ramadan','holiday'],
        a:'<p>On <b>Fridays</b>, shops and services close around midday for prayers. The shared speedboat back to the airport leaves at 14:00 instead of 13:00. During Ramadan, cafés and shops may keep shorter hours.</p>',rel:['timetable','money']},
       {id:'health',label:'Health & safety',k:['health','hospital','doctor','clinic','pharmacy','medicine','sick','emergency','insurance','safe','safety','secure','crime','mosquito','vaccine','vaccination'],
