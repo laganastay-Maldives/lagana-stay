@@ -2125,3 +2125,9 @@ h2 .bp{font-family:"Playfair Display",var(--display),serif!important;font-style:
 @media (max-width:379px){.hdr .wrap{padding-inline:12px;gap:8px}.hdr .tools{gap:7px}.hdr .tools .btn{display:inline-flex!important;padding:0 11px!important;min-height:44px;font-size:14px!important;white-space:nowrap}.hdr .brand{gap:7px;min-width:0}.hdr .brand svg{width:34px;height:34px}.hdr .brand-name b{font-size:18px!important}.hdr .brand-name small{font-size:8px!important;letter-spacing:.02em}}
 @media (max-width:345px){.hdr .brand-name small{display:none}.hdr .brand-name b{font-size:16px!important}.hdr .tools .btn{padding:0 8px!important;font-size:13px!important}}
 @media (max-width:345px){:lang(ru) .hdr .wrap{padding-inline:9px;gap:5px}:lang(ru) .hdr .tools{gap:5px}:lang(ru) .hdr .brand{gap:5px}:lang(ru) .hdr .brand svg{width:28px;height:28px}:lang(ru) .hdr .brand-name b{font-size:15px!important}:lang(ru) .hdr .tools .btn{padding:0 6px!important;font-size:12px!important}}
+
+/* guest title before the name */
+form.bform .name-row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;font-weight:400}
+form.bform .name-row select{padding-inline:10px 6px;text-overflow:ellipsis}
+:lang(ru) form.bform .name-row,:lang(es) form.bform .name-row{grid-template-columns:128px minmax(0,1fr)}
+@media (min-width:761px){form.bform label[for=who],form.bform label[for=country]{grid-column:1/-1}}

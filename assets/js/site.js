@@ -388,7 +388,7 @@
       if(f._honey&&f._honey.value)return; /* filled only by spam robots */
       var out=document.getElementById('sent'), btn=document.getElementById('sendBtn');
       var party=f.adults.value+' adult(s)'+(f.kids.value!=='0'?', '+f.kids.value+' child(ren)'+(f.ages.value?' aged '+f.ages.value:''):'');
-      var data={Room:f.room.value,Guests:party,'Check-in':f['in'].value,'Check-out':f.out.value,Name:f.who.value,Country:f.country.value,Email:f.email.value,Phone:(/^\s*(\+|00)/.test(f.phone.value)?f.phone.value:(f.dial?f.dial.value+' ':'')+(f.dial&&f.dial.value==='+39'?f.phone.value.trim():f.phone.value.replace(/^\s*0+/,''))).trim()};
+      var data={Room:f.room.value,Guests:party,'Check-in':f['in'].value,'Check-out':f.out.value,Name:((f.ttl&&f.ttl.value?f.ttl.value+' ':'')+f.who.value).trim(),Country:f.country.value,Email:f.email.value,Phone:(/^\s*(\+|00)/.test(f.phone.value)?f.phone.value:(f.dial?f.dial.value+' ':'')+(f.dial&&f.dial.value==='+39'?f.phone.value.trim():f.phone.value.replace(/^\s*0+/,''))).trim()};
       if(f.notes&&f.notes.value)data.Notes=f.notes.value;
       var lines=Object.keys(data).map(function(k){return k+': '+data[k];}).join('\n');
       var msg='Hello Lagana Stay Thoddoo! I would like to book:\n'+lines;
@@ -433,7 +433,7 @@
       if(!known(code)||!I18N[code])code='en'; LANG=code; D=code==='en'?{}:I18N[code];
       var h=document.documentElement; h.lang=code; h.dir=code==='ar'?'rtl':'ltr';
       if(FONTS[code]&&!loaded[code]){loaded[code]=1;var l=document.createElement('link');l.rel='stylesheet';l.href=(PAGE==='404'?'/':'')+'assets/fonts/'+FONTS[code];document.head.appendChild(l);}
-      $$('[data-i18n]').forEach(function(el){el.innerHTML=T(el.getAttribute('data-i18n'));});
+      $$('[data-i18n]').forEach(function(el){var keep=el.tagName==='SELECT'?el.value:null;el.innerHTML=T(el.getAttribute('data-i18n'));if(keep){el.value=keep;if(el.selectedIndex<0)el.selectedIndex=0;}});
       $$('[data-i18n-ph]').forEach(function(el){el.placeholder=T(el.getAttribute('data-i18n-ph'));});
       $$('[data-i18n-alt]').forEach(function(el){el.alt=T(el.getAttribute('data-i18n-alt'));});
       $$('[data-i18n-aria]').forEach(function(el){el.setAttribute('aria-label',T(el.getAttribute('data-i18n-aria')));});
@@ -573,7 +573,11 @@
     /* direct-booking offer, once per visit: after 8 seconds on computers and tablets, even while the privacy notice is open; after 15 on phones */
     var desk=function(){return window.matchMedia('(min-width:761px)').matches;};
     var pending=false, shown=store.get('lagana-offer',true);
-    var busy=function(){return modal.open||lb.open||(document.getElementById('cbPanel')&&!document.getElementById('cbPanel').hidden)||document.querySelector('.hdr.open')||document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);};
+    /* never interrupt a guest who is at the booking form or has started it */
+    var bf=document.getElementById('bookForm'), started=false;
+    if(bf)['input','change','click'].forEach(function(n){bf.addEventListener(n,function(){started=true;});});
+    var atForm=function(){if(!bf)return false;if(started)return true;var r=bf.getBoundingClientRect();return r.top<window.innerHeight*.85&&r.bottom>0;};
+    var busy=function(){return atForm()||modal.open||lb.open||(document.getElementById('cbPanel')&&!document.getElementById('cbPanel').hidden)||document.querySelector('.hdr.open')||document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);};
     var dp=document.createElement('dialog');dp.className='offer';dp.setAttribute('aria-labelledby','dpTitle');document.body.appendChild(dp);
     var book=PAGE==='home'?'#contact':'index.html#contact';
     var tk='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
