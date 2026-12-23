@@ -291,7 +291,7 @@
     var hl=[['Fruit farms','Papaya, banana, watermelon, passion fruit and more, grown in the island’s fertile soil. On a farm visit you can pick fruit straight from the tree; always ask the farmer first.'],['Bikini beaches & sunsets','Sunrise Beach in the north-east is quieter. Sunset Beach on the west coast is larger, and its sunsets are a nightly highlight.'],['Beaches & marine life','Powdery white sand, warm turquoise water and beaches that are usually uncrowded. The reef sits just below the surface, with colourful coral, tropical fish, turtles, reef sharks and manta rays (mantas mostly November to March).'],['Evening fruit bats','At dusk, hundreds of fruit bats fly between the island’s trees, a memorable sight.'],['Centuries of history','Once an important trading hub valued for its farm produce. Before Islam reached the Maldives the island had Buddhist influences, and archaeological finds, including remains of Buddhist structures, suggest it played a key role in the country’s pre-Islamic era.'],['Everyday island life','Walk the village, see traditional fishing life and taste home-cooked Maldivian food.']];
     var HI=['leaf','sun','wave','moon',null,'home'];set('highlights',(D.hl||hl).map(function(h,i){if(i===4)return '';return '<div class="hl-item"><span class="hi">'+ic(HI[i]||'pin',30)+'</span><div><b>'+esc(h[0])+'</b><span>'+esc(h[1])+'</span></div></div>';}).join(''));
     var tips=[['Dress code.','Swimwear is for the bikini beaches only. Away from the tourist beach, dress modestly and cover shoulders and knees.'],['Alcohol.','Not allowed on local islands, including Thoddoo. It is available on excursion boats or at resorts.'],['Fridays.','Shops and services close around midday for prayers.'],['Money.','There is an ATM. Carry some cash: US dollars and Maldivian rufiyaa are both used.'],['Health.','A health centre and pharmacy handle minor needs. Travel insurance is recommended.'],['Be respectful.','Ask before taking close-up photos of local people.']];
-    var TI=['shirt','noalc','cal','wallet','health','camera'];set('tips',(D.tips||tips).map(function(t,i){return '<li><span class="ti">'+ic(TI[i]||'tick',24)+'</span><span><strong>'+esc(t[0])+'</strong> '+esc(t[1])+'</span></li>';}).join(''));
+    var TI=['shirt','noalc','cal','wallet','health','camera'];set('tips',(D.tips||tips).map(function(t,i){return '<li><span class="ti">'+ic(TI[i]||'tick',24)+'</span><span><strong>'+esc(String(t[0]).replace(/[.:]$/,''))+'</strong> '+esc(t[1])+'</span></li>';}).join(''));
     var pr=[['Visa','Free 30-day visa on arrival for most visitors. You need a passport valid 6+ months, a confirmed booking and the online traveller declaration (IMUGA).'],['Currency','Maldivian rufiyaa (MVR). US dollars are widely accepted and many places take cards.'],['Phone & internet','Buy a local SIM at the airport. Guesthouses, including Lagana Stay, offer free Wi-Fi.'],['Power','Type G plugs (UK style). Bring an adapter.'],['Weather','Warm all year, around 27⁠–⁠30 °C. Driest November to April.']];
     var PI=['passport','coins','mobile','plug','sun'];set('practical',(D.pr||pr).map(function(p,i){return '<div><span class="pi">'+ic(PI[i]||'pin',24)+'</span><p><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></p></div>';}).join(''));
     var KI=['shirt','wave','foot','sun','glasses','bag','bottle','pill','health'];set('pack',(D.pack||['Light cotton clothes','Swimwear & cover-ups','Sandals','Reef-safe sunscreen','Hat & sunglasses','Dry bag for boat trips','Reusable water bottle','Seasickness tablets','Basic first-aid kit']).map(function(k,i){return '<span>'+ic(KI[i]||'tick',20)+esc(k)+'</span>';}).join(''));
@@ -415,7 +415,10 @@
       var msg='Hello Lagana Stay Thoddoo! I would like to book:\n'+lines;
       var mail='mailto:'+CONTACT.email+'?subject='+encodeURIComponent('Booking request: '+f.room.value+', '+f['in'].value)+'&body='+encodeURIComponent(msg);
       var choices='<div class="row"><a class="btn btn-rust btn-sm" href="'+mail+'">'+T('f_by_email')+'</a><a class="btn btn-wa btn-sm" href="'+waText(msg)+'" target="_blank" rel="noopener noreferrer">'+T('f_by_wa')+'</a></div>';
-      var fallback=function(){out.innerHTML=T('f_ready')+choices; out.hidden=false; btn.disabled=false; btn.textContent=T('f_send');};
+      /* after sending, WhatsApp opens with the booking details already written */
+      var toWa=function(){setTimeout(function(){location.href=waText(msg);},1600);};
+      var waBtn='<p>'+T('f_wa_go')+'</p><div class="row"><a class="btn btn-wa btn-sm" href="'+waText(msg)+'">'+T('f_wa_btn')+'</a></div>';
+      var fallback=function(){out.innerHTML=T('f_ready')+choices+'<p>'+T('f_wa_go')+'</p>'; out.hidden=false; btn.disabled=false; btn.textContent=T('f_send'); toWa();};
       if(!real(CONTACT.email)||!window.fetch){fallback();return;}
       btn.disabled=true; btn.textContent=T('f_sending');
       data._subject='New booking request: '+f.room.value+' ('+f['in'].value+' to '+f.out.value+')';
@@ -423,7 +426,7 @@
       fetch('https://formsubmit.co/ajax/'+encodeURIComponent(CONTACT.email),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
         .then(function(r){return r.json();})
         .then(function(j){ if(String(j.success)!=='true') throw 0;
-          out.innerHTML=T('f_thanks').replace('{name}',esc(f.who.value));
+          out.innerHTML=T('f_thanks').replace('{name}',esc(f.who.value))+waBtn; toWa();
           out.hidden=false; f.reset(); segSync(); agesWrap.hidden=true; $$('.stepper input',f).forEach(stSync); btn.disabled=false; btn.textContent=T('f_send'); })
         .catch(fallback);
     });

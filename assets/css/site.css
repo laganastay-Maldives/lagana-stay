@@ -2183,3 +2183,29 @@ form.bform .name-row select{padding-inline:10px 6px;text-overflow:ellipsis}
 @media (max-width:760px){.direct ul{grid-template-columns:minmax(0,1fr);gap:10px}.direct li{padding:18px 16px!important}#faq .faq summary{padding:17px 44px!important;font-size:16.5px}#faq .faq summary::after{inset-inline-end:10px}#faq .faq details > div,[dir=rtl] #faq .faq details > div{padding:0 18px 20px!important;font-size:16px}}
 @media (max-width:1100px){#contact .book{grid-template-columns:minmax(0,1fr)!important}#contact .book > *{width:100%;max-width:760px;margin-inline:auto}}
 @media (min-width:1101px){#contact .book{align-items:center!important}}
+/* one box style for every information list on the website */
+.usps,.facts,.how,.steps,.hl,.amen{gap:14px!important;border:0!important}
+.usps{padding-block:44px 0!important}
+.usp,.usp:first-child,.usp:last-child,[dir=rtl] .usp,.fact,.fact:hover,.how > div,.steps li,.hl-item,.amen span:not([class]){background:#fff!important;border:1px solid #E6DED2!important;border-radius:4px!important;padding:24px 18px!important;margin:0!important;box-shadow:none!important;min-width:0}
+.usp > div,.hl-item > div{width:100%}
+.usp span,.how span,.hl-item span,.steps span,.fact > span:last-child,.head .lead,.head.center .lead,.plan-list span,.gbox li > span:last-child{text-wrap:balance}
+.amen{display:grid;grid-template-columns:1fr 1fr;margin-top:28px!important}
+.amen > span{display:flex!important;flex-direction:column!important;gap:8px!important;align-items:center!important;justify-content:center;text-align:center;line-height:1.35;padding:18px 12px!important;background:#fff!important;border:1px solid #E6DED2!important;border-radius:4px!important}
+.hl{grid-template-columns:repeat(6,minmax(0,1fr))!important;margin-top:22px}
+.hl-item{grid-column:span 2}
+.hl-item:nth-child(4):nth-last-child(2){grid-column:2/span 2}
+.gbox li strong{display:block;margin-bottom:2px}
+.gbox li{padding-bottom:16px;border-bottom:1px solid #E9E0D3;margin-bottom:14px!important}.gbox li:last-child{border:0;padding-bottom:0}
+.plan-list > div{border-color:#E9E0D3!important}
+.gbox .chips > span:last-child:nth-child(odd){grid-column:1/-1}
+.places .prow .place{display:flex!important;flex-direction:column;justify-content:flex-start;align-items:stretch}
+.places .prow .place .ph{flex:none;width:100%}
+@media (min-width:761px) and (max-width:1100px){.carousel .track{grid-auto-columns:calc((100% - 40px)/3)!important;gap:20px!important}.gbox .chips{grid-template-columns:repeat(3,minmax(0,1fr))!important}.gbox .chips > span:last-child:nth-child(odd){grid-column:auto}}
+@media (min-width:901px){.dining .split{padding-inline-end:max(32px,calc((100vw - 1360px)/2 + 32px))!important}}
+@media (max-width:760px){.hl{grid-template-columns:minmax(0,1fr)!important}.hl-item,.hl-item:nth-child(4):nth-last-child(2){grid-column:auto}.usps,.facts,.how,.steps,.hl,.amen{gap:10px!important}.usp,.usp:first-child,.usp:last-child,[dir=rtl] .usp,.fact,.fact:hover,.how > div,.steps li,.hl-item{padding:18px 12px!important}.usps{padding-block:24px 0!important}}
+.bform .sent .row,#sent .row{justify-content:center}
+@media (min-width:761px){.hl .hl-item:nth-child(4):nth-last-child(2){grid-column:2/span 2!important}.hl .hl-item:nth-child(5):last-child{grid-column:4/span 2!important}
+.guide .gbox{display:flex;flex-direction:column}.guide .gbox.green ul,.guide .gbox .plan-list{flex:1 1 auto!important;display:flex;flex-direction:column;justify-content:space-between}}
+.usp span:not(.ic),.how span:not(.hw),.hl-item div > span{display:block}
+@media (max-width:760px){.hl .hl-item{grid-column:auto!important}.fact b{font-size:18px!important}}
+@media (min-width:761px){.guide{grid-template-columns:1fr 1fr!important}.guide > :last-child{grid-column:1/-1!important}.guide .gbox .chips{grid-template-columns:repeat(3,minmax(0,1fr))!important}.guide .gbox .chips > span:last-child:nth-child(odd){grid-column:auto!important}.guide .season{grid-template-columns:repeat(12,minmax(0,1fr))!important}.guide .legend{display:flex!important;flex-direction:row!important;flex-wrap:wrap;justify-content:center;gap:8px 22px}}
