@@ -2234,3 +2234,11 @@ form.bform .name-row select{padding-inline:10px 6px;text-overflow:ellipsis}
 @media (max-width:760px){.hero-photo{height:auto!important;min-height:0!important;aspect-ratio:901/1250;max-height:74svh}.hero-photo img{object-position:50% 0!important}}
 @media (min-width:761px) and (max-width:1100px){.hero-photo img{object-position:50% 0!important}}
 .room-gallery img[src*="room-bathroom"]{object-position:100% 50%!important}
+/* no underlines anywhere; links are shown by colour, and no soft shadow behind words */
+a,a:hover,a:focus,.offer-later,.offer-later:hover,button{text-decoration:none!important}
+.hdr nav a,.hdr .main a,nav.main a,.main > a,.crumbs a,.jump a,.link-arrow,.head-row .link-arrow{border-bottom-color:transparent!important;box-shadow:none!important;background-image:none!important}
+.main > a::after,nav.main a::after,h1::after,.h2::after,.eyebrow::before,.eyebrow::after,.fact b::after{content:none!important;display:none!important}
+.jump a,.link-arrow,.crumbs a,.main > a[aria-current],.main > a.active,.offer-later{color:#17506F!important}
+.jump a:hover,.link-arrow:hover,.crumbs a:hover,.main > a:hover,.offer-later:hover{color:#0E3A52!important}
+.phero .lead,.lead,.phero h1,.phero p{text-shadow:none!important}
+.jump{align-items:center!important}.jump a,.jump button{border-bottom:0!important;padding-block:6px!important;margin-block:0!important;line-height:1.4!important}
