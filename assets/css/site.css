@@ -2446,3 +2446,4 @@ dialog.offer[open]{display:flex!important;flex-direction:column;max-height:calc(
 @media (max-width:760px){.ftr .ftr-grid{grid-template-columns:1fr 1fr!important}.ftr .ftr-grid > .ftr-mid{grid-column:1/-1!important}.ftr .ftr-grid > div:last-child{grid-column:auto!important}}
 @media (prefers-reduced-motion:reduce){#contact .ct-app{transition:none}}
 @media (max-width:760px){#contact .ct-panel{min-height:640px!important}#contact .ct-bg{object-position:46% 50%!important;height:calc(100% - 40px)!important;top:-41px!important;height:calc(100% + 2px)!important}#contact .ct-app,#contact .ct-app svg{width:54px!important;height:54px!important}}
+#contact .ct-panel{background:#000}
