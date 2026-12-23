@@ -185,7 +185,7 @@
   var lb=document.createElement('dialog');lb.className='lb';lb.setAttribute('aria-label','Photo viewer');document.body.appendChild(lb);
   var LBI=[],lbi=0;
   lb.innerHTML='<div class="lb-in"><img alt=""><div class="lb-cap"></div><button class="lb-nav lb-prev" type="button" aria-label="Previous photo">'+ic('left',24)+'</button><button class="lb-nav lb-next" type="button" aria-label="Next photo">'+ic('right',24)+'</button><button class="m-x" type="button" aria-label="Close">'+ic('x',20)+'</button></div>';
-  var lbShow=function(i){lbi=(i+LBI.length)%LBI.length;var x=LBI[lbi];$('img',lb).src=x.src;$('img',lb).alt=x.alt;$('.lb-cap',lb).innerHTML=esc(x.cap)+'<small>'+(lbi+1)+' / '+LBI.length+'</small>';};
+  var lbShow=function(i){lbi=(i+LBI.length)%LBI.length;var x=LBI[lbi];$('img',lb).src=x.src;$('img',lb).alt=x.alt;$('.lb-cap',lb).innerHTML='<small>'+(lbi+1)+' / '+LBI.length+'</small>';};
   $('.lb-prev',lb).addEventListener('click',function(){lbShow(lbi-1);});
   $('.lb-next',lb).addEventListener('click',function(){lbShow(lbi+1);});
   $('.m-x',lb).addEventListener('click',function(){lb.close();});
@@ -257,13 +257,34 @@
 
   /* ===== render translatable lists ===== */
   var tick='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+P.tick+'</svg>';
-  var GAL=[['palm-avenue','Palm avenue (Vaau Magu)','Sandy path under leaning coconut palms'],['sunset','Island sunset','Red sun setting over the ocean'],['kayak','Lagoon kayaking','Two people kayaking on turquoise water'],['papaya','Papaya farms','Rows of papaya trees heavy with fruit'],['heron','Grey heron','Grey heron on the sea wall'],['frangipani','Frangipani blooms','Pink and white frangipani flowers'],['banyan','Banyan tunnel','Path through hanging banyan roots'],['harbour','Harbour at night','Thoddoo harbour lit up at night'],['screwpine','Screwpine fruit','Ripe red and green screwpine fruit'],['street','Bougainvillea lane','Quiet island street with bougainvillea'],['golden-clouds','Golden evening','Golden clouds over the harbour'],['farmer','Watermelon harvest','Local farmer carrying a watermelon'],['mosque','Mosque at dusk','Mosque minaret against a golden sky'],['coconuts','King coconuts','Bunch of orange king coconuts on a palm'],['night-street','Evening lane','Quiet village lane in the evening'],['banana-flower','Banana groves','Banana flower and young bananas']];
+  var GAL=[['palm-avenue','Palm avenue (Vaau Magu)','Sandy path under leaning coconut palms'],['sunset','Island sunset','Red sun setting over the ocean'],['kayak','Lagoon kayaking','Two people kayaking on turquoise water'],['papaya','Papaya farms','Rows of papaya trees heavy with fruit'],['heron','Grey heron','Grey heron on the sea wall'],['frangipani','Frangipani blooms','Pink and white frangipani flowers'],['banyan','Banyan tunnel','Path through hanging banyan roots'],['harbour','Harbour at night','Thoddoo harbour lit up at night'],['screwpine','Screwpine fruit','Ripe red and green screwpine fruit'],['street','Bougainvillea lane','Quiet island street with bougainvillea'],['golden-clouds','Golden evening','Golden clouds over the harbour'],['farmer','Watermelon harvest','Local farmer carrying a watermelon'],['mosque','Mosque at dusk','Mosque minaret against a golden sky'],['coconuts','King coconuts','Bunch of orange king coconuts on a palm'],['night-street','Evening lane','Quiet village lane in the evening'],['banana-flower','Banana groves','Banana flower and young bananas'],
+    /* client photos shown without any words: the last text is only for search engines and screen readers */
+    ['pink-blossom','','Bright pink blossoms on Thoddoo'],
+    ['heron-moon','','Heron in a treetop under the moon'],
+    ['harbour-walk','','Birds flying over the harbour path'],
+    ['sunset-boat','','Small boat at golden sunset'],
+    ['harbour-rocks','','Clear harbour water at night'],
+    ['palm-road','','Shady road lined with coconut palms'],
+    ['beach-clouds','','Beach under rows of white clouds'],
+    ['beach-branches','','Bare tree on a quiet white beach'],
+    ['driftwood','','Driftwood on the beach at sunset'],
+    ['sunset-branches','','Branches over the shore at sunset'],
+    ['palm-swing','','Swing on a palm by the turquoise sea'],
+    ['beach-palm','','Young palm on the beach'],
+    ['flame-tree','','Red flame tree over a village street'],
+    ['passion-flower','','Passion fruit flowers'],
+    ['banana-farm','','Banana farm on Thoddoo'],
+    ['island-fruit','','Yellow fruit on a tree'],
+    ['banana-blossom','','Banana blossom seen from below'],
+    ['garden-lizard','','Colourful garden lizard in the grass'],['screwpine-cluster','','Screwpine fruit hanging from the tree']];
   var render=function(){
     var AI=['snow','wifi','cup','boat'];set('amen',(D.amen||['Air-conditioned rooms','Free Wi-Fi','Daily breakfast','Airport transfer help']).map(function(a,i){return '<span><i class="ai">'+ic(AI[i]||'tick',24)+'</i>'+esc(a)+'</span>';}).join(''));
     var gal=GAL.map(function(x,i){var t=(D.gal&&D.gal[i])||[x[1],x[2]];return {src:'img/'+x[0]+'.jpg',sm:'img/sm/'+x[0]+'.jpg',cap:t[0],alt:t[1]};});
     /* gallery rows: [photo, width / height]; each row fills the page width without cutting the photos */
-    var GR=[[[0,.622],[2,.632],[7,1.871],[5,.632]],[[6,.632],[10,.622],[4,.632],[9,.632],[8,.632]],[[13,.631],[12,.632],[15,.632],[14,.632]]];
-    var gg=set('gallery-grid',isPhone()?gal.map(function(g,i){return i===1||i===11?'':'<button type="button" data-g="'+i+'" aria-label="'+esc(g.cap)+'"><img loading="lazy" src="'+g.sm+'" alt="'+esc(g.alt)+'"><span>'+esc(g.cap)+'</span></button>';}).join(''):GR.map(function(row){return '<div class="jrow">'+row.map(function(o){var g=gal[o[0]];return '<button type="button"'+(o[1]>1?' class="wide"':'')+' style="--a:'+o[1]+'" data-g="'+o[0]+'" aria-label="'+esc(g.cap)+'"><img loading="lazy" src="'+(o[1]>1?g.src:g.sm)+'" alt="'+esc(g.alt)+'"><span>'+esc(g.cap)+'</span></button>';}).join('')+'</div>';}).join(''));
+    /* third number: place in the phone gallery, so every phone row is full too */
+    /* gallery rule: only photos that are not used anywhere else on the website */
+    var GR=[[[26,.632,1],[19,.632,3],[29,2.195,0],[24,.632,5]],[[17,.632,7],[22,.632,9],[34,2.195,6],[28,.632,11],[20,.632,13]],[[30,2.195,12],[18,.632,15],[27,.632,17],[4,.632,19],[33,.632,21]],[[16,.632,23],[25,.632,25],[32,2.195,18],[21,.632,27],[15,.632,29]],[[13,.632,31],[31,2.195,24],[23,.632,33],[8,.632,35],[14,.632,37]]];
+    var gg=set('gallery-grid',isPhone()?gal.map(function(g,i){return i===1||i===11?'':'<button type="button" data-g="'+i+'" aria-label="'+esc(g.cap||g.alt)+'"><img loading="lazy" src="'+g.sm+'" alt="'+esc(g.alt)+'">'+(g.cap?'<span>'+esc(g.cap)+'</span>':'')+'</button>';}).join(''):GR.map(function(row){return '<div class="jrow">'+row.map(function(o){var g=gal[o[0]];return '<button type="button"'+(o[1]>1?' class="wide"':o[2]>30?' class="pair"':'')+' style="--a:'+o[1]+';--o:'+o[2]+'" data-g="'+o[0]+'" aria-label="'+esc(g.cap||g.alt)+'"><img loading="lazy" src="'+(o[1]>1?g.src:g.sm)+'" alt="'+esc(g.alt)+'">'+(g.cap?'<span>'+esc(g.cap)+'</span>':'')+'</button>';}).join('')+'</div>';}).join(''));
     if(gg)gg.onclick=function(e){var b=e.target.closest('[data-g]');if(!b)return;var k=$$('[data-g]',gg).map(function(q){return +q.getAttribute('data-g');});openLB(k.map(function(j){return gal[j];}),k.indexOf(+b.getAttribute('data-g')));};
     var facts=[['Location','Alif Alif Atoll','About 67 km north-west of Malé'],['Size','About 1.6 × 1.2 km','Easy to explore by bicycle'],['People','Around 1,900','Residents at the 2022 census'],['Known for','Watermelons','The country’s largest watermelon grower'],['From the airport','About 1 hr 15 min','By speedboat from Velana Airport'],['Best season','November – April','Dry season, sunny and calm · 27⁠–⁠30 °C all year']];
     var FI=['pin','ruler','people','leaf','boat','sun'];set('facts',(D.facts||facts).map(function(f,i){return '<div class="fact"><span class="fi">'+ic(FI[i]||'pin',28)+'</span><small>'+esc(f[0])+'</small><b>'+esc(f[1])+'</b><span>'+esc(f[2])+'</span></div>';}).join(''));

@@ -2147,4 +2147,7 @@ form.bform .name-row select{padding-inline:10px 6px;text-overflow:ellipsis}
   .hero h1,html:not([lang=en]) .hero h1{font-size:clamp(25px,7.5vw,34px)!important;line-height:1.16!important}
 }
 @media (max-width:760px){.cb-launch.at-top{visibility:hidden;opacity:0}}
-@media (max-width:700px){#gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#gallery-grid .jrow{display:contents}#gallery-grid .jrow button{aspect-ratio:5/8!important}#gallery-grid .jrow .wide{grid-column:1/-1;order:-1;aspect-ratio:1.87!important}}
+@media (max-width:700px){#gallery-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}#gallery-grid .jrow{display:contents}#gallery-grid .jrow button{grid-column:span 2;aspect-ratio:5/8!important;order:var(--o)}#gallery-grid .jrow .wide{grid-column:1/-1;order:var(--o);aspect-ratio:1.87!important}#gallery-grid .jrow .pair{grid-column:span 3;aspect-ratio:1/1!important}}
+.places .prow{align-items:stretch!important}
+.places .prow .place,.places .prow .place.wide{align-self:stretch!important}
+@media (max-width:760px){.ways > *,.ways > :last-child:nth-child(odd){width:auto!important;grid-column:auto!important;justify-self:stretch!important}}
