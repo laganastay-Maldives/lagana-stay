@@ -574,7 +574,7 @@
     var top=document.createElement('button');top.type='button';top.className='to-top';top.setAttribute('aria-label',T('top'));top.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';document.body.appendChild(top);
     top.addEventListener('click',function(){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});});
     var depth=0;
-    var sc=function(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight,p=m>0?window.scrollY/m:0;depth=Math.max(depth,p);prog.style.transform='scaleX('+p+')';var cl=document.querySelector('.cb-launch');if(cl)cl.classList.toggle('at-top',window.scrollY<260);top.classList.toggle('show',window.scrollY>900);if(depth>.45)maybeOffer('scroll');};
+    var sc=function(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight,p=m>0?window.scrollY/m:0;depth=Math.max(depth,p);prog.style.transform='scaleX('+p+')';var cl=document.querySelector('.cb-launch');if(cl)cl.classList.toggle('at-top',window.scrollY<260);var ct=document.getElementById('contact'),cr=ct&&ct.getBoundingClientRect(),inCt=!!cr&&cr.top<window.innerHeight*.8&&cr.bottom>window.innerHeight*.35;if(cl)cl.classList.toggle('in-contact',inCt);top.classList.toggle('in-contact',inCt);top.classList.toggle('show',window.scrollY>900);if(depth>.45)maybeOffer('scroll');};
     window.addEventListener('scroll',sc,{passive:true});
     /* live time on Thoddoo (UTC+5) */
     var clk=document.getElementById('tclock');

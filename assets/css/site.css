@@ -2151,3 +2151,16 @@ form.bform .name-row select{padding-inline:10px 6px;text-overflow:ellipsis}
 .places .prow{align-items:stretch!important}
 .places .prow .place,.places .prow .place.wide{align-self:stretch!important}
 @media (max-width:760px){.ways > *,.ways > :last-child:nth-child(odd){width:auto!important;grid-column:auto!important;justify-self:stretch!important}}
+/* contact details: one tidy card, equal rows, equal buttons */
+#contact .contact-list{gap:0;margin:26px auto 14px;max-width:460px;width:100%;background:#fff;border:1px solid var(--line,#E6DED2);border-radius:4px;padding:4px 20px}
+#contact .contact-list li{gap:4px!important;padding:18px 0;border-top:1px solid #ECE5DA}
+#contact .contact-list li:first-child{border-top:0}
+#contact .contact-list .ic{height:26px!important;margin:0 0 2px;padding:0;justify-content:center!important}
+#contact .contact-list .ic svg{width:24px!important;height:24px!important;color:#17506F}
+#contact .contact-list small{line-height:1.4;margin:0}
+#contact .contact-list a,#contact .contact-list div > span{padding:0;line-height:1.45;font-size:16px;text-wrap:balance}
+#contact .ct-btns{display:grid!important;grid-template-columns:1fr 1fr;gap:12px;max-width:460px;width:100%;margin:0 auto!important}
+#contact .ct-btns .btn{width:100%;min-width:0;margin:0;padding-inline:10px;justify-content:center}
+@media (max-width:760px){.cb-launch.in-contact,.to-top.in-contact{visibility:hidden;opacity:0;pointer-events:none}#contact .contact-list,#contact .ct-btns{max-width:none}}
+@media (max-width:1000px){.cb-launch.in-contact,.to-top.in-contact{visibility:hidden;opacity:0;pointer-events:none}}
+[dir=rtl] [data-text=phone],[dir=rtl] [data-text=email],[dir=rtl] a[href^="tel:"]{direction:ltr;unicode-bidi:isolate}
