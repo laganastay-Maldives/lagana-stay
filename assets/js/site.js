@@ -273,7 +273,6 @@
     ['flame-tree','','Red flame tree over a village street'],
     ['passion-flower','','Passion fruit flowers'],
     ['banana-farm','','Banana farm on Thoddoo'],
-    ['island-fruit','','Yellow fruit on a tree'],
     ['banana-blossom','','Banana blossom seen from below'],
     ['garden-lizard','','Colourful garden lizard in the grass'],['screwpine-cluster','','Screwpine fruit hanging from the tree']];
   var render=function(){
@@ -282,7 +281,7 @@
     /* gallery rows: [photo, width / height]; each row fills the page width without cutting the photos */
     /* third number: place in the phone gallery, so every phone row is full too */
     /* gallery rule: only photos that are not used anywhere else on the website */
-    var GR=[[[26,.632,1],[24,.632,2],[29,2.195,0],[17,.632,3]],[[22,.632,11],[28,.632,12],[34,2.195,10],[20,.632,13],[18,.632,21]],[[30,2.195,20],[27,.632,22],[4,.632,23],[33,.632,31],[16,.632,32]],[[25,.632,33],[21,.632,41],[32,2.195,30],[15,.632,42],[13,.632,43]],[[23,.632,51],[31,2.195,40],[8,.632,52],[14,.632,53]]];
+    var GR=[[[26,.632,1],[24,.632,2],[29,2.195,0],[17,.632,3]],[[22,.632,11],[28,.632,12],[33,2.195,10],[20,.632,13]],[[30,2.195,20],[27,.632,21],[4,.632,22],[32,.632,23]],[[18,.632,41],[16,.632,42],[25,.632,43],[21,.632,51],[15,.632,52],[13,.632,53]],[[23,.632,31],[31,2.195,30],[8,.632,32],[14,.632,33]]];
     var gg=set('gallery-grid',isPhone()?gal.map(function(g,i){return i===1||i===11?'':'<button type="button" data-g="'+i+'" aria-label="'+esc(g.cap||g.alt)+'"><img loading="lazy" src="'+g.sm+'" alt="'+esc(g.alt)+'">'+(g.cap?'<span>'+esc(g.cap)+'</span>':'')+'</button>';}).join(''):GR.map(function(row){return '<div class="jrow">'+row.map(function(o){var g=gal[o[0]];return '<button type="button"'+(o[1]>1?' class="wide"':o[2]>90?' class="pair"':'')+' style="--a:'+o[1]+';--o:'+o[2]+'" data-g="'+o[0]+'" aria-label="'+esc(g.cap||g.alt)+'"><img loading="lazy" src="'+(o[1]>1?g.src:g.sm)+'" alt="'+esc(g.alt)+'">'+(g.cap?'<span>'+esc(g.cap)+'</span>':'')+'</button>';}).join('')+'</div>';}).join(''));
     if(gg)gg.onclick=function(e){var b=e.target.closest('[data-g]');if(!b)return;var k=$$('[data-g]',gg).map(function(q){return +q.getAttribute('data-g');});openLB(k.map(function(j){return gal[j];}),k.indexOf(+b.getAttribute('data-g')));};
     var facts=[['Location','Alif Alif Atoll','About 67 km north-west of Malé'],['Size','About 1.6 × 1.2 km','Easy to explore by bicycle'],['People','Around 1,900','Residents at the 2022 census'],['Known for','Watermelons','The country’s largest watermelon grower'],['From the airport','About 1 hr 15 min','By speedboat from Velana Airport'],['Best season','November – April','Dry season, sunny and calm · 27⁠–⁠30 °C all year']];
