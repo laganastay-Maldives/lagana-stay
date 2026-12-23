@@ -2312,3 +2312,48 @@ html[lang=ar] .brand-name small{letter-spacing:0}
 .guide .gbox li > span:last-child,.guide .plan-list p,.guide .plan-list span{font-size:15px!important;line-height:1.6!important;color:var(--muted)!important}
 .guide .gbox li strong,.guide .plan-list strong,.guide .plan-list b{color:var(--ink)!important;font-size:15.5px!important}
 .guide .plan-list .pi,.guide .plan-list .pi *{color:var(--cta)!important}
+
+/* ===== motion ===== */
+.route{max-width:860px;margin:0 auto 40px}
+.rt-sea{height:120px}.rt-sea svg{display:block;overflow:visible}
+[dir=rtl] .rt-sea{transform:scaleX(-1)}
+.rt-dots{fill:none;stroke:#BFB3A2;stroke-width:2;stroke-linecap:round;stroke-dasharray:.1 9}
+.rt-done{fill:none;stroke:#17506F;stroke-width:2;stroke-linecap:round}
+.rt-dot{fill:#17506F}
+.rt-bob{animation:rtBob 3.200s ease-in-out infinite}
+@keyframes rtBob{0%,100%{transform:translateY(0) rotate(-1.500deg)}50%{transform:translateY(-3px) rotate(1.500deg)}}
+.rt-ends{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:12px;margin-top:10px}
+.rt-end{display:flex;flex-direction:column;align-items:center;justify-self:start;gap:6px;font-size:15.500px;color:var(--ink)}
+.rt-end:last-child{justify-self:end}
+.rt-end svg{color:#17506F}.rt-end b{font-weight:600}
+.rt-time{font-size:15px;color:var(--muted);align-self:end;text-align:center}
+html:not(.mo) .rt-sea{display:none}
+@media (max-width:760px){.route{margin-bottom:28px}.rt-sea{height:84px}.rt-end,.rt-time{font-size:14px}.rt-end svg{width:22px;height:22px}}
+.ftr{position:relative}
+.ftr-sea{position:absolute;inset-inline:0;bottom:calc(100% - 1px);height:46px;overflow:hidden;pointer-events:none}
+.ftr-sea svg{position:absolute;left:0;bottom:0;width:200%;height:100%;display:block;fill:var(--deep);animation:ftSea 26s linear infinite paused}
+.ftr-sea svg:first-child{opacity:.22;animation-duration:38s;animation-direction:reverse}
+.ftr-sea.on svg{animation-play-state:running}
+@keyframes ftSea{to{transform:translateX(-50%)}}
+@media (max-width:760px){.ftr-sea{height:28px}.ftr-sea svg{width:420%}@keyframes ftSea{to{transform:translateX(-50%)}}}
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .mo .mo-f{overflow:hidden}
+  .mo .mo-f:not(.mo-in) img,.mo .mo-f:not(.mo-in) video{opacity:0}
+  .mo .mo-f.mo-in img,.mo .mo-f.mo-in video{animation:moOpen 1.250s cubic-bezier(.22,.7,.12,1) var(--d,0s) backwards}
+  .mo .mo-still img,.mo .mo-still video{animation:none!important}
+  .mo .mo-h:not(.mo-in){opacity:0}
+  .mo .mo-h.mo-in{animation:moRise 1s cubic-bezier(.22,.7,.12,1) backwards}
+  .mo .lead.mo-h.mo-in{animation-delay:.12s}
+  .mo .mo-w img{scale:1.07}
+  .mo .mo-f.mo-w.mo-in img{animation-name:moOpenW}
+  .hero-photo img{transform-origin:50% 0;animation:moSettle 7s cubic-bezier(.2,.6,.2,1) both}
+  .hero .hero-copy > *{animation:moRise 1.100s cubic-bezier(.22,.7,.12,1) backwards}
+  .hero .hero-copy > :nth-child(2){animation-delay:.12s}.hero .hero-copy > :nth-child(3){animation-delay:.24s}.hero .hero-copy > :nth-child(4){animation-delay:.36s}
+  .phero .wrap > *{animation:moRise 1s cubic-bezier(.22,.7,.12,1) backwards}
+  .phero .wrap > :nth-child(2){animation-delay:.1s}.phero .wrap > :nth-child(3){animation-delay:.2s}.phero .wrap > :nth-child(4){animation-delay:.3s}
+}
+@keyframes moOpen{from{clip-path:inset(100% 0 0 0);scale:1.16}to{clip-path:inset(0);scale:1}}
+@keyframes moOpenW{from{clip-path:inset(100% 0 0 0);scale:1.18}to{clip-path:inset(0);scale:1.07}}
+@keyframes moSettle{from{scale:1.09}to{scale:1}}
+@keyframes moRise{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
