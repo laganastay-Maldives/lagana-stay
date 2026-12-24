@@ -2524,3 +2524,10 @@ input[type=radio]:checked + span,.seg input:checked + *,.bb-room input:checked +
 .inroom{margin-top:44px;text-align:center}.inroom h3{font-family:var(--display)!important;font-weight:400!important;font-size:clamp(25px,2.2vw,31px);line-height:1.2;color:var(--sea)!important;margin:0}
 .inroom .amen{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:22px!important}.inroom .amen b{font-weight:500;text-wrap:balance}
 @media (max-width:900px){.inroom .amen{grid-template-columns:repeat(2,minmax(0,1fr))}.inroom{margin-top:32px}}
+
+/* find us: Google map */
+.findus{margin-top:clamp(48px,5.6vw,84px);text-align:center}.findus .h2{margin:0 0 26px}
+.map-box{position:relative;height:clamp(340px,34vw,460px);border-radius:4px;overflow:hidden;background:var(--sandy)}
+.map-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.map-ask{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:var(--sea)}
+.map-box.on .map-ask,.map-box.no #mapShow{display:none}.findus>.btn{margin-top:24px}

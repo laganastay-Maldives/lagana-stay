@@ -509,7 +509,7 @@
       {id:'late',label:'Arriving late',k:['late','lands','landing','land at','flight lands','pm','night','evening','missed','miss','after 4','after 16','delay','delayed','overnight','early flight','early morning'],
        a:'<p>The last shared speedboat leaves the airport at <b>16:00</b>. If you land later, you can take a <b>private speedboat</b> or spend one night near the airport and join the morning boat.</p><p>For early flights home, the 06:45 boat reaches the airport in good time. Send us your flight times and we will plan it for you.</p>',rel:['transfer','timetable','human']},
       {id:'price',label:'Rooms & rates',k:['price','prices','rate','rates','cost','how much','cheap','expensive','per night','budget','room','rooms','availability','available','double','twin','triple','family room'],
-       a:'<p>All our rooms are the same size, with the same comforts:</p><ul><li><b>Double Room</b>: one double bed</li><li><b>Twin Room</b>: two single beds</li><li><b>Triple Room</b>: sleeps three</li></ul><p>Every room has air conditioning, free Wi-Fi, a balcony with garden view, a private bathroom with shower, bathrobes and a fridge. Breakfast is included. Check '+GO('rooms','the rooms')+' or '+GO('contact','send your dates')+' and we will reply with availability and the price.</p>',rel:['book','breakfast','tax']},
+       a:'<p>All our rooms are the same size, with the same comforts:</p><ul><li><b>Double Room</b>: one double bed</li><li><b>Twin Room</b>: two single beds</li><li><b>Triple Room</b>: sleeps three</li></ul><p>Every room has air conditioning, free Wi-Fi, a balcony with garden view, a private bathroom with bath and shower, bathrobes and a fridge. Breakfast is included. Check '+GO('rooms','the rooms')+' or '+GO('contact','send your dates')+' and we will reply with availability and the price.</p>',rel:['book','breakfast','tax']},
       {id:'book',label:'How to book',k:['book','booking','reserve','reservation','pay','payment','deposit','card','cancel','cancellation','refund','confirm','direct'],
        a:'<p>Book direct with our family for the best rate: fill in the '+GO('contact','booking form')+' or '+WA()+'. We reply within a few hours with availability, the total price and our payment and cancellation terms.</p>',rel:['price','human','tax']},
       {id:'tax',label:'Taxes',k:['tax','taxes','green tax','fee','fees','service charge','gst','tgst','extra charge'],
@@ -593,13 +593,21 @@
     document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-share]');if(!b)return;var url=location.href.split('#')[0],t=document.title;
       if(navigator.share){navigator.share({title:t,url:url}).catch(function(){});}
       else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){var o=b.textContent;b.textContent=T('copied');setTimeout(function(){b.innerHTML=b.__h;},1800);});b.__h=b.innerHTML;}});
+    /* Google map: opens by itself when the guest accepted all, otherwise after a tap */
+    var mb=document.getElementById('mapBox'), openMap=function(){
+      if(!mb||mb.querySelector('iframe'))return;
+      var f=document.createElement('iframe');f.title=T('map_h');f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';f.allowFullscreen=true;
+      f.src='https://www.google.com/maps?q=4.4336589,72.9604679&z=16&hl='+LANG+'&output=embed';
+      document.addEventListener('securitypolicyviolation',function(e){if(/frame-src|child-src/.test(e.violatedDirective)){f.remove();mb.classList.remove('on');mb.classList.add('no');}});
+      mb.classList.add('on');mb.appendChild(f);};
+    if(mb){document.getElementById('mapShow').addEventListener('click',openMap);if(store.get('lagana-consent')==='all')openMap();}
     /* privacy notice */
     var ck=null;
     if(!store.get('lagana-consent')){
       ck=document.createElement('section');ck.className='ck';ck.setAttribute('role','dialog');ck.setAttribute('aria-live','polite');ck.setAttribute('aria-label',T('ck_t'));
       ck.innerHTML='<div class="ck-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-5-5 4 4 0 0 1-4-4z"/><circle cx="8.5" cy="11" r="1"/><circle cx="12" cy="16" r="1"/><circle cx="15.5" cy="13" r="1"/></svg></div><div class="ck-tx"><b data-i18n="ck_t">'+T('ck_t')+'</b><p data-i18n="ck_p">'+T('ck_p')+'</p></div><div class="ck-act"><button type="button" class="btn btn-line btn-sm" data-ck="essential" data-i18n="ck_essential">'+T('ck_essential')+'</button><button type="button" class="btn btn-green btn-sm" data-ck="all" data-i18n="ck_accept">'+T('ck_accept')+'</button></div>';
       document.body.appendChild(ck);requestAnimationFrame(function(){ck.classList.add('in');});
-      $$('[data-ck]',ck).forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-ck');store.set('lagana-consent',v);if(v==='all')store.set('lagana-lang',LANG);ck.classList.remove('in');setTimeout(function(){ck.remove();ck=null;if(pending)maybeOffer('after-consent');},350);});});
+      $$('[data-ck]',ck).forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-ck');store.set('lagana-consent',v);if(v==='all'){store.set('lagana-lang',LANG);openMap();}ck.classList.remove('in');setTimeout(function(){ck.remove();ck=null;if(pending)maybeOffer('after-consent');},350);});});
     }
     /* direct-booking offer, once per visit: after 8 seconds on computers and tablets, even while the privacy notice is open; after 15 on phones */
     var desk=function(){return window.matchMedia('(min-width:761px)').matches;};
