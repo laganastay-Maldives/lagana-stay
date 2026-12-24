@@ -2541,3 +2541,7 @@ input[type=radio]:checked + span,.seg input:checked + *,.bb-room input:checked +
 .fe-row img{display:block;width:100%;height:auto;aspect-ratio:10/11;object-fit:cover;border-radius:4px}
 .fe-row.wide img{aspect-ratio:16/9}
 @media (max-width:600px){.fe-row.wide{grid-template-columns:1fr}}
+
+/* room photos: two even rows of three tall photos, pairs on phones */
+.room-gallery .jrow:last-child{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media (max-width:700px){.room-gallery .jrow:last-child{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
