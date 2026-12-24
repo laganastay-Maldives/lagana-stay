@@ -2545,3 +2545,11 @@ input[type=radio]:checked + span,.seg input:checked + *,.bb-room input:checked +
 /* room photos: two even rows of three tall photos, pairs on phones */
 .room-gallery .jrow:last-child{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 @media (max-width:700px){.room-gallery .jrow:last-child{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* map waiting to be opened: a framed sea-blue card, never an empty gap */
+.map-box{background:var(--sea) url(../../img/weave-sea.svg)}
+.map-ask{color:var(--gold-l)}
+.map-ask .btn-line{background:var(--gold-l)!important;border-color:var(--gold-l)!important;color:var(--sea-2)!important}
+.map-box.no .map-ask{gap:0}
+.map-box:not(.on){height:270px}
+@media (max-width:760px){.map-box:not(.on){height:230px}#contact .ct-foot p.ct-line{max-width:none!important;width:100%;justify-content:center}#contact .ct-foot p.ct-line svg{display:none!important}#contact .ct-foot p.ct-line span{max-width:none!important;white-space:normal!important;text-align:center;text-wrap:balance;font-size:15px}}
